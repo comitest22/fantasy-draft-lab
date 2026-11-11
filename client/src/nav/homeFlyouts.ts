@@ -8,7 +8,10 @@ import {
 } from './homeFlyoutIcons';
 import { draftIcon, inSeasonIcon, toolsModeMeta } from './toolsMode';
 
-export type NavFlyoutId = 'tools' | 'insights' | 'strategy';
+export type NavFlyoutId = 'tools' | 'insights' | 'strategy' | 'profile';
+
+/** Catalog flyouts with Link choices (Profile uses a custom panel). */
+export type NavCatalogFlyoutId = Exclude<NavFlyoutId, 'profile'>;
 
 export type NavFlyoutChoice = {
   to: string;
@@ -17,7 +20,7 @@ export type NavFlyoutChoice = {
 };
 
 export const navFlyouts: Record<
-  NavFlyoutId,
+  NavCatalogFlyoutId,
   { ariaLabel: string; choices: NavFlyoutChoice[] }
 > = {
   tools: {
@@ -57,7 +60,7 @@ export const navFlyouts: Record<
   },
 };
 
-export const navFlyoutByPath: Record<string, NavFlyoutId> = {
+export const navFlyoutByPath: Record<string, NavCatalogFlyoutId> = {
   '/tools': 'tools',
   '/insights': 'insights',
   '/strategy': 'strategy',

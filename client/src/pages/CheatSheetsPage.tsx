@@ -1,8 +1,9 @@
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageLoading from '../components/PageLoading';
 import PageTitle from '../components/PageTitle';
 import PlayerCompareDialog from '../components/PlayerCompareDialog';
+import { useUserPrefs } from '../hooks/useUserPrefs';
 import { draftIcon } from '../nav/toolsMode';
 import { getCheatSheet } from '../services/api';
 import type { CheatSheet, CheatSheetScoring, Position, RankedPlayer, RosterSettings } from '../types';
@@ -110,6 +111,7 @@ function assignRoster(players: RankedPlayer[], roster: RosterSettings): RosterCo
 }
 
 export default function CheatSheetsPage() {
+  const { prefs, ready, authenticated, patchPrefs } = useUserPrefs();
   const initial = loadState();
   const [sheet, setSheet] = useState<CheatSheet | null>(null);
   const [scoring, setScoring] = useState<CheatSheetScoring>('ppr');
@@ -122,6 +124,7 @@ export default function CheatSheetsPage() {
   const [mine, setMine] = useState<Set<string>>(() => new Set(initial.mine));
   const [boardsCollapsed, setBoardsCollapsed] = useState(() => initial.boardsCollapsed === true);
   const [inspectName, setInspectName] = useState<string | null>(null);
+  const hydrated = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -146,13 +149,28 @@ export default function CheatSheetsPage() {
   }, [scoring]);
 
   useEffect(() => {
-    saveState({
+    if (!authenticated || !ready || hydrated.current) return;
+    hydrated.current = true;
+    setPicked(new Set(prefs.cheatSheet.picked));
+    setHighlighted(new Set(prefs.cheatSheet.highlighted));
+    setMine(new Set(prefs.cheatSheet.mine));
+    setBoardsCollapsed(prefs.cheatSheet.boardsCollapsed === true);
+  }, [authenticated, ready, prefs.cheatSheet]);
+
+  useEffect(() => {
+    const next = {
       picked: [...picked],
       highlighted: [...highlighted],
       mine: [...mine],
       boardsCollapsed,
-    });
-  }, [picked, highlighted, mine, boardsCollapsed]);
+    };
+    if (authenticated) {
+      if (!hydrated.current) return;
+      patchPrefs({ cheatSheet: next });
+    } else {
+      saveState(next);
+    }
+  }, [picked, highlighted, mine, boardsCollapsed, authenticated, patchPrefs]);
 
   useEffect(() => {
     setHighlighted((prev) => {

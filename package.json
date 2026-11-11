@@ -32,7 +32,8 @@
     "enrichment:fetch-player-usage": "tsx scripts/enrichment/fetch-player-usage.ts",
     "enrichment:fetch-oline-ranks": "tsx scripts/enrichment/fetch-oline-ranks.ts",
     "enrichment:import-draft-picks": "tsx scripts/enrichment/import-draft-picks.ts",
-    "enrichment:build-td-matchups": "tsx scripts/enrichment/build-td-matchups.ts"
+    "enrichment:build-td-matchups": "tsx scripts/enrichment/build-td-matchups.ts",
+    "migrate:seed-user": "npm run migrate:seed-user --prefix server --"
   },
   "devDependencies": {
     "@cursor/sdk": "^1.0.28",

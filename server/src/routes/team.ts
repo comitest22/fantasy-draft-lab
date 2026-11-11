@@ -7,7 +7,7 @@ import {
   writeEspnAuth,
   writeLeagueConfig,
   writeMyTeam,
-} from '../data/store';
+} from '../data/userStore';
 import {
   DEFAULT_ESPN_LEAGUE_ID,
   EspnLeagueError,
@@ -25,8 +25,10 @@ import {
   lookupEspnLeagueAvailability,
 } from '../services/espnFreeAgents';
 import { enrichmentStore } from '../data/enrichment';
+import { protect, requireUserId } from '../middleware/authMiddleware';
 
 const router = Router();
+router.use(protect);
 
 function resolveSeason(raw?: unknown): number {
   if (typeof raw === 'number' && Number.isFinite(raw)) return Math.round(raw);
@@ -46,15 +48,18 @@ function resolveLeagueId(raw?: unknown): number {
   return DEFAULT_ESPN_LEAGUE_ID;
 }
 
-async function resolveAuth(body: {
-  espnS2?: string;
-  swid?: string;
-}): Promise<EspnAuth> {
+async function resolveAuth(
+  userId: string,
+  body: { espnS2?: string; swid?: string }
+): Promise<EspnAuth> {
   const fromBody = {
     espnS2: body.espnS2?.trim() ?? '',
     swid: body.swid?.trim() ?? '',
   };
   if (fromBody.espnS2 && fromBody.swid) return fromBody;
+
+  const fromUser = await readEspnAuth(userId);
+  if (fromUser) return fromUser;
 
   const fromEnv = {
     espnS2: process.env.ESPN_S2?.trim() ?? '',
@@ -62,11 +67,8 @@ async function resolveAuth(body: {
   };
   if (fromEnv.espnS2 && fromEnv.swid) return fromEnv;
 
-  const fromFile = await readEspnAuth();
-  if (fromFile) return fromFile;
-
   throw new EspnLeagueError(
-    'ESPN cookies required: paste espn_s2 and SWID, or set ESPN_S2 / ESPN_SWID in .env.',
+    'ESPN cookies required: paste espn_s2 and SWID, or save them on your account.',
     401
   );
 }
@@ -79,18 +81,19 @@ function sendEspnError(res: Response, err: unknown): void {
   res.status(500).json({ error: String(err) });
 }
 
-router.get('/defaults', async (_req: Request, res: Response) => {
+router.get('/defaults', async (req: Request, res: Response) => {
   try {
+    const userId = requireUserId(req);
     const season = enrichmentStore.latestRankingSeason() ?? new Date().getFullYear();
-    const config = await readLeagueConfig();
+    const config = await readLeagueConfig(userId);
     const preferredName = config.seasons[String(season)]?.userTeamName;
-    const hasAuthFile = !!(await readEspnAuth());
+    const hasAuthUser = !!(await readEspnAuth(userId));
     const hasAuthEnv = !!(process.env.ESPN_S2?.trim() && process.env.ESPN_SWID?.trim());
     res.json({
       leagueId: DEFAULT_ESPN_LEAGUE_ID,
       season,
       preferredTeamName: preferredName ?? null,
-      hasSavedAuth: hasAuthFile || hasAuthEnv,
+      hasSavedAuth: hasAuthUser || hasAuthEnv,
     });
   } catch (err) {
     sendEspnError(res, err);
@@ -99,12 +102,13 @@ router.get('/defaults', async (_req: Request, res: Response) => {
 
 router.get('/', async (req: Request, res: Response) => {
   try {
+    const userId = requireUserId(req);
     const season = resolveSeason(req.query.season);
-    let team = await readMyTeam(season);
+    let team = await readMyTeam(userId, season);
     if (!team) {
-      const seasons = await listMyTeamSeasons();
+      const seasons = await listMyTeamSeasons(userId);
       if (seasons.length > 0 && req.query.season == null) {
-        team = await readMyTeam(seasons[0]);
+        team = await readMyTeam(userId, seasons[0]);
       }
     }
     if (!team) {
@@ -113,7 +117,7 @@ router.get('/', async (req: Request, res: Response) => {
     }
     const includeStats =
       req.query.stats === '1' || req.query.stats === 'true' || req.query.stats === 'yes';
-    res.json(await enrichMyTeam(team, { stats: includeStats }));
+    res.json(await enrichMyTeam(team, { stats: includeStats, userId }));
   } catch (err) {
     sendEspnError(res, err);
   }
@@ -121,19 +125,20 @@ router.get('/', async (req: Request, res: Response) => {
 
 router.get('/free-agents', async (req: Request, res: Response) => {
   try {
+    const userId = requireUserId(req);
     const season = resolveSeason(req.query.season);
-    let team = await readMyTeam(season);
+    let team = await readMyTeam(userId, season);
     if (!team) {
-      const seasons = await listMyTeamSeasons();
+      const seasons = await listMyTeamSeasons(userId);
       if (seasons.length > 0 && req.query.season == null) {
-        team = await readMyTeam(seasons[0]);
+        team = await readMyTeam(userId, seasons[0]);
       }
     }
     if (!team) {
       res.status(404).json({ error: 'No imported team yet. Import from ESPN under Import.' });
       return;
     }
-    const auth = await resolveAuth({});
+    const auth = await resolveAuth(userId, {});
     const limitRaw = req.query.limit;
     const limit =
       limitRaw != null && String(limitRaw).trim()
@@ -166,27 +171,27 @@ router.get('/free-agents', async (req: Request, res: Response) => {
   }
 });
 
-/** League pool status for a bio name: FA / Waivers / Owned (+ mine). */
 router.get('/availability', async (req: Request, res: Response) => {
   try {
+    const userId = requireUserId(req);
     const name = typeof req.query.name === 'string' ? req.query.name.trim() : '';
     if (!name) {
       res.status(400).json({ error: 'name query required' });
       return;
     }
     const season = resolveSeason(req.query.season);
-    let team = await readMyTeam(season);
+    let team = await readMyTeam(userId, season);
     if (!team) {
-      const seasons = await listMyTeamSeasons();
+      const seasons = await listMyTeamSeasons(userId);
       if (seasons.length > 0 && req.query.season == null) {
-        team = await readMyTeam(seasons[0]);
+        team = await readMyTeam(userId, seasons[0]);
       }
     }
     if (!team) {
       res.status(404).json({ error: 'No imported team yet. Import from ESPN under Import.' });
       return;
     }
-    const auth = await resolveAuth({});
+    const auth = await resolveAuth(userId, {});
     res.json(
       await lookupEspnLeagueAvailability({
         leagueId: team.leagueId,
@@ -204,6 +209,7 @@ router.get('/availability', async (req: Request, res: Response) => {
 
 router.post('/espn/preview', async (req: Request, res: Response) => {
   try {
+    const userId = requireUserId(req);
     const leagueId = resolveLeagueId(req.body?.leagueId);
     const season = resolveSeason(req.body?.season);
     const teamIdRaw = req.body?.teamId;
@@ -212,7 +218,7 @@ router.post('/espn/preview', async (req: Request, res: Response) => {
         ? parseInt(String(teamIdRaw), 10)
         : null;
 
-    const auth = await resolveAuth(req.body ?? {});
+    const auth = await resolveAuth(userId, req.body ?? {});
     const payload = await fetchEspnLeague(leagueId, season, auth);
     const teams = listEspnTeams(payload);
 
@@ -223,7 +229,7 @@ router.post('/espn/preview', async (req: Request, res: Response) => {
       );
     }
 
-    const config = await readLeagueConfig();
+    const config = await readLeagueConfig(userId);
     const preferredName = config.seasons[String(season)]?.userTeamName;
     const suggestedTeamId = suggestTeamId(teams, preferredName);
     const selectedId =
@@ -247,6 +253,7 @@ router.post('/espn/preview', async (req: Request, res: Response) => {
 
 router.post('/espn/confirm', async (req: Request, res: Response) => {
   try {
+    const userId = requireUserId(req);
     const leagueId = resolveLeagueId(req.body?.leagueId);
     const season = resolveSeason(req.body?.season);
     const teamId = parseInt(String(req.body?.teamId ?? ''), 10);
@@ -254,33 +261,33 @@ router.post('/espn/confirm', async (req: Request, res: Response) => {
       throw new EspnLeagueError('teamId is required to confirm import.');
     }
 
-    const auth = await resolveAuth(req.body ?? {});
+    const auth = await resolveAuth(userId, req.body ?? {});
     const payload = await fetchEspnLeague(leagueId, season, auth);
     const team = findEspnTeam(payload, teamId);
     if (!team) {
       throw new EspnLeagueError(`Team ${teamId} not found in league ${leagueId}.`, 404);
     }
 
-    const previous = await readMyTeam(season);
+    const previous = await readMyTeam(userId, season);
     const snapshot = buildMyTeamFile({ leagueId, season, team, previous });
-    await writeMyTeam(snapshot);
+    await writeMyTeam(userId, snapshot);
 
     if (req.body?.espnS2?.trim() && req.body?.swid?.trim()) {
-      await writeEspnAuth({
+      await writeEspnAuth(userId, {
         espnS2: String(req.body.espnS2).trim(),
         swid: String(req.body.swid).trim(),
       });
     }
 
-    const config = await readLeagueConfig();
+    const config = await readLeagueConfig(userId);
     const seasonKey = String(season);
     const entry = config.seasons[seasonKey] ?? {};
     if (!entry.userTeamName) {
       config.seasons[seasonKey] = { ...entry, userTeamName: snapshot.teamName };
-      await writeLeagueConfig(config);
+      await writeLeagueConfig(userId, config);
     }
 
-    res.json(await enrichMyTeam(snapshot));
+    res.json(await enrichMyTeam(snapshot, { userId }));
   } catch (err) {
     sendEspnError(res, err);
   }
@@ -288,11 +295,12 @@ router.post('/espn/confirm', async (req: Request, res: Response) => {
 
 router.post('/espn/refresh', async (req: Request, res: Response) => {
   try {
+    const userId = requireUserId(req);
     const seasonHint = resolveSeason(req.body?.season);
-    let existing = await readMyTeam(seasonHint);
+    let existing = await readMyTeam(userId, seasonHint);
     if (!existing) {
-      const seasons = await listMyTeamSeasons();
-      if (seasons[0] != null) existing = await readMyTeam(seasons[0]);
+      const seasons = await listMyTeamSeasons(userId);
+      if (seasons[0] != null) existing = await readMyTeam(userId, seasons[0]);
     }
     if (!existing) {
       throw new EspnLeagueError(
@@ -301,7 +309,7 @@ router.post('/espn/refresh', async (req: Request, res: Response) => {
       );
     }
 
-    const auth = await resolveAuth(req.body ?? {});
+    const auth = await resolveAuth(userId, req.body ?? {});
     const payload = await fetchEspnLeague(
       existing.leagueId,
       existing.season,
@@ -321,16 +329,16 @@ router.post('/espn/refresh', async (req: Request, res: Response) => {
       team,
       previous: existing,
     });
-    await writeMyTeam(snapshot);
+    await writeMyTeam(userId, snapshot);
 
     if (req.body?.espnS2?.trim() && req.body?.swid?.trim()) {
-      await writeEspnAuth({
+      await writeEspnAuth(userId, {
         espnS2: String(req.body.espnS2).trim(),
         swid: String(req.body.swid).trim(),
       });
     }
 
-    res.json(await enrichMyTeam(snapshot));
+    res.json(await enrichMyTeam(snapshot, { userId }));
   } catch (err) {
     sendEspnError(res, err);
   }

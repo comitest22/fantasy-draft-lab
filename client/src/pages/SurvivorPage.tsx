@@ -4,6 +4,7 @@ import PageLoading from '../components/PageLoading';
 import PageTabs from '../components/PageTabs';
 import PageTitle from '../components/PageTitle';
 import SurvivorPicksView from '../components/SurvivorPicksView';
+import { useUserPrefs } from '../hooks/useUserPrefs';
 import { survivorLoseBadgeIcon, survivorWinBadgeIcon } from '../nav/homeFlyoutIcons';
 import { getSurvivorBoard } from '../services/api';
 import type {
@@ -28,7 +29,7 @@ function usedKey(mode: SurvivorMode): string {
   return mode === 'win' ? 'dsafd-survivor-win-v1' : 'dsafd-survivor-lose-v1';
 }
 
-function loadUsed(mode: SurvivorMode): string[] {
+function loadUsedLocal(mode: SurvivorMode): string[] {
   try {
     const raw = localStorage.getItem(usedKey(mode));
     const parsed = raw ? JSON.parse(raw) : [];
@@ -39,6 +40,7 @@ function loadUsed(mode: SurvivorMode): string[] {
 }
 
 export default function SurvivorPage({ mode }: { mode: SurvivorMode }) {
+  const { prefs, ready, authenticated, patchPrefs } = useUserPrefs();
   const [board, setBoard] = useState<SurvivorBoard | null>(null);
   const [week, setWeek] = useState<number | undefined>(undefined);
   const [view, setView] = useState('week');
@@ -46,10 +48,17 @@ export default function SurvivorPage({ mode }: { mode: SurvivorMode }) {
   const [seasonSortDir, setSeasonSortDir] = useState<'asc' | 'desc'>('desc');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [used, setUsed] = useState<string[]>(() => loadUsed(mode));
+  const [localUsed, setLocalUsed] = useState<string[]>(() => loadUsedLocal(mode));
+
+  const used =
+    authenticated && ready
+      ? mode === 'win'
+        ? prefs.survivorUsedWin
+        : prefs.survivorUsedLose
+      : localUsed;
 
   useEffect(() => {
-    setUsed(loadUsed(mode));
+    setLocalUsed(loadUsedLocal(mode));
     setWeek(undefined);
   }, [mode]);
 
@@ -75,11 +84,14 @@ export default function SurvivorPage({ mode }: { mode: SurvivorMode }) {
   }, [mode, week]);
 
   function toggleUsed(team: string) {
-    setUsed((prev) => {
-      const next = prev.includes(team) ? prev.filter((t) => t !== team) : [...prev, team];
+    const prev = used;
+    const next = prev.includes(team) ? prev.filter((t) => t !== team) : [...prev, team];
+    if (authenticated) {
+      patchPrefs(mode === 'win' ? { survivorUsedWin: next } : { survivorUsedLose: next });
+    } else {
       localStorage.setItem(usedKey(mode), JSON.stringify(next));
-      return next;
-    });
+      setLocalUsed(next);
+    }
   }
 
   const invert = mode === 'lose';

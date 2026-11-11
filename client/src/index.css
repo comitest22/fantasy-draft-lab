@@ -253,6 +253,7 @@ button.nav-link {
 }
 
 .home-landing {
+  position: relative;
   align-items: center;
   justify-content: center;
   text-align: center;
@@ -417,6 +418,24 @@ button.nav-link {
   }
 }
 
+/* Profile is the rightmost nav control — always flip under the icon. */
+.nav-flyout-header.is-profile .nav-flyout-sub {
+  left: auto;
+  right: 0;
+}
+
+.home-menu-sub-name {
+  padding: 0.35rem 0.55rem 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.25;
+  white-space: nowrap;
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .home-menu-sub-btn {
   display: inline-flex;
   flex-direction: row;
@@ -428,6 +447,10 @@ button.nav-link {
   border: 1px solid transparent;
   background: transparent;
   color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
   text-decoration: none;
   white-space: nowrap;
   transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -2602,6 +2625,76 @@ h1, h2, h3 {
 .button.small {
   padding: 0.35rem 0.65rem;
   font-size: 0.85rem;
+}
+
+.header-auth {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.header-auth-name {
+  color: var(--muted);
+  font-size: 0.85rem;
+  max-width: 10rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.auth-page {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.auth-lead {
+  margin: 0 0 1.25rem;
+}
+
+.auth-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.auth-card input {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+}
+
+.auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.auth-error {
+  color: var(--danger);
+  margin: 0;
+}
+
+.auth-footer {
+  margin-top: 1.25rem;
+}
+
+.muted-hint {
+  font-size: 0.8rem;
+}
+
+.home-auth-link {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  z-index: 2;
 }
 
 .import-queue {

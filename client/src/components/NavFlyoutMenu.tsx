@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { navFlyouts, type NavFlyoutId } from '../nav/homeFlyouts';
+import { navFlyouts, type NavCatalogFlyoutId, type NavFlyoutId } from '../nav/homeFlyouts';
 
 type NavFlyoutMenuProps = {
   id: NavFlyoutId;
@@ -13,6 +13,10 @@ type NavFlyoutMenuProps = {
   panelId: string;
   className?: string;
   children: ReactNode;
+  /** When set, render this instead of catalog Link choices (e.g. Profile). */
+  panel?: ReactNode;
+  /** Required when `panel` is set; otherwise taken from the catalog. */
+  ariaLabel?: string;
 };
 
 /** Shared home/header flyout panel under a positioned trigger wrapper. */
@@ -25,9 +29,13 @@ export default function NavFlyoutMenu({
   panelId,
   className,
   children,
+  panel,
+  ariaLabel,
 }: NavFlyoutMenuProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const flyout = navFlyouts[id];
+  const catalogId = id in navFlyouts ? (id as NavCatalogFlyoutId) : null;
+  const flyout = catalogId ? navFlyouts[catalogId] : null;
+  const label = ariaLabel ?? flyout?.ariaLabel ?? 'Menu';
 
   useEffect(() => {
     if (!open || openOn === 'hover') return;
@@ -67,19 +75,21 @@ export default function NavFlyoutMenu({
           id={panelId}
           className="home-menu-sub nav-flyout-sub"
           role="group"
-          aria-label={flyout.ariaLabel}
+          aria-label={label}
         >
-          {flyout.choices.map((choice) => (
-            <Link
-              key={choice.to}
-              to={choice.to}
-              className="home-menu-sub-btn"
-              onClick={onClose}
-            >
-              <span className="home-menu-sub-icon">{choice.icon(20)}</span>
-              <span className="home-menu-sub-label">{choice.label}</span>
-            </Link>
-          ))}
+          {panel != null
+            ? panel
+            : flyout?.choices.map((choice) => (
+                <Link
+                  key={choice.to}
+                  to={choice.to}
+                  className="home-menu-sub-btn"
+                  onClick={onClose}
+                >
+                  <span className="home-menu-sub-icon">{choice.icon(20)}</span>
+                  <span className="home-menu-sub-label">{choice.label}</span>
+                </Link>
+              ))}
         </div>
       ) : null}
     </div>

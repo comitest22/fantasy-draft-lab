@@ -1,7 +1,7 @@
 import { draftRounds, listRankedBoard } from './draftRoutes';
 import { enrichmentStore, normalizeName } from '../data/enrichment';
-import { readLeagueConfig } from '../data/store';
-import type { Position, RankedPlayer, RosterSettings } from '../types';
+import { defaultLeagueConfig, readLeagueConfig } from '../data/userStore';
+import type { LeagueConfig, Position, RankedPlayer, RosterSettings } from '../types';
 
 export type CheatSheetScoring = 'ppr' | 'standard';
 
@@ -125,7 +125,7 @@ function applyPosRanks(players: RankedPlayer[]): RankedPlayer[] {
   });
 }
 
-function leagueRoster(config: Awaited<ReturnType<typeof readLeagueConfig>>): RosterSettings {
+function leagueRoster(config: LeagueConfig): RosterSettings {
   return {
     qb: config.roster?.qb ?? 1,
     rb: config.roster?.rb ?? 2,
@@ -139,8 +139,11 @@ function leagueRoster(config: Awaited<ReturnType<typeof readLeagueConfig>>): Ros
   };
 }
 
-export async function buildCheatSheet(scoring: CheatSheetScoring): Promise<CheatSheet> {
-  const config = await readLeagueConfig();
+export async function buildCheatSheet(
+  scoring: CheatSheetScoring,
+  userId?: string
+): Promise<CheatSheet> {
+  const config = userId ? await readLeagueConfig(userId) : defaultLeagueConfig();
   const board = await listRankedBoard();
   await enrichmentStore.load();
   const season = enrichmentStore.latestRankingSeason() ?? new Date().getFullYear();

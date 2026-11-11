@@ -3,7 +3,7 @@ import { buildEspnStyleOprkSlate, buildPlayerSosSlate } from '../analysis/player
 import { loadContextAssets } from '../analysis/survivor';
 import { invertDefenseRank } from '../analysis/tdMatchup';
 import { enrichmentStore } from '../data/enrichment';
-import { readEspnAuth } from '../data/store';
+import { readEspnAuth } from '../data/userStore';
 import type { MyTeamFile, MyTeamPlayer, MyTeamRosterPlayer, MyTeamRosterView } from '../types';
 import {
   buildEspnOprkSlateFromMatrix,
@@ -31,13 +31,17 @@ function resolveTeam(player: MyTeamPlayer, season: number): string {
   return player.nflTeam || enrichmentStore.rosterTeam(player.name, season) || '';
 }
 
-async function resolveAuth(): Promise<EspnAuth | null> {
+async function resolveAuth(userId?: string): Promise<EspnAuth | null> {
+  if (userId) {
+    const fromUser = await readEspnAuth(userId);
+    if (fromUser) return fromUser;
+  }
   const fromEnv = {
     espnS2: process.env.ESPN_S2?.trim() ?? '',
     swid: process.env.ESPN_SWID?.trim() ?? '',
   };
   if (fromEnv.espnS2 && fromEnv.swid) return fromEnv;
-  return readEspnAuth();
+  return null;
 }
 
 function fantasyWeatherLabel(label: string): string {
@@ -159,7 +163,7 @@ function enrichPlayer(
 
 export async function enrichMyTeam(
   team: MyTeamFile,
-  opts?: { stats?: boolean }
+  opts?: { stats?: boolean; userId?: string }
 ): Promise<MyTeamRosterView> {
   await enrichmentStore.load();
   const week = enrichmentStore.currentWeek();
@@ -169,7 +173,7 @@ export async function enrichMyTeam(
   let espnAverages: EspnOprkAverageMatrix | null = null;
   let liveScoring: Map<number, EspnWeekPlayerScoring> | null = null;
   try {
-    const auth = await resolveAuth();
+    const auth = await resolveAuth(opts?.userId);
     if (auth) {
       const [bundle, scoring] = await Promise.all([
         fetchEspnOprkBundle(team.leagueId, team.season, auth, week).catch(() => null),

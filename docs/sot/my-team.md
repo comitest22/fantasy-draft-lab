@@ -9,7 +9,7 @@ tags: [app, my-team, espn, roster]
 
 # My Team
 
-App-internal source of truth for the season roster hub (`/my-team`). Distinct from Cheat Sheets’ browser-only **My team** checklist (`localStorage`).
+App-internal source of truth for the season roster hub (`/my-team`). Distinct from Cheat Sheets’ **My team** checklist (account prefs / `UserPrefs.cheatSheet`, with `localStorage` fallback when logged out). Requires login (`RequireAuth`).
 
 ## Nav and routes
 
@@ -19,12 +19,14 @@ App-internal source of truth for the season roster hub (`/my-team`). Distinct fr
 
 ## Import League (under Import)
 
-On `/import`, below **Import ESPN Drafts** (`.docx` history):
+On `/import` (auth required), below **Import ESPN Drafts** (`.docx` history):
 
 1. League ID (default `1735901`) + season.
-2. Paste `espn_s2` + `SWID` once (collapsible how-to), or use `.env` / previously saved secrets.
-3. **Preview league** → pick your team (suggested from `league-config` `userTeamName`).
-4. **Import to My Team** — shown as soon as a team is selected. Writes `data/my-team/{season}.json`, saves cookies to gitignored `data/secrets/espn-auth.json` when pasted, navigates to `/my-team`.
+2. Paste `espn_s2` + `SWID` once (collapsible how-to), or use account-saved cookies / `.env` fallback.
+3. **Preview league** → pick your team (suggested from per-user league-config `userTeamName`).
+4. **Import to My Team** — shown as soon as a team is selected. Writes the `MyTeam` Mongo doc for `{ user, season }`, saves cookies to per-user `EspnAuth` when pasted, navigates to `/my-team`.
+
+Disk paths `data/my-team/` and `data/secrets/espn-auth.json` remain only as the source for `npm run migrate:seed-user`. See `docs/sot/accounts-and-deploy.md`.
 
 Roster preview: two columns (**Starters** / **Bench**), compact tiles, lineup/pos pills color-coded with `.pos-*`. Injury labels as plain colored text via `statusBadge`. Team dropdown uses the same text size as preview rows with a CSS chevron.
 

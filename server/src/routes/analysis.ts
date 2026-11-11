@@ -1,5 +1,5 @@
 import { Router, Request, Response } from 'express';
-import { readAllDrafts, readLeagueConfig } from '../data/store';
+import { readAllDrafts, readLeagueConfig } from '../data/userStore';
 import { analyzeSeason, compareEras } from '../analysis/eraCompare';
 import { buildContenderPlaybook } from '../analysis/contenderPlaybook';
 import { buildDraftRouteBook, buildPlayerCompare, listRouteBoard, listSearchBoard, replayDraftRoute } from '../analysis/draftRoutes';
@@ -16,8 +16,15 @@ import { sortBySeason } from '../utils/sort';
 import { enrichmentStore } from '../data/enrichment';
 import { buildSurvivorBoard, type SurvivorMode } from '../analysis/survivor';
 import { buildTdStreakBoard } from '../analysis/tdStreak';
+import {
+  optionalProtect,
+  protect,
+  requireUserId,
+  type AuthedRequest,
+} from '../middleware/authMiddleware';
+import type { LeagueConfig } from '../types';
 
-function leagueFormatFromRequest(req: Request, config: Awaited<ReturnType<typeof readLeagueConfig>>) {
+function leagueFormatFromRequest(req: Request, config: LeagueConfig) {
   const teams = parseTeamSize(req.query.teams ?? req.body?.teams);
   const formatId = formatById(
     typeof req.query.format === 'string'
@@ -31,10 +38,11 @@ function leagueFormatFromRequest(req: Request, config: Awaited<ReturnType<typeof
 
 const router = Router();
 
-router.get('/overview', async (_req: Request, res: Response) => {
+router.get('/overview', protect, async (req: Request, res: Response) => {
   try {
-    const config = await readLeagueConfig();
-    const drafts = await readAllDrafts();
+    const userId = requireUserId(req);
+    const config = await readLeagueConfig(userId);
+    const drafts = await readAllDrafts(userId);
     const analyses = [];
     for (const draft of drafts) {
       analyses.push(await analyzeSeason(draft, config));
@@ -74,21 +82,25 @@ router.get('/td-streak', async (_req: Request, res: Response) => {
   }
 });
 
-router.get('/cheatsheet', async (req: Request, res: Response) => {
+router.get('/cheatsheet', optionalProtect, async (req: Request, res: Response) => {
   try {
     const scoring = req.query.scoring === 'standard' ? 'standard' : 'ppr';
-    const sheet = await buildCheatSheet(scoring);
+    const sheet = await buildCheatSheet(
+      scoring,
+      (req as AuthedRequest).user?._id?.toString()
+    );
     res.json(sheet);
   } catch (err) {
     res.status(500).json({ error: String(err) });
   }
 });
 
-router.get('/strategy', async (req: Request, res: Response) => {
+router.get('/strategy', protect, async (req: Request, res: Response) => {
   try {
-    const base = await readLeagueConfig();
+    const userId = requireUserId(req);
+    const base = await readLeagueConfig(userId);
     const { teams, formatId, config } = leagueFormatFromRequest(req, base);
-    const drafts = await readAllDrafts();
+    const drafts = await readAllDrafts(userId);
     const analyses = [];
     for (const draft of drafts) {
       analyses.push(await analyzeSeason(draft, base));
@@ -118,8 +130,9 @@ router.get('/strategy', async (req: Request, res: Response) => {
   }
 });
 
-router.post('/routes/replay', async (req: Request, res: Response) => {
+router.post('/routes/replay', protect, async (req: Request, res: Response) => {
   try {
+    const userId = requireUserId(req);
     const slot = Number(req.body?.slot);
     if (!Number.isFinite(slot) || slot < 1) {
       res.status(400).json({ error: 'slot is required' });
@@ -131,9 +144,9 @@ router.post('/routes/replay', async (req: Request, res: Response) => {
           .filter((l) => l && Number.isFinite(Number(l.round)) && typeof l.playerName === 'string')
           .map((l) => ({ round: Number(l.round), playerName: String(l.playerName) }))
       : [];
-    const base = await readLeagueConfig();
+    const base = await readLeagueConfig(userId);
     const { config } = leagueFormatFromRequest(req, base);
-    const drafts = await readAllDrafts();
+    const drafts = await readAllDrafts(userId);
     const playbook = await buildContenderPlaybook(drafts, base);
     const route = await replayDraftRoute(drafts, config, playbook, { slot, opening, locks });
     const board = await listRouteBoard();
@@ -226,10 +239,11 @@ router.get('/routes/news/article', async (req: Request, res: Response) => {
   }
 });
 
-router.get('/trends', async (_req: Request, res: Response) => {
+router.get('/trends', protect, async (req: Request, res: Response) => {
   try {
-    const config = await readLeagueConfig();
-    const drafts = await readAllDrafts();
+    const userId = requireUserId(req);
+    const config = await readLeagueConfig(userId);
+    const drafts = await readAllDrafts(userId);
     const analyses = [];
     for (const draft of drafts) {
       analyses.push(await analyzeSeason(draft, config));

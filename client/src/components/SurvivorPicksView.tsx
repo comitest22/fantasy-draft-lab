@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useUserPrefs } from '../hooks/useUserPrefs';
 import type { SurvivorBoard, SurvivorMode } from '../types';
 import { pctHeat } from '../utils/heatScale';
 import {
@@ -356,11 +357,26 @@ function PickDrop({
 }
 
 export default function SurvivorPicksView({ board, invert, mode }: { board: SurvivorBoard; invert: boolean; mode: SurvivorMode }) {
-  const [entries, setEntries] = useState<Entry[]>(() => loadEntries(mode));
+  const { prefs, ready, authenticated, patchPrefs } = useUserPrefs();
+  const [localEntries, setLocalEntries] = useState<Entry[]>(() => loadEntries(mode));
   const [openKey, setOpenKey] = useState<string | null>(null);
 
+  const accountEntries =
+    authenticated && ready
+      ? mode === 'win'
+        ? prefs.survivorPicksWin
+        : prefs.survivorPicksLose
+      : null;
+
+  const entries: Entry[] =
+    accountEntries && accountEntries.length > 0
+      ? accountEntries.map(parseEntry)
+      : accountEntries
+        ? [{ id: '1', lockedWeeks: [], chosen: [], startWeek: 1 }]
+        : localEntries;
+
   useEffect(() => {
-    setEntries(loadEntries(mode));
+    setLocalEntries(loadEntries(mode));
   }, [mode]);
 
   const optionsByWeek = useMemo(() => {
@@ -401,8 +417,12 @@ export default function SurvivorPicksView({ board, invert, mode }: { board: Surv
   );
 
   function write(next: Entry[]) {
-    setEntries(next);
-    saveEntries(mode, next);
+    if (authenticated) {
+      patchPrefs(mode === 'win' ? { survivorPicksWin: next } : { survivorPicksLose: next });
+    } else {
+      setLocalEntries(next);
+      saveEntries(mode, next);
+    }
   }
 
   function setPick(id: string, week: number, team: string) {

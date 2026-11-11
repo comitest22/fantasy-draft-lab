@@ -28,6 +28,52 @@ import type {
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '';
 
+let authToken: string | null = null;
+
+export function setAuthToken(token: string | null): void {
+  authToken = token;
+}
+
+export function getAuthToken(): string | null {
+  return authToken;
+}
+
+export type AuthUser = {
+  id: string;
+  username: string;
+  email: string;
+  displayName: string;
+};
+
+export type UserPrefs = {
+  survivorUsedWin: string[];
+  survivorUsedLose: string[];
+  survivorPicksWin: Array<{
+    id: string;
+    lockedWeeks: number[];
+    chosen: string[];
+    startWeek: number;
+  }>;
+  survivorPicksLose: Array<{
+    id: string;
+    lockedWeeks: number[];
+    chosen: string[];
+    startWeek: number;
+  }>;
+  tdStreak: {
+    used: string[];
+    altUsed: string[];
+    slots: Record<string, string>;
+    locked: string[];
+  };
+  cheatSheet: {
+    picked: string[];
+    highlighted: string[];
+    mine: string[];
+    boardsCollapsed?: boolean;
+  };
+};
+
 function isGet(init?: RequestInit): boolean {
   const method = (init?.method ?? 'GET').toUpperCase();
   return method === 'GET' || method === 'HEAD';
@@ -52,7 +98,15 @@ async function fetchJson<T>(url: string, init?: RequestInit, timeoutMs = 20000):
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const res = await fetch(`${API_BASE}${url}`, { ...init, signal: controller.signal });
+      const headers = new Headers(init?.headers);
+      if (authToken && !headers.has('Authorization')) {
+        headers.set('Authorization', `Bearer ${authToken}`);
+      }
+      const res = await fetch(`${API_BASE}${url}`, {
+        ...init,
+        headers,
+        signal: controller.signal,
+      });
       if (!res.ok) {
         const body = await res.json().catch(() => ({} as { error?: string }));
         throw new Error(body.error ?? `Request failed: ${res.status}`);
@@ -71,6 +125,50 @@ async function fetchJson<T>(url: string, init?: RequestInit, timeoutMs = 20000):
     }
   }
   throw last;
+}
+
+export function signup(payload: {
+  username: string;
+  email: string;
+  displayName?: string;
+  password: string;
+}): Promise<{ token: string; user: AuthUser }> {
+  return fetchJson('/api/auth/signup', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function login(payload: {
+  login: string;
+  password: string;
+}): Promise<{ token: string; user: AuthUser }> {
+  return fetchJson('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: payload.login,
+      username: payload.login,
+      password: payload.password,
+    }),
+  });
+}
+
+export function getAuthMe(): Promise<{ user: AuthUser }> {
+  return fetchJson('/api/auth/me');
+}
+
+export function getUserPrefs(): Promise<UserPrefs> {
+  return fetchJson('/api/prefs');
+}
+
+export function updateUserPrefs(prefs: Partial<UserPrefs>): Promise<UserPrefs> {
+  return fetchJson('/api/prefs', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(prefs),
+  });
 }
 
 export function listDrafts(): Promise<{ seasons: number[]; config: LeagueConfig }> {
