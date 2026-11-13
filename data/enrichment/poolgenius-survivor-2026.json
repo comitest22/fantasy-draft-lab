@@ -1605,7 +1605,7 @@
         },
         {
           "week": 9,
-          "winPct": null,
+          "winPct": 21,
           "opp": "JAX",
           "bye": false,
           "result": "L",
@@ -1861,8 +1861,8 @@
         },
         {
           "week": 8,
-          "winPct": 35,
-          "opp": "@SEA",
+          "winPct": 21,
+          "opp": "@JAX",
           "bye": false,
           "result": "W",
           "score": "34-17",
@@ -3428,6 +3428,60 @@
           "locked": false
         },
         {
+          "week": 9,
+          "winPct": 59,
+          "opp": "@PHI",
+          "bye": false,
+          "result": "W",
+          "score": "19-11",
+          "locked": true
+        },
+        {
+          "week": 10,
+          "winPct": 54,
+          "opp": "WAS",
+          "bye": false,
+          "result": "L",
+          "score": "21-24",
+          "locked": false
+        },
+        {
+          "week": 11,
+          "winPct": 51,
+          "opp": "JAX",
+          "bye": false,
+          "result": null,
+          "score": null,
+          "locked": false
+        },
+        {
+          "week": 12,
+          "winPct": 57,
+          "opp": "@IND",
+          "bye": false,
+          "result": null,
+          "score": null,
+          "locked": false
+        },
+        {
+          "week": 13,
+          "winPct": 34,
+          "opp": "SF",
+          "bye": false,
+          "result": null,
+          "score": null,
+          "locked": false
+        },
+        {
+          "week": 14,
+          "winPct": 25,
+          "opp": "@SEA",
+          "bye": false,
+          "result": null,
+          "score": null,
+          "locked": false
+        },
+        {
           "week": 15,
           "winPct": 26,
           "opp": "@LA",
@@ -4191,8 +4245,8 @@
         },
         {
           "week": 10,
-          "winPct": 81,
-          "opp": "@TEN",
+          "winPct": 46,
+          "opp": "@NYG",
           "bye": false,
           "result": "W",
           "score": "40-23",
@@ -13604,6 +13658,24 @@
           "locked": false
         },
         {
+          "week": 9,
+          "winPct": 59,
+          "opp": "@PHI",
+          "bye": false,
+          "result": "W",
+          "score": "19-11",
+          "locked": true
+        },
+        {
+          "week": 10,
+          "winPct": 19,
+          "opp": "JAX",
+          "bye": false,
+          "result": null,
+          "score": null,
+          "locked": false
+        },
+        {
           "week": 12,
           "winPct": 29,
           "opp": "@MIN",
@@ -14181,8 +14253,8 @@
         },
         {
           "week": 5,
-          "winPct": 56,
-          "opp": "CLE",
+          "winPct": 27,
+          "opp": "@JAX",
           "bye": false,
           "result": "W",
           "score": "17-12",

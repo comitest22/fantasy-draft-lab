@@ -244,7 +244,12 @@ function losePct(win: number | null): number | null {
 
 function cellFor(team: FileTeam, week: number) {
   const raw = team.future.find((c) => c.week === week);
-  return raw ? normalizePgFutureCell(raw) : undefined;
+  const cell = raw ? normalizePgFutureCell(raw) : undefined;
+  if (!cell || cell.bye || cell.winPct != null) return cell;
+  // Season grid / List View: when align dropped a %, use the board snap from when that week was current.
+  const snap = team.weekBoards?.[String(week)]?.pgWinPct;
+  if (snap == null || !Number.isFinite(snap)) return cell;
+  return { ...cell, winPct: snap };
 }
 
 function scheduleOppLabel(game: {

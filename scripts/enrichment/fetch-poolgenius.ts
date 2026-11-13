@@ -441,7 +441,14 @@ export async function run(weekArg?: number): Promise<number> {
       ev: team.ev,
       gameNotes: team.gameNotes ?? [],
     };
-    return { ...team, future, weekBoards };
+    // Heal season cells where align left winPct null but we still have that week's board %.
+    const futureFilled = future.map((cell) => {
+      if (cell.bye || cell.winPct != null) return cell;
+      const snap = weekBoards[String(cell.week)]?.pgWinPct;
+      if (snap == null || !Number.isFinite(snap)) return cell;
+      return { ...cell, winPct: snap };
+    });
+    return { ...team, future: futureFilled, weekBoards };
   });
   const lockedWeeks = new Set(
     teams.flatMap((team) => team.future.filter((cell) => cell.locked || cell.result).map((cell) => cell.week)),

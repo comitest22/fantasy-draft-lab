@@ -7903,9 +7903,19 @@ button.mt-player-open:hover {
 
 .mt-lineup-fa-table {
   width: 100%;
+  /* Auto so Player can size to the name+meta; fixed+equal cols crush D/ST nicknames. */
+  table-layout: auto;
   /* separate avoids white border flashes when React reorders rows on sort */
   border-collapse: separate;
   border-spacing: 0;
+}
+
+.mt-lineup-fa-table .mt-col-player,
+.mt-lineup-fa-table td.mt-col-player {
+  /* Wider than lineup’s 11.5rem player rail — strip shows nickname + TEAM POS. */
+  min-width: 14rem;
+  width: 22%;
+  overflow: visible;
 }
 
 .mt-lineup-fa-table th,
@@ -7975,6 +7985,19 @@ button.mt-player-open:hover {
 
 .mt-lineup-fa-player .mt-player-name {
   font-size: 0.82rem;
+}
+
+/* Prefer content width over Players-tab flex:1 1 0 (basis 0 → "Co…" crush). */
+.mt-lineup-fa-table button.mt-player-open {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.mt-lineup-fa-player .status-text,
+.mt-lineup-fa-player .mt-sos-toggle {
+  flex: 0 0 auto;
 }
 
 .mt-lineup-fa-meta {

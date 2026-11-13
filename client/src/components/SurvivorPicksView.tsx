@@ -84,22 +84,63 @@ function saveEntries(mode: SurvivorMode, entries: Entry[]) {
   localStorage.setItem(storeKey(mode), JSON.stringify(entries));
 }
 
-function locksFor(entry: Entry, weekCount: number): Array<string | null> {
-  const start = entry.startWeek ?? 1;
-  const locks: Array<string | null> = Array.from({ length: weekCount }, () => null);
-  for (let w = 1; w <= weekCount; w++) {
-    if (w < start) {
-      locks[w - 1] = SKIP_WEEK_LOCK;
-      continue;
-    }
-    const team = entry.chosen[w - 1] ?? '';
-    locks[w - 1] = team || null;
-  }
-  return locks;
-}
-
 function isWeekLocked(entry: Entry, week: number): boolean {
   return lockedWeekSet(entry.lockedWeeks).has(week);
+}
+
+/** BPA locks for every entry (keeps sparse locks + finished weeks; skips pre-start). */
+function entryBpaLocks(entries: Entry[], board: SurvivorBoard): Array<Array<string | null>> {
+  return entries.map((entry) =>
+    bpaLocks(
+      entry.chosen,
+      entry.lockedWeeks,
+      board.seasonRows,
+      board.currentWeek,
+      entry.startWeek ?? 1,
+    ),
+  );
+}
+
+/** Refill leftover weeks into `chosen` the same way as the Best Path Available button. */
+function computeBpaEntries(entries: Entry[], board: SurvivorBoard, invert: boolean): Entry[] {
+  const locks = entryBpaLocks(entries, board);
+  const { paths: nextPaths } = buildEntryPaths(board.seasonRows, invert, locks);
+  return entries.map((entry, i) => {
+    const start = entry.startWeek ?? 1;
+    const slots = nextPaths[i]?.slots ?? [];
+    const lock = locks[i] ?? [];
+    const chosen = slots.map((slot, week) => {
+      if (week + 1 < start) return '';
+      const locked = lock[week];
+      if (locked === SKIP_WEEK_LOCK) return '';
+      return locked ?? slot?.team ?? '';
+    });
+    return { ...entry, chosen };
+  });
+}
+
+function chosenChanged(prev: Entry[], next: Entry[]): boolean {
+  if (prev.length !== next.length) return true;
+  return prev.some((entry, i) => {
+    const other = next[i]?.chosen ?? [];
+    if (entry.chosen.length !== other.length) return true;
+    return entry.chosen.some((team, w) => (team || '') !== (other[w] || ''));
+  });
+}
+
+/** Identity for when auto-BPA should re-run (not every manual pick). */
+function bpaTriggerKey(mode: SurvivorMode, board: SurvivorBoard, entries: Entry[]): string {
+  return [
+    mode,
+    board.currentWeek,
+    board.pulledAt ?? board.lastUpdated ?? '',
+    entries
+      .map(
+        (e) =>
+          `${e.id}:${e.startWeek ?? 1}:${[...lockedWeekSet(e.lockedWeeks)].sort((a, b) => a - b).join(',')}`,
+      )
+      .join(';'),
+  ].join('|');
 }
 
 function LockIcon({ locked }: { locked: boolean }) {
@@ -405,15 +446,20 @@ export default function SurvivorPicksView({ board, invert, mode }: { board: Surv
     return map;
   }, [board.seasonRows, board.weeks, invert]);
 
-  const weekCount = board.weeks.length;
+  const bpaLocksByEntry = useMemo(
+    () => entryBpaLocks(entries, board),
+    [entries, board],
+  );
   const { paths } = useMemo(
-    () =>
-      buildEntryPaths(
-        board.seasonRows,
-        invert,
-        entries.map((entry) => locksFor(entry, weekCount)),
-      ),
-    [board.seasonRows, invert, entries, weekCount],
+    () => buildEntryPaths(board.seasonRows, invert, bpaLocksByEntry),
+    [board.seasonRows, invert, bpaLocksByEntry],
+  );
+
+  /** Hide week columns before the earliest entry start (mid-season tickets). */
+  const firstVisibleWeek = Math.min(...entries.map((e) => e.startWeek ?? 1));
+  const visibleWeeks = useMemo(
+    () => board.weeks.filter((w) => w >= firstVisibleWeek),
+    [board.weeks, firstVisibleWeek],
   );
 
   function write(next: Entry[]) {
@@ -424,6 +470,17 @@ export default function SurvivorPicksView({ board, invert, mode }: { board: Surv
       saveEntries(mode, next);
     }
   }
+
+  const appliedBpaKey = useRef<string | null>(null);
+  useEffect(() => {
+    if (authenticated && !ready) return;
+    const key = bpaTriggerKey(mode, board, entries);
+    if (appliedBpaKey.current === key) return;
+    appliedBpaKey.current = key;
+    const next = computeBpaEntries(entries, board, invert);
+    if (chosenChanged(entries, next)) write(next);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- write/entries intentional on key only
+  }, [authenticated, ready, mode, board, invert, entries]);
 
   function setPick(id: string, week: number, team: string) {
     write(
@@ -494,40 +551,19 @@ export default function SurvivorPicksView({ board, invert, mode }: { board: Surv
   }
 
   function applyBpa() {
-    const locks = entries.map((entry) =>
-      bpaLocks(
-        entry.chosen,
-        entry.lockedWeeks,
-        board.seasonRows,
-        board.currentWeek,
-        entry.startWeek ?? 1,
-      ),
-    );
-    const { paths: nextPaths } = buildEntryPaths(board.seasonRows, invert, locks);
-    write(
-      entries.map((entry, i) => {
-        const start = entry.startWeek ?? 1;
-        const slots = nextPaths[i]?.slots ?? [];
-        const lock = locks[i] ?? [];
-        const chosen = slots.map((slot, week) => {
-          if (week + 1 < start) return '';
-          const locked = lock[week];
-          if (locked === SKIP_WEEK_LOCK) return '';
-          return locked ?? slot?.team ?? '';
-        });
-        return { ...entry, chosen };
-      }),
-    );
+    appliedBpaKey.current = bpaTriggerKey(mode, board, entries);
+    write(computeBpaEntries(entries, board, invert));
   }
 
   return (
     <div>
       <p className="subtitle">
         Click any unlocked week to pick a team, then lock it to freeze that week. You can lock future weeks first and
-        run Best Path Available to fill around them. Unlock a week to edit it again. Leftover weeks are dealt across
-        tickets so no row hoards every top side. The number is that ticket’s chance of surviving the full slate
-        (product of weekly odds; finished W/L count as 100%/0%). Independent weeks make long paths look small — we also
-        show 1 in X.
+        run Best Path Available to refill around them (leftovers also refresh automatically when you open this tab or
+        the board week advances). Unlock a week to edit it again. Leftover weeks are dealt across tickets so no row
+        hoards every top side. Weeks before an entry’s start week are hidden. The number is that ticket’s chance of
+        surviving the full slate (product of weekly odds; finished W/L count as 100%/0%). Independent weeks make long
+        paths look small — we also show 1 in X.
       </p>
       <div className="surv-picks-toolbar">
         <button
@@ -544,7 +580,7 @@ export default function SurvivorPicksView({ board, invert, mode }: { board: Surv
           <thead>
             <tr>
               <th className="sos-chart-team">Entry</th>
-              {board.weeks.map((w) => (
+              {visibleWeeks.map((w) => (
                 <th key={w} className={w === board.currentWeek ? 'is-current' : undefined}>
                   <span className="surv-week-head">
                     <span className={`surv-current-label${w === board.currentWeek ? '' : ' is-ghost'}`}>
@@ -585,7 +621,7 @@ export default function SurvivorPicksView({ board, invert, mode }: { board: Surv
                       </button>
                     </div>
                   </td>
-                  {board.weeks.map((w) => {
+                  {visibleWeeks.map((w) => {
                     if (w < startWeek) {
                       return (
                         <td key={w}>
