@@ -67,16 +67,19 @@ function pickWeekStat(
   week: number,
   sourceId: number
 ): number | undefined {
-  const hit = stats.find(
+  // Prefer the usual projected/actual split; fall back without split — ESPN often
+  // omits or changes statSplitTypeId for players coming off a bye on future weeks.
+  const matches = stats.filter(
     (s) =>
-      s.seasonId === season &&
+      (s.seasonId == null || s.seasonId === season) &&
       s.scoringPeriodId === week &&
       s.statSourceId === sourceId &&
-      (s.statSplitTypeId === 1 || s.statSplitTypeId == null) &&
       s.appliedTotal != null &&
       Number.isFinite(s.appliedTotal)
   );
-  return hit?.appliedTotal != null ? round1(hit.appliedTotal) : undefined;
+  const preferred =
+    matches.find((s) => s.statSplitTypeId === 1 || s.statSplitTypeId == null) ?? matches[0];
+  return preferred?.appliedTotal != null ? round1(preferred.appliedTotal) : undefined;
 }
 
 function parseRoster(
@@ -139,12 +142,21 @@ export async function writeCommittedEspnWeekScoring(file: EspnWeekScoringFile): 
 }
 
 export async function readCommittedEspnWeekScoring(
-  season: number
+  season: number,
+  /** When set, only return the snapshot if it matches this scoring period. */
+  scoringPeriodId?: number
 ): Promise<Map<number, EspnWeekPlayerScoring> | null> {
   try {
     const raw = await fs.readFile(committedEspnWeekScoringPath(season), 'utf-8');
     const data = JSON.parse(raw) as EspnWeekScoringFile;
     if (!Array.isArray(data.players) || data.players.length === 0) return null;
+    if (
+      scoringPeriodId != null &&
+      data.scoringPeriodId != null &&
+      data.scoringPeriodId !== scoringPeriodId
+    ) {
+      return null;
+    }
     return new Map(data.players.map((p) => [p.espnId, p]));
   } catch {
     return null;
@@ -308,4 +320,35 @@ export async function fetchEspnWeekScoring(
 
   cache.set(cacheKey, { at: Date.now(), byId });
   return byId;
+}
+
+/**
+ * Fill blank week projections from public leaguedefaults (common for players
+ * who were on bye in the live week when viewing a later scoring period).
+ */
+export async function fillMissingWeekProjections(
+  byId: Map<number, EspnWeekPlayerScoring>,
+  season: number,
+  week: number,
+  espnIds: number[]
+): Promise<void> {
+  const missing = [...new Set(espnIds)].filter((id) => {
+    if (!Number.isFinite(id)) return false;
+    const row = byId.get(id);
+    return row == null || row.projectedPoints == null;
+  });
+  if (missing.length === 0) return;
+
+  await Promise.all(
+    missing.map(async (id) => {
+      const pts = await fetchEspnPublicWeekProjection(id, season, week);
+      if (pts == null) return;
+      const cur = byId.get(id);
+      if (cur) {
+        cur.projectedPoints = pts;
+        return;
+      }
+      byId.set(id, { espnId: id, projectedPoints: pts });
+    })
+  );
 }

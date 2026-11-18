@@ -319,24 +319,26 @@ export function updateLeagueConfig(config: LeagueConfig): Promise<{ ok: boolean 
 
 export function getMyTeam(
   season?: number,
-  opts?: { stats?: boolean }
+  opts?: { stats?: boolean; week?: number }
 ): Promise<MyTeamRosterView> {
   const params = new URLSearchParams();
   if (season != null) params.set('season', String(season));
   if (opts?.stats) params.set('stats', '1');
+  if (opts?.week != null) params.set('week', String(opts.week));
   const qs = params.toString() ? `?${params}` : '';
   return fetchJson(`/api/team${qs}`);
 }
 
 export function getFreeAgents(
   season?: number,
-  opts?: { position?: string; limit?: number; includeSos?: boolean }
+  opts?: { position?: string; limit?: number; includeSos?: boolean; week?: number }
 ): Promise<FreeAgentsView> {
   const params = new URLSearchParams();
   if (season != null) params.set('season', String(season));
   if (opts?.position && opts.position !== 'ALL') params.set('position', opts.position);
   if (opts?.limit != null) params.set('limit', String(opts.limit));
   if (opts?.includeSos) params.set('includeSos', '1');
+  if (opts?.week != null) params.set('week', String(opts.week));
   const qs = params.toString() ? `?${params}` : '';
   return fetchJson(`/api/team/free-agents${qs}`);
 }

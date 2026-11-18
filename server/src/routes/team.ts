@@ -48,6 +48,17 @@ function resolveLeagueId(raw?: unknown): number {
   return DEFAULT_ESPN_LEAGUE_ID;
 }
 
+function resolveViewWeek(raw?: unknown): number | undefined {
+  if (typeof raw === 'number' && Number.isFinite(raw)) {
+    return Math.min(18, Math.max(1, Math.round(raw)));
+  }
+  if (typeof raw === 'string' && raw.trim()) {
+    const n = parseInt(raw, 10);
+    if (!Number.isNaN(n)) return Math.min(18, Math.max(1, n));
+  }
+  return undefined;
+}
+
 async function resolveAuth(
   userId: string,
   body: { espnS2?: string; swid?: string }
@@ -117,7 +128,8 @@ router.get('/', async (req: Request, res: Response) => {
     }
     const includeStats =
       req.query.stats === '1' || req.query.stats === 'true' || req.query.stats === 'yes';
-    res.json(await enrichMyTeam(team, { stats: includeStats, userId }));
+    const week = resolveViewWeek(req.query.week);
+    res.json(await enrichMyTeam(team, { stats: includeStats, userId, week }));
   } catch (err) {
     sendEspnError(res, err);
   }
@@ -164,6 +176,7 @@ router.get('/free-agents', async (req: Request, res: Response) => {
         position: typeof req.query.position === 'string' ? req.query.position : undefined,
         limit: limit != null && !Number.isNaN(limit) ? limit : undefined,
         includeSos,
+        week: resolveViewWeek(req.query.week),
       })
     );
   } catch (err) {

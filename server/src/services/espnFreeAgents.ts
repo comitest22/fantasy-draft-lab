@@ -480,9 +480,15 @@ export async function fetchEspnFreeAgents(opts: {
   limit?: number;
   /** Remaining-schedule strips need SOS/OPRK slates (default true when limit ≤ 25; Players passes true). */
   includeSos?: boolean;
+  /** Lineup view week (1–18); defaults to live NFL week. */
+  week?: number;
 }): Promise<FreeAgentsView> {
   await enrichmentStore.load();
-  const week = enrichmentStore.currentWeek();
+  const liveWeek = enrichmentStore.currentWeek();
+  const week =
+    opts.week != null && Number.isFinite(opts.week)
+      ? Math.min(18, Math.max(1, Math.round(opts.week)))
+      : liveWeek;
   const position = parsePosFilter(opts.position);
   // ESPN allows large pages; keep a ceiling so Last/Score backfill stays bounded.
   const limit = Math.min(250, Math.max(1, opts.limit ?? 50));
