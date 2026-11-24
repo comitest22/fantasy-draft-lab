@@ -1,92 +1,91 @@
 {
   "season": 2026,
-  "scoringPeriodId": 11,
+  "scoringPeriodId": 12,
   "leagueId": 1735901,
   "teamId": 6,
-  "fetchedAt": "2026-11-20T22:02:16.491Z",
+  "fetchedAt": "2026-11-24T23:47:37.573Z",
   "players": [
     {
       "espnId": -16025,
-      "projectedPoints": 5.4,
-      "lastWeekPoints": -1,
-      "percentOwned": 46.8
+      "projectedPoints": 7.5,
+      "lastWeekPoints": 14,
+      "percentOwned": 49.4
     },
     {
       "espnId": -16007,
-      "projectedPoints": 6.5,
-      "percentOwned": 83.4
+      "projectedPoints": 6.2,
+      "lastWeekPoints": 12,
+      "percentOwned": 85.4
     },
     {
       "espnId": 3126486,
-      "projectedPoints": 10.3,
-      "lastWeekPoints": 25.9,
+      "projectedPoints": 10.9,
+      "lastWeekPoints": 7.7,
       "percentOwned": 83.3
     },
     {
       "espnId": 4241389,
-      "projectedPoints": 22.5,
-      "lastWeekPoints": 20.2,
+      "projectedPoints": 20.3,
+      "lastWeekPoints": 30.2,
       "percentOwned": 99.9
     },
     {
       "espnId": 4361741,
-      "projectedPoints": 17.6,
-      "lastWeekPoints": 31.7,
-      "percentOwned": 98.7
+      "projectedPoints": 18.8,
+      "lastWeekPoints": 22.2,
+      "percentOwned": 98.5
     },
     {
       "espnId": 4366031,
-      "projectedPoints": 10.4,
-      "weekScore": 5.7,
-      "lastWeekPoints": 5.1,
-      "percentOwned": 60.8
+      "projectedPoints": 8.9,
+      "lastWeekPoints": 5.7,
+      "percentOwned": 60.1
     },
     {
       "espnId": 4426385,
-      "projectedPoints": 0,
-      "lastWeekPoints": 9.4,
-      "percentOwned": 81.4
+      "projectedPoints": 11.7,
+      "percentOwned": 80.2
     },
     {
       "espnId": 4427366,
-      "projectedPoints": 13.1,
-      "lastWeekPoints": 14.8,
-      "percentOwned": 95.7
+      "projectedPoints": 13.8,
+      "lastWeekPoints": 19,
+      "percentOwned": 95.6
     },
     {
       "espnId": 4431452,
       "projectedPoints": 0,
-      "lastWeekPoints": 3,
-      "percentOwned": 86.2
+      "percentOwned": 79.8
     },
     {
       "espnId": 4567104,
-      "projectedPoints": 10.1,
-      "lastWeekPoints": 12,
-      "percentOwned": 90.4
+      "projectedPoints": 11,
+      "lastWeekPoints": 3,
+      "percentOwned": 90.5
     },
     {
       "espnId": 4569987,
-      "projectedPoints": 15.7,
-      "lastWeekPoints": 9.1,
-      "percentOwned": 96.4
+      "projectedPoints": 14.8,
+      "lastWeekPoints": 4.9,
+      "percentOwned": 96.1
     },
     {
       "espnId": 4711533,
-      "projectedPoints": 13.8,
-      "lastWeekPoints": 15.5,
-      "percentOwned": 89.9
+      "projectedPoints": 14,
+      "lastWeekPoints": 8.7,
+      "percentOwned": 89.6
     },
     {
       "espnId": 4723086,
-      "projectedPoints": 12.6,
-      "percentOwned": 96.5
+      "projectedPoints": 10.5,
+      "lastWeekPoints": 11.9,
+      "percentOwned": 96.7
     },
     {
       "espnId": 4871023,
-      "projectedPoints": 13.1,
-      "lastWeekPoints": 0,
-      "percentOwned": 85.2
+      "projectedPoints": 11.8,
+      "lastWeekPoints": 13.8,
+      "percentOwned": 85.6
     }
   ]
 }

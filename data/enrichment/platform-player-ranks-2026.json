@@ -1,9 +1,9 @@
 {
   "season": 2026,
-  "currentWeek": 11,
+  "currentWeek": 12,
   "scoring": "PPR",
   "rankScope": "positional",
-  "fetchedAt": "2026-11-20T22:02:16.088Z",
+  "fetchedAt": "2026-11-24T23:47:37.221Z",
   "byPlayer": {
     "jahmyr gibbs": {
       "espn": {
@@ -19,1044 +19,1143 @@
         "ros": 1
       }
     },
-    "james cook": {
+    "kenneth walker": {
       "espn": {
         "week": 2,
-        "ros": 4
+        "ros": 2
       },
       "sleeper": {
-        "week": 5,
-        "ros": 5
-      },
-      "cbs": {
-        "week": 4,
-        "ros": 6
-      }
-    },
-    "emmett johnson": {
-      "espn": {
-        "week": 3,
-        "ros": 34
-      },
-      "sleeper": {
-        "week": 19,
-        "ros": 56
-      },
-      "cbs": {
         "week": 2,
-        "ros": 18
-      }
-    },
-    "chuba hubbard": {
-      "espn": {
-        "week": 4,
-        "ros": 6
-      },
-      "sleeper": {
-        "week": 9,
-        "ros": 36
+        "ros": 11
       },
       "cbs": {
+        "ros": 12
+      }
+    },
+    "bucky irving": {
+      "espn": {
         "week": 3,
-        "ros": 7
+        "ros": 3
+      },
+      "sleeper": {
+        "week": 3,
+        "ros": 21
+      },
+      "cbs": {
+        "week": 5
+      }
+    },
+    "bhayshul tuten": {
+      "espn": {
+        "week": 4,
+        "ros": 10
+      },
+      "sleeper": {
+        "week": 10,
+        "ros": 23
+      },
+      "cbs": {
+        "week": 6,
+        "ros": 6
       }
     },
     "christian mccaffrey": {
       "espn": {
         "week": 5,
-        "ros": 3
+        "ros": 5
       },
       "sleeper": {
-        "week": 3,
+        "week": 5,
         "ros": 3
       },
       "cbs": {
+        "week": 8,
+        "ros": 3
+      }
+    },
+    "bijan robinson": {
+      "espn": {
         "week": 6,
+        "ros": 4
+      },
+      "sleeper": {
+        "week": 7,
         "ros": 2
+      },
+      "cbs": {
+        "week": 4,
+        "ros": 2
+      }
+    },
+    "cam skattebo": {
+      "espn": {
+        "week": 7,
+        "ros": 11
+      },
+      "sleeper": {
+        "week": 4,
+        "ros": 20
+      },
+      "cbs": {
+        "week": 20,
+        "ros": 17
       }
     },
     "javonte williams": {
       "espn": {
-        "week": 6,
-        "ros": 16
+        "week": 8,
+        "ros": 19
       },
       "sleeper": {
-        "week": 2,
+        "week": 6,
         "ros": 13
       },
       "cbs": {
-        "week": 7
+        "week": 11,
+        "ros": 16
+      }
+    },
+    "chuba hubbard": {
+      "espn": {
+        "week": 9,
+        "ros": 6
+      },
+      "sleeper": {
+        "week": 15,
+        "ros": 36
+      },
+      "cbs": {
+        "week": 12,
+        "ros": 8
+      }
+    },
+    "kyren williams": {
+      "espn": {
+        "week": 10,
+        "ros": 13
+      },
+      "sleeper": {
+        "week": 14,
+        "ros": 17
+      },
+      "cbs": {
+        "week": 10,
+        "ros": 7
+      }
+    },
+    "chase brown": {
+      "espn": {
+        "week": 11,
+        "ros": 12
+      },
+      "sleeper": {
+        "week": 12,
+        "ros": 7
+      },
+      "cbs": {
+        "week": 7,
+        "ros": 5
       }
     },
     "jonah coleman": {
       "espn": {
-        "week": 7,
-        "ros": 8
+        "week": 12,
+        "ros": 9
       },
       "sleeper": {
-        "week": 7,
+        "week": 8,
         "ros": 59
       },
       "cbs": {
-        "week": 10,
-        "ros": 11
-      }
-    },
-    "tony pollard": {
-      "espn": {
-        "week": 8,
-        "ros": 11
-      },
-      "sleeper": {
-        "week": 12,
-        "ros": 30
-      },
-      "cbs": {
-        "week": 5,
-        "ros": 9
-      }
-    },
-    "bucky irving": {
-      "espn": {
         "week": 9,
-        "ros": 5
-      },
-      "sleeper": {
-        "week": 6,
-        "ros": 21
-      },
-      "cbs": {
-        "week": 8,
-        "ros": 3
+        "ros": 11
       }
     },
-    "bhayshul tuten": {
+    "ashton jeanty": {
       "espn": {
-        "week": 10,
-        "ros": 7
-      },
-      "sleeper": {
-        "week": 10,
-        "ros": 23
-      },
-      "cbs": {
         "week": 13,
+        "ros": 17
+      },
+      "sleeper": {
+        "week": 20,
         "ros": 8
-      }
-    },
-    "dandre swift": {
-      "espn": {
-        "week": 11,
-        "ros": 14
-      },
-      "sleeper": {
-        "week": 4,
-        "ros": 16
       },
       "cbs": {
-        "week": 11,
-        "ros": 12
+        "week": 19,
+        "ros": 19
       }
     },
-    "jonathan taylor": {
+    "quinshon judkins": {
       "espn": {
-        "week": 12,
-        "ros": 20
-      },
-      "sleeper": {
-        "week": 15,
-        "ros": 4
-      },
-      "cbs": {
         "week": 14,
-        "ros": 24
+        "ros": 22
+      },
+      "sleeper": {
+        "week": 22,
+        "ros": 22
+      },
+      "cbs": {
+        "week": 21,
+        "ros": 18
       }
     },
     "jaylen warren": {
       "espn": {
-        "week": 13,
-        "ros": 13
+        "week": 15,
+        "ros": 14
       },
       "sleeper": {
-        "week": 14,
+        "week": 17,
         "ros": 25
       },
       "cbs": {
         "ros": 10
       }
     },
-    "chase brown": {
-      "espn": {
-        "week": 14,
-        "ros": 12
-      },
-      "sleeper": {
-        "week": 13,
-        "ros": 7
-      },
-      "cbs": {
-        "week": 9
-      }
-    },
     "derrick henry": {
       "espn": {
-        "week": 15,
-        "ros": 22
+        "week": 16,
+        "ros": 20
       },
       "sleeper": {
-        "week": 11,
+        "week": 18,
         "ros": 9
       },
       "cbs": {
-        "week": 12,
+        "week": 17,
         "ros": 15
       }
     },
-    "cam skattebo": {
+    "tony pollard": {
       "espn": {
-        "week": 16,
-        "ros": 10
+        "week": 17,
+        "ros": 8
       },
       "sleeper": {
-        "week": 8,
-        "ros": 20
+        "week": 21,
+        "ros": 30
+      },
+      "cbs": {
+        "week": 18,
+        "ros": 9
+      }
+    },
+    "james cook": {
+      "espn": {
+        "week": 18,
+        "ros": 7
+      },
+      "sleeper": {
+        "week": 9,
+        "ros": 5
+      },
+      "cbs": {
+        "week": 13,
+        "ros": 4
+      }
+    },
+    "saquon barkley": {
+      "espn": {
+        "week": 19,
+        "ros": 27
+      },
+      "sleeper": {
+        "week": 19,
+        "ros": 10
       },
       "cbs": {
         "week": 15,
+        "ros": 22
+      }
+    },
+    "jonathan taylor": {
+      "espn": {
+        "week": 20,
+        "ros": 25
+      },
+      "sleeper": {
+        "week": 13,
+        "ros": 4
+      },
+      "cbs": {
+        "week": 3,
+        "ros": 21
+      }
+    },
+    "dandre swift": {
+      "espn": {
+        "week": 21,
+        "ros": 15
+      },
+      "sleeper": {
+        "week": 11,
+        "ros": 16
+      },
+      "cbs": {
+        "week": 16,
         "ros": 13
       }
     },
     "ollie gordon": {
       "espn": {
-        "week": 17,
-        "ros": 15
+        "week": 22,
+        "ros": 24
       },
       "sleeper": {
-        "week": 21,
+        "week": 23,
         "ros": 97
       },
       "cbs": {
-        "week": 18,
-        "ros": 16
+        "week": 28,
+        "ros": 34
       }
     },
-    "ashton jeanty": {
+    "blake corum": {
       "espn": {
-        "week": 18,
-        "ros": 19
+        "week": 23,
+        "ros": 29
       },
       "sleeper": {
-        "week": 20,
-        "ros": 8
+        "week": 26,
+        "ros": 40
       },
       "cbs": {
-        "week": 17,
-        "ros": 17
-      }
-    },
-    "david montgomery": {
-      "espn": {
-        "week": 19,
-        "ros": 25
-      },
-      "sleeper": {
-        "week": 16,
-        "ros": 19
-      },
-      "cbs": {
-        "week": 21
-      }
-    },
-    "omarion hampton": {
-      "espn": {
-        "week": 20,
-        "ros": 27
-      },
-      "sleeper": {
-        "week": 22,
-        "ros": 12
-      },
-      "cbs": {
-        "week": 19,
-        "ros": 23
+        "week": 24,
+        "ros": 26
       }
     },
     "breece hall": {
       "espn": {
-        "week": 21,
+        "week": 24,
         "ros": 26
       },
       "sleeper": {
-        "week": 17,
+        "week": 24,
         "ros": 15
       },
       "cbs": {
-        "week": 16,
-        "ros": 19
+        "week": 14,
+        "ros": 20
       }
     },
-    "saquon barkley": {
+    "omarion hampton": {
       "espn": {
-        "week": 22,
-        "ros": 17
+        "week": 25,
+        "ros": 28
       },
       "sleeper": {
-        "week": 18,
-        "ros": 10
+        "week": 31,
+        "ros": 12
       },
       "cbs": {
-        "week": 20,
-        "ros": 22
+        "ros": 25
+      }
+    },
+    "rhamondre stevenson": {
+      "espn": {
+        "week": 26,
+        "ros": 21
+      },
+      "sleeper": {
+        "week": 16,
+        "ros": 27
+      },
+      "cbs": {
+        "week": 23,
+        "ros": 23
       }
     },
     "travis etienne": {
       "espn": {
-        "week": 23,
-        "ros": 24
+        "week": 27,
+        "ros": 23
       },
       "sleeper": {
-        "week": 26,
+        "week": 25,
         "ros": 18
       },
       "cbs": {
-        "week": 23,
-        "ros": 29
+        "week": 26
       }
     },
-    "rico dowdle": {
+    "zach charbonnet": {
       "espn": {
-        "week": 24,
-        "ros": 35
-      },
-      "sleeper": {
-        "week": 29,
-        "ros": 28
-      },
-      "cbs": {
-        "week": 35,
-        "ros": 37
-      }
-    },
-    "kyle monangai": {
-      "espn": {
-        "week": 25,
-        "ros": 38
-      },
-      "sleeper": {
         "week": 28,
-        "ros": 32
-      },
-      "cbs": {
-        "week": 22,
-        "ros": 26
-      }
-    },
-    "kenny gainwell": {
-      "espn": {
-        "week": 26,
-        "ros": 33
+        "ros": 18
       },
       "sleeper": {
-        "week": 39,
-        "ros": 34
+        "week": 33,
+        "ros": 55
+      },
+      "cbs": {
+        "week": 33,
+        "ros": 24
       }
     },
     "jordan mason": {
       "espn": {
-        "week": 27,
-        "ros": 30
-      },
-      "sleeper": {
-        "week": 24,
-        "ros": 33
-      },
-      "cbs": {
-        "week": 33,
-        "ros": 36
-      }
-    },
-    "jk dobbins": {
-      "espn": {
-        "week": 28,
-        "ros": 46
-      },
-      "sleeper": {
-        "week": 30,
-        "ros": 29
-      },
-      "cbs": {
-        "week": 42,
-        "ros": 50
-      }
-    },
-    "aaron jones": {
-      "espn": {
         "week": 29,
         "ros": 32
       },
       "sleeper": {
-        "week": 25,
-        "ros": 39
-      },
-      "cbs": {
-        "week": 24,
-        "ros": 27
-      }
-    },
-    "justice hill": {
-      "espn": {
-        "week": 30,
-        "ros": 44
-      },
-      "sleeper": {
-        "week": 36,
-        "ros": 54
-      },
-      "cbs": {
-        "week": 26,
-        "ros": 43
-      }
-    },
-    "emari demercado": {
-      "espn": {
-        "week": 31,
-        "ros": 73
-      },
-      "sleeper": {
-        "week": 33,
-        "ros": 64
-      },
-      "cbs": {
-        "week": 43
-      }
-    },
-    "alvin kamara": {
-      "espn": {
-        "week": 32,
-        "ros": 37
-      },
-      "sleeper": {
-        "week": 41,
-        "ros": 61
-      },
-      "cbs": {
-        "week": 40,
-        "ros": 44
-      }
-    },
-    "tyjae spears": {
-      "espn": {
-        "week": 33,
-        "ros": 47
-      },
-      "sleeper": {
-        "week": 34,
-        "ros": 44
-      },
-      "cbs": {
-        "week": 38,
-        "ros": 51
-      }
-    },
-    "samaje perine": {
-      "espn": {
-        "week": 34,
-        "ros": 40
-      },
-      "sleeper": {
-        "week": 35,
-        "ros": 53
+        "week": 29,
+        "ros": 33
       },
       "cbs": {
         "week": 37,
-        "ros": 48
-      }
-    },
-    "rachaad white": {
-      "espn": {
-        "week": 35,
-        "ros": 39
-      },
-      "sleeper": {
-        "week": 27,
-        "ros": 42
-      },
-      "cbs": {
-        "week": 34,
-        "ros": 38
-      }
-    },
-    "braelon allen": {
-      "espn": {
-        "week": 36,
-        "ros": 49
-      },
-      "sleeper": {
-        "week": 23,
-        "ros": 73
-      },
-      "cbs": {
-        "week": 25,
-        "ros": 31
+        "ros": 36
       }
     },
     "jacory croskeymerritt": {
       "espn": {
-        "week": 37,
-        "ros": 41
+        "week": 30,
+        "ros": 31
       },
       "sleeper": {
-        "week": 32,
+        "week": 43,
         "ros": 43
       },
       "cbs": {
+        "week": 25,
+        "ros": 29
+      }
+    },
+    "dylan sampson": {
+      "espn": {
         "week": 31,
+        "ros": 33
+      },
+      "sleeper": {
+        "week": 32,
+        "ros": 48
+      },
+      "cbs": {
+        "week": 29,
         "ros": 30
       }
     },
-    "bam knight": {
+    "david montgomery": {
+      "espn": {
+        "week": 32,
+        "ros": 30
+      },
+      "sleeper": {
+        "week": 30,
+        "ros": 19
+      },
+      "cbs": {
+        "week": 34,
+        "ros": 42
+      }
+    },
+    "aaron jones": {
+      "espn": {
+        "week": 33,
+        "ros": 34
+      },
+      "sleeper": {
+        "week": 28,
+        "ros": 39
+      },
+      "cbs": {
+        "week": 30,
+        "ros": 33
+      }
+    },
+    "justice hill": {
+      "espn": {
+        "week": 34,
+        "ros": 39
+      },
+      "sleeper": {
+        "week": 44,
+        "ros": 54
+      },
+      "cbs": {
+        "week": 27,
+        "ros": 32
+      }
+    },
+    "kenny gainwell": {
+      "espn": {
+        "week": 35,
+        "ros": 35
+      },
+      "sleeper": {
+        "week": 50,
+        "ros": 34
+      }
+    },
+    "austin ekeler": {
+      "espn": {
+        "week": 36,
+        "ros": 38
+      },
+      "sleeper": {
+        "week": 61,
+        "ros": 109
+      },
+      "cbs": {
+        "week": 48
+      }
+    },
+    "rico dowdle": {
+      "espn": {
+        "week": 37,
+        "ros": 36
+      },
+      "sleeper": {
+        "week": 40,
+        "ros": 28
+      },
+      "cbs": {
+        "week": 39
+      }
+    },
+    "samaje perine": {
       "espn": {
         "week": 38,
-        "ros": 66
+        "ros": 41
+      },
+      "sleeper": {
+        "week": 38,
+        "ros": 53
+      },
+      "cbs": {
+        "week": 38
       }
     },
     "tyler allgeier": {
       "espn": {
         "week": 39,
-        "ros": 48
+        "ros": 50
       },
       "sleeper": {
-        "week": 31,
+        "week": 27,
         "ros": 50
       },
       "cbs": {
-        "week": 27
+        "ros": 39
+      }
+    },
+    "woody marks": {
+      "espn": {
+        "week": 40,
+        "ros": 42
+      },
+      "sleeper": {
+        "week": 37,
+        "ros": 49
+      },
+      "cbs": {
+        "week": 32,
+        "ros": 28
+      }
+    },
+    "bam knight": {
+      "espn": {
+        "week": 41,
+        "ros": 65
+      }
+    },
+    "braelon allen": {
+      "espn": {
+        "week": 42,
+        "ros": 45
+      },
+      "sleeper": {
+        "week": 34,
+        "ros": 73
+      },
+      "cbs": {
+        "week": 22,
+        "ros": 35
+      }
+    },
+    "jadarian price": {
+      "espn": {
+        "week": 43,
+        "ros": 37
+      },
+      "sleeper": {
+        "week": 45,
+        "ros": 26
+      }
+    },
+    "kyle monangai": {
+      "espn": {
+        "week": 44,
+        "ros": 43
+      },
+      "sleeper": {
+        "week": 42,
+        "ros": 32
+      },
+      "cbs": {
+        "week": 35,
+        "ros": 37
+      }
+    },
+    "emmett johnson": {
+      "espn": {
+        "week": 45,
+        "ros": 40
+      },
+      "sleeper": {
+        "week": 47,
+        "ros": 56
+      },
+      "cbs": {
+        "week": 2,
+        "ros": 14
       }
     },
     "kimani vidal": {
       "espn": {
-        "week": 40,
-        "ros": 50
+        "week": 46,
+        "ros": 47
       },
       "sleeper": {
-        "week": 38,
+        "week": 46,
         "ros": 63
       },
       "cbs": {
-        "week": 30,
-        "ros": 42
-      }
-    },
-    "keaton mitchell": {
-      "espn": {
-        "week": 41,
-        "ros": 54
-      },
-      "sleeper": {
-        "week": 42,
-        "ros": 47
-      },
-      "cbs": {
-        "week": 32,
-        "ros": 41
-      }
-    },
-    "kaelon black": {
-      "espn": {
-        "week": 42,
-        "ros": 42
-      },
-      "sleeper": {
-        "week": 49,
-        "ros": 51
-      },
-      "cbs": {
-        "week": 46,
-        "ros": 47
+        "week": 40,
+        "ros": 38
       }
     },
     "mike washington": {
       "espn": {
-        "week": 43,
-        "ros": 51
+        "week": 47,
+        "ros": 49
       },
       "sleeper": {
-        "week": 45,
+        "week": 51,
         "ros": 46
       },
       "cbs": {
-        "week": 45,
-        "ros": 54
+        "week": 51,
+        "ros": 53
       }
     },
     "chris rodriguez": {
       "espn": {
-        "week": 44,
-        "ros": 52
+        "week": 48,
+        "ros": 51
       },
       "sleeper": {
-        "week": 44,
+        "week": 35,
         "ros": 41
-      },
-      "cbs": {
-        "week": 29,
-        "ros": 40
-      }
-    },
-    "seth mcgowan": {
-      "espn": {
-        "week": 45,
-        "ros": 63
-      },
-      "sleeper": {
-        "week": 40,
-        "ros": 77
-      },
-      "cbs": {
-        "week": 39,
-        "ros": 49
-      }
-    },
-    "will shipley": {
-      "espn": {
-        "week": 46,
-        "ros": 55
-      },
-      "sleeper": {
-        "week": 53,
-        "ros": 79
-      },
-      "cbs": {
-        "week": 81
-      }
-    },
-    "ty johnson": {
-      "espn": {
-        "week": 47,
-        "ros": 56
-      },
-      "sleeper": {
-        "week": 43,
-        "ros": 70
       },
       "cbs": {
         "week": 36
       }
     },
-    "israel abanikanda": {
-      "espn": {
-        "week": 48,
-        "ros": 65
-      },
-      "sleeper": {
-        "week": 46,
-        "ros": 80
-      }
-    },
-    "jaydn ott": {
+    "kaelon black": {
       "espn": {
         "week": 49,
-        "ros": 79
+        "ros": 46
       },
       "sleeper": {
-        "week": 64,
-        "ros": 104
+        "week": 63,
+        "ros": 51
       },
       "cbs": {
-        "week": 54
-      }
-    },
-    "audric estime": {
-      "espn": {
-        "week": 50,
-        "ros": 58
-      },
-      "sleeper": {
-        "week": 47,
-        "ros": 98
-      },
-      "cbs": {
-        "week": 41,
-        "ros": 45
-      }
-    },
-    "jonathon brooks": {
-      "espn": {
-        "week": 51,
-        "ros": 61
-      },
-      "sleeper": {
-        "week": 51,
-        "ros": 31
-      },
-      "cbs": {
+        "week": 54,
         "ros": 52
       }
     },
-    "nate carter": {
+    "corey kiner": {
       "espn": {
-        "week": 52,
-        "ros": 80
-      },
-      "cbs": {
-        "week": 55
-      }
-    },
-    "austin ekeler": {
-      "espn": {
-        "week": 53,
-        "ros": 59
-      },
-      "sleeper": {
-        "week": 48,
-        "ros": 109
-      },
-      "cbs": {
-        "week": 48,
-        "ros": 57
-      }
-    },
-    "sione vaki": {
-      "espn": {
-        "week": 54,
-        "ros": 60
-      },
-      "sleeper": {
-        "week": 52,
-        "ros": 138
-      },
-      "cbs": {
-        "week": 49,
-        "ros": 58
-      }
-    },
-    "devin singletary": {
-      "espn": {
-        "week": 55,
-        "ros": 62
-      },
-      "sleeper": {
         "week": 50,
-        "ros": 84
+        "ros": 52
+      },
+      "sleeper": {
+        "week": 41
       },
       "cbs": {
-        "week": 44,
-        "ros": 46
+        "week": 45,
+        "ros": 50
+      }
+    },
+    "keaton mitchell": {
+      "espn": {
+        "week": 51,
+        "ros": 54
+      },
+      "sleeper": {
+        "week": 52,
+        "ros": 47
+      },
+      "cbs": {
+        "week": 41,
+        "ros": 40
       }
     },
     "jaylen wright": {
       "espn": {
-        "week": 56,
-        "ros": 64
+        "week": 52,
+        "ros": 55
       },
       "sleeper": {
-        "week": 56,
+        "week": 67,
         "ros": 75
       },
       "cbs": {
-        "week": 50,
-        "ros": 59
+        "ros": 58
       }
     },
-    "ray davis": {
+    "kaleb johnson": {
       "espn": {
-        "week": 57,
-        "ros": 69
+        "week": 53,
+        "ros": 63
       },
       "sleeper": {
-        "week": 61,
-        "ros": 58
+        "week": 49,
+        "ros": 81
       },
       "cbs": {
-        "week": 66
+        "week": 46,
+        "ros": 54
       }
     },
-    "kyle juszczyk": {
+    "marshawn lloyd": {
+      "espn": {
+        "week": 54,
+        "ros": 74
+      },
+      "sleeper": {
+        "week": 48,
+        "ros": 35
+      },
+      "cbs": {
+        "week": 50,
+        "ros": 55
+      }
+    },
+    "ty johnson": {
+      "espn": {
+        "week": 55,
+        "ros": 53
+      },
+      "sleeper": {
+        "week": 57,
+        "ros": 70
+      },
+      "cbs": {
+        "week": 44,
+        "ros": 43
+      }
+    },
+    "alvin kamara": {
+      "espn": {
+        "week": 56,
+        "ros": 56
+      },
+      "sleeper": {
+        "week": 54,
+        "ros": 61
+      },
+      "cbs": {
+        "week": 47,
+        "ros": 45
+      }
+    },
+    "will shipley": {
+      "espn": {
+        "week": 57,
+        "ros": 60
+      },
+      "sleeper": {
+        "week": 53,
+        "ros": 79
+      }
+    },
+    "chris brooks": {
       "espn": {
         "week": 58,
         "ros": 70
+      },
+      "sleeper": {
+        "week": 59,
+        "ros": 68
       }
     },
-    "lequint allen": {
+    "jonathon brooks": {
       "espn": {
         "week": 59,
-        "ros": 72
+        "ros": 57
+      },
+      "sleeper": {
+        "week": 56,
+        "ros": 31
+      },
+      "cbs": {
+        "week": 49,
+        "ros": 49
+      }
+    },
+    "sione vaki": {
+      "espn": {
+        "week": 60,
+        "ros": 59
       },
       "sleeper": {
         "week": 60,
-        "ros": 69
+        "ros": 138
       },
       "cbs": {
-        "week": 82
+        "week": 57,
+        "ros": 56
       }
     },
-    "deejay dallas": {
+    "michael carter": {
       "espn": {
-        "week": 60,
-        "ros": 74
+        "week": 61,
+        "ros": 58
+      },
+      "sleeper": {
+        "week": 69,
+        "ros": 114
+      }
+    },
+    "khalil herbert": {
+      "espn": {
+        "week": 62,
+        "ros": 61
       },
       "sleeper": {
         "week": 62
       },
       "cbs": {
-        "week": 71,
-        "ros": 80
+        "week": 58,
+        "ros": 67
       }
     },
-    "hunter luepke": {
-      "espn": {
-        "week": 61,
-        "ros": 76
-      },
-      "cbs": {
-        "week": 68
-      }
-    },
-    "kaytron allen": {
-      "espn": {
-        "week": 62,
-        "ros": 75
-      },
-      "sleeper": {
-        "week": 57,
-        "ros": 74
-      },
-      "cbs": {
-        "week": 76
-      }
-    },
-    "kene nwangwu": {
+    "devin singletary": {
       "espn": {
         "week": 63,
-        "ros": 82
-      },
-      "sleeper": {
-        "week": 87
-      },
-      "cbs": {
-        "week": 78
-      }
-    },
-    "dylan laube": {
-      "espn": {
-        "week": 64,
-        "ros": 81
-      },
-      "sleeper": {
-        "week": 74,
-        "ros": 103
-      },
-      "cbs": {
-        "week": 74
-      }
-    },
-    "trevor etienne": {
-      "espn": {
-        "week": 65,
-        "ros": 84
-      },
-      "sleeper": {
-        "week": 73,
-        "ros": 78
-      },
-      "cbs": {
-        "week": 79
-      }
-    },
-    "sean tucker": {
-      "espn": {
-        "week": 66,
-        "ros": 86
-      },
-      "sleeper": {
-        "week": 59,
-        "ros": 72
-      },
-      "cbs": {
-        "week": 70,
-        "ros": 71
-      }
-    },
-    "anthony tyus": {
-      "espn": {
-        "week": 67,
-        "ros": 85
-      },
-      "sleeper": {
-        "week": 84
-      }
-    },
-    "jacob saylors": {
-      "espn": {
-        "week": 68,
-        "ros": 87
-      },
-      "sleeper": {
-        "week": 77,
-        "ros": 91
-      },
-      "cbs": {
-        "week": 85
-      }
-    },
-    "ameer abdullah": {
-      "espn": {
-        "week": 69,
-        "ros": 88
-      },
-      "sleeper": {
-        "week": 66,
-        "ros": 129
-      },
-      "cbs": {
-        "week": 73
-      }
-    },
-    "jordan james": {
-      "espn": {
-        "week": 70,
-        "ros": 89
-      },
-      "sleeper": {
-        "week": 71,
-        "ros": 85
-      },
-      "cbs": {
-        "week": 75
-      }
-    },
-    "rasheen ali": {
-      "espn": {
-        "week": 71,
-        "ros": 90
-      },
-      "sleeper": {
-        "week": 78,
-        "ros": 76
-      },
-      "cbs": {
-        "week": 83
-      }
-    },
-    "tahj brooks": {
-      "espn": {
-        "week": 72,
-        "ros": 91
-      },
-      "sleeper": {
-        "week": 68,
-        "ros": 95
-      },
-      "cbs": {
-        "week": 84
-      }
-    },
-    "isaiah davis": {
-      "espn": {
-        "week": 73,
-        "ros": 92
-      },
-      "sleeper": {
-        "week": 75,
         "ros": 62
       },
+      "sleeper": {
+        "week": 55,
+        "ros": 84
+      },
       "cbs": {
-        "week": 63,
-        "ros": 77
+        "week": 43,
+        "ros": 44
       }
     },
-    "adam randall": {
+    "jk dobbins": {
       "espn": {
-        "week": 74,
-        "ros": 93
+        "week": 64,
+        "ros": 64
       },
       "sleeper": {
-        "week": 81,
-        "ros": 86
+        "ros": 29
+      },
+      "cbs": {
+        "ros": 41
+      }
+    },
+    "dj giddens": {
+      "espn": {
+        "week": 65,
+        "ros": 76
+      },
+      "sleeper": {
+        "week": 65,
+        "ros": 87
       },
       "cbs": {
         "week": 56
       }
     },
-    "aj dillon": {
+    "kyle juszczyk": {
+      "espn": {
+        "week": 66,
+        "ros": 67
+      }
+    },
+    "rachaad white": {
+      "espn": {
+        "week": 67,
+        "ros": 69
+      },
+      "sleeper": {
+        "week": 39,
+        "ros": 42
+      },
+      "cbs": {
+        "week": 52,
+        "ros": 47
+      }
+    },
+    "ray davis": {
+      "espn": {
+        "week": 68,
+        "ros": 68
+      },
+      "sleeper": {
+        "week": 76,
+        "ros": 58
+      },
+      "cbs": {
+        "ros": 79
+      }
+    },
+    "lequint allen": {
+      "espn": {
+        "week": 69,
+        "ros": 71
+      },
+      "sleeper": {
+        "week": 71,
+        "ros": 69
+      }
+    },
+    "deejay dallas": {
+      "espn": {
+        "week": 70,
+        "ros": 72
+      },
+      "sleeper": {
+        "week": 74
+      },
+      "cbs": {
+        "week": 80,
+        "ros": 76
+      }
+    },
+    "lan larison": {
+      "espn": {
+        "week": 71,
+        "ros": 73
+      },
+      "sleeper": {
+        "week": 70
+      },
+      "cbs": {
+        "ros": 71
+      }
+    },
+    "hunter luepke": {
+      "espn": {
+        "week": 72,
+        "ros": 75
+      },
+      "cbs": {
+        "week": 81
+      }
+    },
+    "dylan laube": {
+      "espn": {
+        "week": 73,
+        "ros": 77
+      },
+      "sleeper": {
+        "week": 89,
+        "ros": 103
+      }
+    },
+    "ronnie rivers": {
+      "espn": {
+        "week": 74,
+        "ros": 78
+      },
+      "sleeper": {
+        "week": 109,
+        "ros": 118
+      }
+    },
+    "kene nwangwu": {
       "espn": {
         "week": 75,
-        "ros": 94
+        "ros": 79
       },
       "sleeper": {
-        "week": 79
+        "week": 106
       },
       "cbs": {
-        "week": 80
+        "week": 83
       }
     },
-    "bijan robinson": {
+    "ameer abdullah": {
       "espn": {
         "week": 76,
-        "ros": 9
+        "ros": 80
       },
       "sleeper": {
-        "ros": 2
+        "week": 85,
+        "ros": 129
       },
       "cbs": {
-        "ros": 4
+        "week": 78
       }
     },
-    "blake corum": {
+    "trevor etienne": {
       "espn": {
         "week": 77,
-        "ros": 31
+        "ros": 81
       },
       "sleeper": {
-        "ros": 40
+        "week": 91,
+        "ros": 78
       },
       "cbs": {
-        "ros": 32
+        "week": 84
+      }
+    },
+    "anthony tyus": {
+      "espn": {
+        "week": 78,
+        "ros": 82
+      },
+      "sleeper": {
+        "week": 99
+      }
+    },
+    "kaytron allen": {
+      "espn": {
+        "week": 79,
+        "ros": 83
+      },
+      "sleeper": {
+        "week": 68,
+        "ros": 74
+      },
+      "cbs": {
+        "week": 82
+      }
+    },
+    "jacob saylors": {
+      "espn": {
+        "week": 80,
+        "ros": 84
+      },
+      "sleeper": {
+        "week": 95,
+        "ros": 91
+      }
+    },
+    "sean tucker": {
+      "espn": {
+        "week": 81,
+        "ros": 86
+      },
+      "sleeper": {
+        "week": 73,
+        "ros": 72
+      },
+      "cbs": {
+        "week": 77
+      }
+    },
+    "jordan james": {
+      "espn": {
+        "week": 82,
+        "ros": 85
+      },
+      "sleeper": {
+        "week": 93,
+        "ros": 85
+      }
+    },
+    "jaydon blue": {
+      "espn": {
+        "week": 83,
+        "ros": 87
+      },
+      "sleeper": {
+        "week": 88,
+        "ros": 66
+      },
+      "cbs": {
+        "week": 65
+      }
+    },
+    "tahj brooks": {
+      "espn": {
+        "week": 84,
+        "ros": 88
+      },
+      "sleeper": {
+        "week": 80,
+        "ros": 95
+      }
+    },
+    "isaiah davis": {
+      "espn": {
+        "week": 85,
+        "ros": 89
+      },
+      "sleeper": {
+        "week": 92,
+        "ros": 62
+      },
+      "cbs": {
+        "ros": 81
+      }
+    },
+    "adam randall": {
+      "espn": {
+        "week": 86,
+        "ros": 90
+      },
+      "sleeper": {
+        "week": 98,
+        "ros": 86
+      },
+      "cbs": {
+        "week": 61
+      }
+    },
+    "aj dillon": {
+      "espn": {
+        "week": 87,
+        "ros": 91
+      },
+      "sleeper": {
+        "week": 96
+      }
+    },
+    "audric estime": {
+      "espn": {
+        "week": 88,
+        "ros": 92
+      },
+      "sleeper": {
+        "ros": 98
+      },
+      "cbs": {
+        "ros": 46
       }
     },
     "brashard smith": {
       "espn": {
-        "week": 78,
-        "ros": 95
+        "week": 89,
+        "ros": 93
       },
       "sleeper": {
         "ros": 89
       },
       "cbs": {
-        "ros": 72
+        "ros": 74
       }
     },
     "brian robinson": {
       "espn": {
-        "week": 79,
-        "ros": 96
+        "week": 90,
+        "ros": 94
       },
       "sleeper": {
         "ros": 52
       }
     },
-    "chris brooks": {
-      "espn": {
-        "week": 80,
-        "ros": 71
-      },
-      "sleeper": {
-        "ros": 68
-      }
-    },
-    "corey kiner": {
-      "espn": {
-        "week": 81,
-        "ros": 57
-      },
-      "cbs": {
-        "ros": 55
-      }
-    },
     "dameon pierce": {
       "espn": {
-        "week": 82,
-        "ros": 97
+        "week": 91,
+        "ros": 95
       },
       "sleeper": {
         "ros": 133
@@ -1064,22 +1163,22 @@
     },
     "dare ogunbowale": {
       "espn": {
-        "week": 83,
-        "ros": 98
+        "week": 92,
+        "ros": 96
       },
       "sleeper": {
-        "week": 54,
+        "week": 84,
         "ros": 111
       },
       "cbs": {
-        "week": 65,
-        "ros": 79
+        "week": 75,
+        "ros": 73
       }
     },
     "devon achane": {
       "espn": {
-        "week": 84,
-        "ros": 99
+        "week": 93,
+        "ros": 97
       },
       "sleeper": {
         "ros": 6
@@ -1087,78 +1186,66 @@
     },
     "demond claiborne": {
       "espn": {
-        "week": 85,
-        "ros": 100
+        "week": 94,
+        "ros": 98
       },
       "sleeper": {
         "ros": 94
       }
     },
-    "dj giddens": {
-      "espn": {
-        "week": 86,
-        "ros": 101
-      },
-      "sleeper": {
-        "week": 85,
-        "ros": 87
-      },
-      "cbs": {
-        "week": 67,
-        "ros": 74
-      }
-    },
-    "dylan sampson": {
-      "espn": {
-        "week": 87,
-        "ros": 36
-      },
-      "sleeper": {
-        "ros": 48
-      },
-      "cbs": {
-        "ros": 35
-      }
-    },
     "eli heidenreich": {
       "espn": {
-        "week": 88,
-        "ros": 102
+        "week": 95,
+        "ros": 99
       },
       "sleeper": {
-        "week": 86
+        "week": 102
       },
       "cbs": {
-        "week": 61
+        "week": 68
       }
     },
     "elijah mitchell": {
       "espn": {
-        "week": 89,
-        "ros": 103
+        "week": 96,
+        "ros": 100
       },
       "sleeper": {
-        "week": 55,
         "ros": 110
       },
       "cbs": {
-        "week": 47,
-        "ros": 68
+        "week": 74
       }
     },
     "emanuel wilson": {
       "espn": {
-        "week": 90,
-        "ros": 104
+        "week": 97,
+        "ros": 101
       },
       "sleeper": {
         "ros": 67
+      },
+      "cbs": {
+        "week": 70
+      }
+    },
+    "emari demercado": {
+      "espn": {
+        "week": 98,
+        "ros": 102
+      },
+      "sleeper": {
+        "week": 72,
+        "ros": 64
+      },
+      "cbs": {
+        "ros": 72
       }
     },
     "george holani": {
       "espn": {
-        "week": 91,
-        "ros": 105
+        "week": 99,
+        "ros": 103
       },
       "sleeper": {
         "ros": 93
@@ -1166,35 +1253,39 @@
     },
     "isiah pacheco": {
       "espn": {
-        "week": 92,
-        "ros": 106
+        "week": 100,
+        "ros": 104
       },
       "sleeper": {
         "ros": 71
       }
     },
-    "jadarian price": {
+    "israel abanikanda": {
       "espn": {
-        "week": 93,
-        "ros": 43
+        "week": 101,
+        "ros": 105
       },
       "sleeper": {
-        "ros": 26
+        "ros": 80
       }
     },
     "jaleel mclaughlin": {
       "espn": {
-        "week": 94,
-        "ros": 107
+        "week": 102,
+        "ros": 106
       },
       "sleeper": {
+        "week": 82,
         "ros": 116
+      },
+      "cbs": {
+        "week": 60
       }
     },
     "james conner": {
       "espn": {
-        "week": 95,
-        "ros": 108
+        "week": 103,
+        "ros": 107
       },
       "sleeper": {
         "ros": 65
@@ -1202,34 +1293,34 @@
     },
     "jawhar jordan": {
       "espn": {
-        "week": 96,
-        "ros": 109
+        "week": 104,
+        "ros": 108
       },
       "sleeper": {
         "ros": 88
       },
       "cbs": {
-        "ros": 69
+        "ros": 66
       }
     },
-    "jaydon blue": {
+    "jaydn ott": {
       "espn": {
-        "week": 97,
-        "ros": 110
+        "week": 105,
+        "ros": 109
       },
       "sleeper": {
         "week": 83,
-        "ros": 66
+        "ros": 104
       },
       "cbs": {
-        "week": 72,
-        "ros": 81
+        "week": 55,
+        "ros": 68
       }
     },
     "jeremiyah love": {
       "espn": {
-        "week": 98,
-        "ros": 53
+        "week": 106,
+        "ros": 48
       },
       "sleeper": {
         "ros": 14
@@ -1237,8 +1328,8 @@
     },
     "jeremy mcnichols": {
       "espn": {
-        "week": 99,
-        "ros": 111
+        "week": 107,
+        "ros": 110
       },
       "sleeper": {
         "ros": 108
@@ -1246,287 +1337,209 @@
     },
     "josh jacobs": {
       "espn": {
-        "week": 100,
-        "ros": 21
+        "week": 108,
+        "ros": 16
       },
       "sleeper": {
         "ros": 38
       },
       "cbs": {
-        "ros": 21
-      }
-    },
-    "kaleb johnson": {
-      "espn": {
-        "week": 101,
-        "ros": 68
-      },
-      "sleeper": {
-        "ros": 81
+        "week": 72,
+        "ros": 27
       }
     },
     "kendre miller": {
       "espn": {
-        "week": 102,
-        "ros": 112
+        "week": 109,
+        "ros": 111
       },
       "sleeper": {
         "ros": 123
       }
     },
-    "kenneth walker": {
-      "espn": {
-        "week": 103,
-        "ros": 2
-      },
-      "sleeper": {
-        "ros": 11
-      },
-      "cbs": {
-        "ros": 5
-      }
-    },
-    "khalil herbert": {
-      "espn": {
-        "week": 104,
-        "ros": 67
-      },
-      "cbs": {
-        "ros": 70
-      }
-    },
-    "kyren williams": {
-      "espn": {
-        "week": 105,
-        "ros": 18
-      },
-      "sleeper": {
-        "ros": 17
-      },
-      "cbs": {
-        "ros": 14
-      }
-    },
-    "lan larison": {
-      "espn": {
-        "week": 106,
-        "ros": 78
-      },
-      "cbs": {
-        "ros": 78
-      }
-    },
     "malik davis": {
       "espn": {
-        "week": 107,
-        "ros": 113
-      }
-    },
-    "marshawn lloyd": {
-      "espn": {
-        "week": 108,
-        "ros": 77
-      },
-      "sleeper": {
-        "ros": 35
+        "week": 110,
+        "ros": 112
       }
     },
     "najee harris": {
       "espn": {
-        "week": 109,
-        "ros": 114
+        "week": 111,
+        "ros": 113
       },
       "sleeper": {
         "ros": 90
       }
     },
+    "nate carter": {
+      "espn": {
+        "week": 112,
+        "ros": 114
+      },
+      "cbs": {
+        "week": 76
+      }
+    },
     "nicholas singleton": {
       "espn": {
-        "week": 110,
+        "week": 113,
         "ros": 115
       },
       "sleeper": {
-        "week": 82,
+        "week": 87,
         "ros": 60
-      },
-      "cbs": {
-        "week": 62
       }
     },
     "patrick ricard": {
       "espn": {
-        "week": 111,
+        "week": 114,
         "ros": 116
-      },
-      "cbs": {
-        "week": 87
       }
     },
     "pierre strong": {
       "espn": {
-        "week": 112,
+        "week": 115,
         "ros": 117
       },
       "sleeper": {
         "ros": 117
-      }
-    },
-    "quinshon judkins": {
-      "espn": {
-        "week": 113,
-        "ros": 29
-      },
-      "sleeper": {
-        "ros": 22
-      },
-      "cbs": {
-        "ros": 20
       }
     },
     "raheim sanders": {
       "espn": {
-        "week": 114,
+        "week": 116,
         "ros": 118
       },
       "sleeper": {
+        "week": 75,
         "ros": 131
       },
       "cbs": {
-        "ros": 56
+        "week": 53,
+        "ros": 51
       }
     },
-    "rhamondre stevenson": {
+    "rasheen ali": {
       "espn": {
-        "week": 115,
-        "ros": 28
+        "week": 117,
+        "ros": 119
       },
       "sleeper": {
-        "ros": 27
-      },
-      "cbs": {
-        "ros": 25
+        "week": 97,
+        "ros": 76
       }
     },
     "rj harvey": {
       "espn": {
-        "week": 116,
-        "ros": 119
+        "week": 118,
+        "ros": 44
       },
       "sleeper": {
         "ros": 37
       },
       "cbs": {
-        "ros": 39
-      }
-    },
-    "ronnie rivers": {
-      "espn": {
-        "week": 117,
-        "ros": 83
-      },
-      "sleeper": {
-        "ros": 118
+        "ros": 31
       }
     },
     "roschon johnson": {
       "espn": {
-        "week": 118,
+        "week": 119,
         "ros": 120
       },
       "sleeper": {
-        "week": 70,
+        "week": 86,
         "ros": 115
       },
       "cbs": {
-        "week": 60,
+        "week": 67,
+        "ros": 65
+      }
+    },
+    "seth mcgowan": {
+      "espn": {
+        "week": 120,
         "ros": 66
+      },
+      "sleeper": {
+        "ros": 77
       }
     },
     "tank bigsby": {
       "espn": {
-        "week": 119,
+        "week": 121,
         "ros": 121
       },
       "sleeper": {
         "ros": 57
-      },
-      "cbs": {
-        "week": 52
       }
     },
     "treveyon henderson": {
       "espn": {
-        "week": 120,
+        "week": 122,
         "ros": 122
       },
       "sleeper": {
         "ros": 24
       },
       "cbs": {
-        "ros": 61
+        "ros": 59
       }
     },
     "trey benson": {
       "espn": {
-        "week": 121,
+        "week": 123,
         "ros": 123
+      }
+    },
+    "tyjae spears": {
+      "espn": {
+        "week": 124,
+        "ros": 124
+      },
+      "sleeper": {
+        "ros": 44
+      },
+      "cbs": {
+        "ros": 57
       }
     },
     "tyler badie": {
       "espn": {
-        "week": 122,
-        "ros": 124
+        "week": 125,
+        "ros": 125
       },
       "sleeper": {
+        "week": 58,
         "ros": 113
+      },
+      "cbs": {
+        "week": 69,
+        "ros": 69
       }
     },
     "tyler goodson": {
       "espn": {
-        "week": 123,
-        "ros": 125
+        "week": 126,
+        "ros": 126
       },
       "sleeper": {
         "ros": 130
       },
       "cbs": {
-        "ros": 63
+        "ros": 62
       }
     },
     "tyrone tracy": {
       "espn": {
-        "week": 124,
-        "ros": 126
+        "week": 127,
+        "ros": 127
       },
       "sleeper": {
         "ros": 45
       },
       "cbs": {
-        "ros": 53
-      }
-    },
-    "woody marks": {
-      "espn": {
-        "week": 125,
-        "ros": 45
-      },
-      "sleeper": {
-        "ros": 49
-      },
-      "cbs": {
-        "ros": 33
-      }
-    },
-    "zach charbonnet": {
-      "espn": {
-        "week": 126,
-        "ros": 23
-      },
-      "sleeper": {
-        "ros": 55
-      },
-      "cbs": {
-        "ros": 28
+        "ros": 48
       }
     },
     "jamarr chase": {
@@ -1535,1474 +1548,1694 @@
         "ros": 1
       },
       "sleeper": {
-        "week": 2,
+        "week": 3,
         "ros": 2
       },
       "cbs": {
+        "week": 3,
+        "ros": 2
+      }
+    },
+    "jaxon smithnjigba": {
+      "espn": {
         "week": 2,
+        "ros": 2
+      },
+      "sleeper": {
+        "week": 1,
+        "ros": 3
+      },
+      "cbs": {
+        "week": 1,
         "ros": 1
       }
     },
     "ceedee lamb": {
       "espn": {
-        "week": 2,
-        "ros": 5
+        "week": 3,
+        "ros": 6
       },
       "sleeper": {
-        "week": 1,
+        "week": 4,
         "ros": 5
       },
       "cbs": {
-        "week": 1,
-        "ros": 4
+        "week": 2
       }
     },
     "justin jefferson": {
       "espn": {
-        "week": 3,
-        "ros": 2
+        "week": 4,
+        "ros": 3
       },
       "sleeper": {
         "week": 5,
         "ros": 7
       },
       "cbs": {
-        "week": 4,
-        "ros": 2
+        "week": 12,
+        "ros": 5
       }
     },
     "amonra st brown": {
       "espn": {
-        "week": 4,
-        "ros": 3
+        "week": 5,
+        "ros": 4
       },
       "sleeper": {
-        "week": 3,
+        "week": 2,
         "ros": 4
       },
       "cbs": {
-        "week": 3,
-        "ros": 3
-      }
-    },
-    "tee higgins": {
-      "espn": {
-        "week": 5,
-        "ros": 6
-      },
-      "sleeper": {
         "week": 4,
-        "ros": 17
-      },
-      "cbs": {
-        "week": 7,
-        "ros": 5
-      }
-    },
-    "malik nabers": {
-      "espn": {
-        "week": 6,
-        "ros": 7
-      },
-      "sleeper": {
-        "week": 7,
-        "ros": 10
-      },
-      "cbs": {
-        "week": 11,
-        "ros": 8
-      }
-    },
-    "nico collins": {
-      "espn": {
-        "week": 7,
-        "ros": 9
-      },
-      "sleeper": {
-        "week": 8,
-        "ros": 6
-      },
-      "cbs": {
-        "week": 6
-      }
-    },
-    "george pickens": {
-      "espn": {
-        "week": 8,
-        "ros": 22
-      },
-      "sleeper": {
-        "week": 13,
-        "ros": 9
-      },
-      "cbs": {
-        "week": 5,
-        "ros": 10
+        "ros": 3
       }
     },
     "parker washington": {
       "espn": {
-        "week": 9,
+        "week": 6,
         "ros": 8
       },
       "sleeper": {
-        "week": 15,
+        "week": 9,
         "ros": 23
       },
       "cbs": {
-        "week": 8
+        "week": 5,
+        "ros": 9
       }
     },
-    "luther burden": {
+    "matthew golden": {
       "espn": {
-        "week": 10,
-        "ros": 11
+        "week": 7,
+        "ros": 5
       },
       "sleeper": {
-        "week": 10,
-        "ros": 24
+        "week": 15,
+        "ros": 43
       },
       "cbs": {
+        "week": 9,
         "ros": 7
       }
     },
-    "chris olave": {
+    "malik nabers": {
       "espn": {
-        "week": 11,
-        "ros": 12
+        "week": 8,
+        "ros": 7
       },
       "sleeper": {
         "week": 11,
-        "ros": 11
+        "ros": 10
       },
       "cbs": {
-        "ros": 6
+        "week": 11
       }
     },
-    "zay flowers": {
+    "tee higgins": {
       "espn": {
-        "week": 12,
-        "ros": 25
-      },
-      "sleeper": {
-        "week": 12,
-        "ros": 15
-      },
-      "cbs": {
         "week": 9,
-        "ros": 16
-      }
-    },
-    "garrett wilson": {
-      "espn": {
-        "week": 13,
-        "ros": 24
+        "ros": 10
       },
       "sleeper": {
-        "week": 9,
-        "ros": 16
+        "week": 7,
+        "ros": 17
       },
       "cbs": {
-        "week": 15
+        "week": 6,
+        "ros": 4
       }
     },
-    "tetairoa mcmillan": {
+    "nico collins": {
       "espn": {
-        "week": 14,
-        "ros": 15
-      },
-      "sleeper": {
-        "week": 14,
-        "ros": 19
-      },
-      "cbs": {
-        "week": 14,
-        "ros": 23
-      }
-    },
-    "dj moore": {
-      "espn": {
-        "week": 15,
-        "ros": 13
-      },
-      "sleeper": {
-        "week": 21,
-        "ros": 33
-      },
-      "cbs": {
         "week": 10,
-        "ros": 20
-      }
-    },
-    "devonta smith": {
-      "espn": {
-        "week": 16,
-        "ros": 16
-      },
-      "sleeper": {
-        "week": 20,
-        "ros": 13
-      },
-      "cbs": {
-        "week": 23,
-        "ros": 13
-      }
-    },
-    "carnell tate": {
-      "espn": {
-        "week": 17,
-        "ros": 18
-      },
-      "sleeper": {
-        "week": 18,
-        "ros": 35
-      },
-      "cbs": {
-        "week": 12,
         "ros": 14
-      }
-    },
-    "stefon diggs": {
-      "espn": {
-        "week": 18,
-        "ros": 14
-      },
-      "sleeper": {
-        "week": 16,
-        "ros": 52
-      },
-      "cbs": {
-        "week": 16,
-        "ros": 18
-      }
-    },
-    "rashee rice": {
-      "espn": {
-        "week": 19,
-        "ros": 20
       },
       "sleeper": {
         "week": 6,
-        "ros": 12
+        "ros": 6
       },
       "cbs": {
-        "ros": 12
+        "ros": 10
       }
     },
-    "jaylen waddle": {
+    "george pickens": {
       "espn": {
-        "week": 20,
-        "ros": 28
+        "week": 11,
+        "ros": 20
       },
       "sleeper": {
-        "week": 25,
-        "ros": 21
+        "week": 19,
+        "ros": 9
       },
       "cbs": {
-        "week": 18,
-        "ros": 25
-      }
-    },
-    "jordyn tyson": {
-      "espn": {
-        "week": 21,
-        "ros": 27
-      },
-      "sleeper": {
-        "week": 26,
-        "ros": 67
-      },
-      "cbs": {
-        "week": 25,
-        "ros": 24
+        "ros": 14
       }
     },
     "mike evans": {
       "espn": {
-        "week": 22,
-        "ros": 21
+        "week": 12,
+        "ros": 9
       },
       "sleeper": {
-        "week": 17,
+        "week": 20,
         "ros": 20
       },
       "cbs": {
-        "week": 52,
-        "ros": 27
+        "week": 21,
+        "ros": 17
       }
     },
-    "rome odunze": {
+    "zay flowers": {
       "espn": {
-        "week": 23,
-        "ros": 31
+        "week": 13,
+        "ros": 22
       },
       "sleeper": {
-        "week": 24,
-        "ros": 25
+        "week": 10,
+        "ros": 15
       },
       "cbs": {
-        "week": 24,
-        "ros": 30
+        "week": 17,
+        "ros": 19
       }
     },
-    "jameson williams": {
+    "chris olave": {
       "espn": {
-        "week": 24,
+        "week": 14,
+        "ros": 11
+      },
+      "sleeper": {
+        "week": 12,
+        "ros": 11
+      },
+      "cbs": {
+        "week": 7,
+        "ros": 8
+      }
+    },
+    "devonta smith": {
+      "espn": {
+        "week": 15,
+        "ros": 17
+      },
+      "sleeper": {
+        "week": 18,
+        "ros": 13
+      },
+      "cbs": {
+        "week": 10,
+        "ros": 13
+      }
+    },
+    "christian watson": {
+      "espn": {
+        "week": 16,
+        "ros": 13
+      },
+      "sleeper": {
+        "week": 13,
+        "ros": 26
+      },
+      "cbs": {
+        "week": 8,
+        "ros": 6
+      }
+    },
+    "garrett wilson": {
+      "espn": {
+        "week": 17,
+        "ros": 24
+      },
+      "sleeper": {
+        "week": 14,
+        "ros": 16
+      },
+      "cbs": {
+        "week": 13,
+        "ros": 25
+      }
+    },
+    "drake london": {
+      "espn": {
+        "week": 18,
+        "ros": 12
+      },
+      "sleeper": {
+        "week": 16,
+        "ros": 8
+      },
+      "cbs": {
+        "week": 19,
+        "ros": 11
+      }
+    },
+    "tetairoa mcmillan": {
+      "espn": {
+        "week": 19,
+        "ros": 15
+      },
+      "sleeper": {
+        "week": 17,
+        "ros": 19
+      }
+    },
+    "luther burden": {
+      "espn": {
+        "week": 20,
+        "ros": 19
+      },
+      "sleeper": {
+        "week": 8,
+        "ros": 24
+      },
+      "cbs": {
+        "week": 15,
+        "ros": 12
+      }
+    },
+    "denzel boston": {
+      "espn": {
+        "week": 21,
+        "ros": 25
+      },
+      "sleeper": {
+        "week": 30,
+        "ros": 56
+      },
+      "cbs": {
+        "week": 26
+      }
+    },
+    "stefon diggs": {
+      "espn": {
+        "week": 22,
         "ros": 23
       },
       "sleeper": {
         "week": 22,
-        "ros": 27
+        "ros": 52
       },
       "cbs": {
-        "week": 17,
-        "ros": 17
-      }
-    },
-    "dk metcalf": {
-      "espn": {
-        "week": 25,
-        "ros": 26
-      },
-      "sleeper": {
-        "week": 33,
-        "ros": 32
-      },
-      "cbs": {
-        "ros": 33
+        "week": 14
       }
     },
     "jakobi meyers": {
       "espn": {
-        "week": 26,
-        "ros": 29
+        "week": 23,
+        "ros": 31
       },
       "sleeper": {
-        "week": 38,
+        "week": 35,
         "ros": 44
       },
       "cbs": {
-        "week": 31,
-        "ros": 35
+        "week": 28,
+        "ros": 29
       }
     },
-    "emeka egbuka": {
+    "dj moore": {
       "espn": {
-        "week": 27,
-        "ros": 32
+        "week": 24,
+        "ros": 16
       },
       "sleeper": {
         "week": 32,
-        "ros": 18
+        "ros": 33
       },
       "cbs": {
-        "week": 19,
-        "ros": 22
+        "week": 23,
+        "ros": 18
+      }
+    },
+    "jameson williams": {
+      "espn": {
+        "week": 25,
+        "ros": 21
+      },
+      "sleeper": {
+        "week": 21,
+        "ros": 27
+      },
+      "cbs": {
+        "week": 18,
+        "ros": 16
       }
     },
     "ladd mcconkey": {
       "espn": {
-        "week": 28,
-        "ros": 36
+        "week": 26,
+        "ros": 27
       },
       "sleeper": {
-        "week": 23,
+        "week": 29,
         "ros": 14
       },
       "cbs": {
-        "ros": 26
+        "ros": 20
       }
     },
-    "xavier hutchinson": {
+    "carnell tate": {
       "espn": {
-        "week": 29,
-        "ros": 39
-      },
-      "sleeper": {
-        "week": 46,
-        "ros": 127
-      },
-      "cbs": {
-        "week": 41
-      }
-    },
-    "adonai mitchell": {
-      "espn": {
-        "week": 30,
-        "ros": 43
-      },
-      "sleeper": {
-        "week": 30,
-        "ros": 75
-      },
-      "cbs": {
-        "week": 30,
-        "ros": 39
-      }
-    },
-    "tank dell": {
-      "espn": {
-        "week": 31,
-        "ros": 48
-      },
-      "sleeper": {
-        "week": 48,
-        "ros": 116
-      },
-      "cbs": {
-        "week": 21,
-        "ros": 50
-      }
-    },
-    "deebo samuel": {
-      "espn": {
-        "week": 32,
-        "ros": 33
-      },
-      "sleeper": {
-        "week": 37,
-        "ros": 54
-      },
-      "cbs": {
-        "ros": 28
-      }
-    },
-    "courtland sutton": {
-      "espn": {
-        "week": 33,
-        "ros": 38
-      },
-      "sleeper": {
-        "week": 44,
-        "ros": 36
-      },
-      "cbs": {
-        "week": 22,
-        "ros": 32
-      }
-    },
-    "khalil shakir": {
-      "espn": {
-        "week": 34,
-        "ros": 40
-      },
-      "sleeper": {
-        "week": 34,
-        "ros": 41
-      },
-      "cbs": {
-        "week": 26,
-        "ros": 40
-      }
-    },
-    "caleb douglas": {
-      "espn": {
-        "week": 35,
-        "ros": 37
-      },
-      "sleeper": {
-        "week": 35,
-        "ros": 78
-      },
-      "cbs": {
-        "week": 33,
-        "ros": 29
-      }
-    },
-    "ryan flournoy": {
-      "espn": {
-        "week": 36,
-        "ros": 52
-      },
-      "sleeper": {
         "week": 27,
-        "ros": 64
+        "ros": 18
+      },
+      "sleeper": {
+        "week": 26,
+        "ros": 35
       },
       "cbs": {
-        "week": 20,
-        "ros": 46
+        "week": 16,
+        "ros": 15
       }
     },
-    "elic ayomanor": {
+    "kc concepcion": {
       "espn": {
-        "week": 37,
-        "ros": 47
+        "week": 28,
+        "ros": 35
       },
       "sleeper": {
         "week": 28,
-        "ros": 115
+        "ros": 53
       },
       "cbs": {
-        "week": 40,
-        "ros": 55
-      }
-    },
-    "josh downs": {
-      "espn": {
-        "week": 38,
-        "ros": 44
-      },
-      "sleeper": {
         "week": 29,
-        "ros": 38
-      },
-      "cbs": {
-        "week": 13,
-        "ros": 21
+        "ros": 28
       }
     },
     "antonio williams": {
       "espn": {
-        "week": 39,
-        "ros": 41
+        "week": 29,
+        "ros": 30
       },
       "sleeper": {
-        "week": 43,
+        "week": 45,
         "ros": 95
       },
       "cbs": {
+        "week": 20,
+        "ros": 23
+      }
+    },
+    "rome odunze": {
+      "espn": {
+        "week": 30,
+        "ros": 34
+      },
+      "sleeper": {
+        "week": 23,
+        "ros": 25
+      },
+      "cbs": {
+        "week": 32,
+        "ros": 27
+      }
+    },
+    "deebo samuel": {
+      "espn": {
+        "week": 31,
+        "ros": 28
+      },
+      "sleeper": {
+        "week": 42,
+        "ros": 54
+      },
+      "cbs": {
+        "week": 34,
+        "ros": 30
+      }
+    },
+    "caleb douglas": {
+      "espn": {
+        "week": 32,
+        "ros": 38
+      },
+      "sleeper": {
+        "week": 36,
+        "ros": 78
+      },
+      "cbs": {
+        "ros": 24
+      }
+    },
+    "rashee rice": {
+      "espn": {
+        "week": 33,
+        "ros": 29
+      },
+      "sleeper": {
+        "week": 25,
+        "ros": 12
+      },
+      "cbs": {
+        "week": 22
+      }
+    },
+    "jordyn tyson": {
+      "espn": {
+        "week": 34,
         "ros": 36
+      },
+      "sleeper": {
+        "week": 27,
+        "ros": 67
+      },
+      "cbs": {
+        "week": 27,
+        "ros": 22
+      }
+    },
+    "emeka egbuka": {
+      "espn": {
+        "week": 35,
+        "ros": 37
+      },
+      "sleeper": {
+        "week": 37,
+        "ros": 18
+      },
+      "cbs": {
+        "week": 30
+      }
+    },
+    "adonai mitchell": {
+      "espn": {
+        "week": 36,
+        "ros": 42
+      },
+      "sleeper": {
+        "week": 39,
+        "ros": 75
+      },
+      "cbs": {
+        "week": 25
+      }
+    },
+    "jaylen waddle": {
+      "espn": {
+        "week": 37,
+        "ros": 33
+      },
+      "sleeper": {
+        "week": 31,
+        "ros": 21
+      },
+      "cbs": {
+        "week": 38,
+        "ros": 31
+      }
+    },
+    "dk metcalf": {
+      "espn": {
+        "week": 38,
+        "ros": 32
+      },
+      "sleeper": {
+        "week": 48,
+        "ros": 32
+      },
+      "cbs": {
+        "week": 49,
+        "ros": 32
       }
     },
     "jalen coker": {
       "espn": {
-        "week": 40,
-        "ros": 46
+        "week": 39,
+        "ros": 41
       },
       "sleeper": {
-        "week": 19,
+        "week": 24,
         "ros": 48
       },
       "cbs": {
-        "week": 29,
-        "ros": 41
+        "week": 35,
+        "ros": 36
       }
     },
-    "treylon burks": {
+    "omar cooper": {
+      "espn": {
+        "week": 40,
+        "ros": 52
+      },
+      "sleeper": {
+        "week": 33,
+        "ros": 61
+      },
+      "cbs": {
+        "week": 24,
+        "ros": 38
+      }
+    },
+    "demario douglas": {
       "espn": {
         "week": 41,
-        "ros": 45
+        "ros": 54
+      },
+      "sleeper": {
+        "week": 52,
+        "ros": 88
+      },
+      "cbs": {
+        "week": 57,
+        "ros": 47
+      }
+    },
+    "khalil shakir": {
+      "espn": {
+        "week": 42,
+        "ros": 40
       },
       "sleeper": {
         "week": 50,
-        "ros": 130
+        "ros": 41
       },
       "cbs": {
-        "ros": 62
+        "week": 46,
+        "ros": 35
       }
     },
-    "kayshon boutte": {
-      "espn": {
-        "week": 42,
-        "ros": 82
-      },
-      "sleeper": {
-        "week": 51,
-        "ros": 63
-      },
-      "cbs": {
-        "week": 38,
-        "ros": 58
-      }
-    },
-    "keon coleman": {
+    "tank dell": {
       "espn": {
         "week": 43,
-        "ros": 50
+        "ros": 43
       },
       "sleeper": {
-        "week": 42,
-        "ros": 86
+        "week": 59,
+        "ros": 116
       },
       "cbs": {
-        "week": 28,
-        "ros": 43
+        "week": 33,
+        "ros": 33
       }
     },
-    "tre tucker": {
+    "xavier hutchinson": {
       "espn": {
         "week": 44,
-        "ros": 56
-      },
-      "sleeper": {
-        "week": 41,
-        "ros": 62
-      },
-      "cbs": {
-        "week": 35,
         "ros": 44
-      }
-    },
-    "pat bryant": {
-      "espn": {
-        "week": 45,
-        "ros": 57
       },
       "sleeper": {
-        "week": 40,
-        "ros": 77
+        "week": 44,
+        "ros": 127
       },
       "cbs": {
-        "week": 32
-      }
-    },
-    "makai lemon": {
-      "espn": {
-        "week": 46,
-        "ros": 74
-      },
-      "sleeper": {
-        "week": 60,
-        "ros": 45
-      },
-      "cbs": {
-        "week": 34,
-        "ros": 42
-      }
-    },
-    "keenan allen": {
-      "espn": {
-        "week": 47,
-        "ros": 53
-      },
-      "sleeper": {
-        "week": 58,
-        "ros": 69
-      },
-      "cbs": {
-        "week": 42,
-        "ros": 49
-      }
-    },
-    "xavier worthy": {
-      "espn": {
-        "week": 48,
-        "ros": 61
-      },
-      "sleeper": {
-        "week": 47,
-        "ros": 50
-      },
-      "cbs": {
-        "week": 37,
-        "ros": 66
+        "week": 64,
+        "ros": 67
       }
     },
     "malik washington": {
       "espn": {
-        "week": 49,
-        "ros": 49
+        "week": 45,
+        "ros": 46
       },
       "sleeper": {
-        "week": 36,
+        "week": 34,
         "ros": 57
       },
       "cbs": {
-        "ros": 48
+        "week": 36,
+        "ros": 37
       }
     },
-    "malachi fields": {
+    "konata mumpfield": {
       "espn": {
-        "week": 50,
-        "ros": 54
+        "week": 46,
+        "ros": 68
       },
       "sleeper": {
-        "week": 56,
-        "ros": 71
-      },
-      "cbs": {
-        "week": 50,
-        "ros": 63
-      }
-    },
-    "roman wilson": {
-      "espn": {
-        "week": 51,
-        "ros": 51
-      },
-      "sleeper": {
-        "week": 77,
-        "ros": 153
-      },
-      "cbs": {
         "week": 49,
-        "ros": 60
-      }
-    },
-    "laquon treadwell": {
-      "espn": {
-        "week": 52,
-        "ros": 66
-      },
-      "sleeper": {
-        "week": 55
+        "ros": 121
       },
       "cbs": {
-        "week": 64
-      }
-    },
-    "chimere dike": {
-      "espn": {
-        "week": 53,
-        "ros": 64
-      },
-      "sleeper": {
-        "week": 31,
-        "ros": 83
-      },
-      "cbs": {
-        "week": 48
+        "ros": 57
       }
     },
     "jauan jennings": {
       "espn": {
-        "week": 54,
-        "ros": 86
-      },
-      "sleeper": {
-        "week": 76,
-        "ros": 70
-      }
-    },
-    "tre harris": {
-      "espn": {
-        "week": 55,
-        "ros": 65
-      },
-      "sleeper": {
-        "week": 64,
-        "ros": 66
-      },
-      "cbs": {
-        "week": 27,
-        "ros": 31
-      }
-    },
-    "chris godwin": {
-      "espn": {
-        "week": 56,
-        "ros": 60
-      },
-      "sleeper": {
-        "week": 39,
-        "ros": 37
-      },
-      "cbs": {
-        "week": 36,
-        "ros": 37
-      }
-    },
-    "kalif raymond": {
-      "espn": {
-        "week": 57,
-        "ros": 68
-      },
-      "sleeper": {
-        "week": 49,
-        "ros": 150
-      },
-      "cbs": {
-        "week": 45,
-        "ros": 64
-      }
-    },
-    "tez johnson": {
-      "espn": {
-        "week": 58,
-        "ros": 63
-      },
-      "sleeper": {
-        "week": 53,
-        "ros": 125
-      },
-      "cbs": {
-        "week": 65,
-        "ros": 84
-      }
-    },
-    "jakobi lane": {
-      "espn": {
-        "week": 59,
-        "ros": 81
-      },
-      "sleeper": {
-        "week": 54,
-        "ros": 72
-      },
-      "cbs": {
-        "week": 46,
-        "ros": 70
-      }
-    },
-    "jalen nailor": {
-      "espn": {
-        "week": 60,
-        "ros": 75
-      },
-      "sleeper": {
-        "week": 83,
-        "ros": 58
-      },
-      "cbs": {
-        "week": 78
-      }
-    },
-    "calvin ridley": {
-      "espn": {
-        "week": 61,
-        "ros": 83
-      },
-      "sleeper": {
-        "week": 95,
-        "ros": 92
-      }
-    },
-    "devaughn vele": {
-      "espn": {
-        "week": 62,
-        "ros": 71
-      },
-      "sleeper": {
-        "week": 59,
-        "ros": 68
-      },
-      "cbs": {
-        "week": 39,
-        "ros": 47
-      }
-    },
-    "quentin johnston": {
-      "espn": {
-        "week": 63,
-        "ros": 77
-      },
-      "sleeper": {
-        "week": 45,
-        "ros": 49
-      },
-      "cbs": {
-        "ros": 38
-      }
-    },
-    "michael pittman": {
-      "espn": {
-        "week": 64,
-        "ros": 70
-      },
-      "sleeper": {
-        "week": 69,
-        "ros": 40
-      },
-      "cbs": {
         "week": 47,
-        "ros": 52
-      }
-    },
-    "darnell mooney": {
-      "espn": {
-        "week": 65,
-        "ros": 72
+        "ros": 95
       },
       "sleeper": {
-        "week": 81,
-        "ros": 96
+        "week": 82,
+        "ros": 70
+      }
+    },
+    "mack hollins": {
+      "espn": {
+        "week": 48,
+        "ros": 50
+      },
+      "sleeper": {
+        "week": 88,
+        "ros": 113
       },
       "cbs": {
-        "week": 55,
-        "ros": 74
-      }
-    },
-    "tai felton": {
-      "espn": {
-        "week": 66,
-        "ros": 119
-      },
-      "sleeper": {
-        "week": 65,
-        "ros": 146
-      }
-    },
-    "deion burks": {
-      "espn": {
-        "week": 67,
-        "ros": 85
-      },
-      "sleeper": {
-        "week": 70,
-        "ros": 160
-      },
-      "cbs": {
-        "week": 76
-      }
-    },
-    "brian thomas": {
-      "espn": {
-        "week": 68,
-        "ros": 73
-      },
-      "sleeper": {
-        "week": 74,
-        "ros": 29
-      },
-      "cbs": {
-        "week": 71
-      }
-    },
-    "simi fehoko": {
-      "espn": {
-        "week": 69,
-        "ros": 78
-      },
-      "sleeper": {
-        "week": 71
-      },
-      "cbs": {
-        "week": 62,
-        "ros": 77
-      }
-    },
-    "chris bell": {
-      "espn": {
-        "week": 70,
-        "ros": 84
-      },
-      "sleeper": {
-        "week": 72,
-        "ros": 103
-      },
-      "cbs": {
-        "week": 58,
-        "ros": 73
+        "week": 54,
+        "ros": 54
       }
     },
     "darius cooper": {
       "espn": {
-        "week": 71,
-        "ros": 116
+        "week": 49,
+        "ros": 53
       },
       "sleeper": {
-        "week": 98,
+        "week": 103,
         "ros": 176
       },
       "cbs": {
-        "week": 57,
-        "ros": 80
-      }
-    },
-    "marvin mims": {
-      "espn": {
-        "week": 72,
-        "ros": 89
-      },
-      "sleeper": {
-        "week": 67,
-        "ros": 101
-      }
-    },
-    "myles price": {
-      "espn": {
-        "week": 73,
-        "ros": 120
-      },
-      "sleeper": {
-        "week": 61
-      },
-      "cbs": {
-        "week": 53
-      }
-    },
-    "rashod bateman": {
-      "espn": {
-        "week": 74,
-        "ros": 94
-      },
-      "sleeper": {
-        "week": 62,
-        "ros": 73
-      },
-      "cbs": {
-        "week": 43,
-        "ros": 61
-      }
-    },
-    "kevin coleman": {
-      "espn": {
-        "week": 75,
-        "ros": 87
-      },
-      "sleeper": {
-        "week": 91,
-        "ros": 135
-      },
-      "cbs": {
-        "week": 61,
-        "ros": 76
-      }
-    },
-    "devin duvernay": {
-      "espn": {
-        "week": 76,
-        "ros": 90
-      },
-      "sleeper": {
-        "week": 82,
-        "ros": 219
-      },
-      "cbs": {
-        "week": 60,
-        "ros": 86
-      }
-    },
-    "ashton dulin": {
-      "espn": {
-        "week": 77,
-        "ros": 93
-      },
-      "sleeper": {
-        "week": 57,
-        "ros": 206
-      },
-      "cbs": {
-        "week": 70
-      }
-    },
-    "isaac teslaa": {
-      "espn": {
-        "week": 78,
-        "ros": 88
-      },
-      "sleeper": {
-        "week": 73,
-        "ros": 84
-      },
-      "cbs": {
-        "week": 56,
+        "week": 66,
         "ros": 71
       }
     },
-    "reggie virgil": {
+    "devaughn vele": {
       "espn": {
-        "week": 79,
-        "ros": 91
+        "week": 50,
+        "ros": 51
       },
       "sleeper": {
-        "week": 68,
-        "ros": 154
-      },
-      "cbs": {
-        "week": 59
-      }
-    },
-    "cyrus allen": {
-      "espn": {
-        "week": 80,
-        "ros": 115
-      },
-      "sleeper": {
-        "week": 90,
-        "ros": 79
-      }
-    },
-    "andrei iosivas": {
-      "espn": {
-        "week": 81,
-        "ros": 96
-      },
-      "sleeper": {
-        "week": 63,
-        "ros": 82
-      },
-      "cbs": {
-        "week": 51,
+        "week": 69,
         "ros": 68
-      }
-    },
-    "xavier legette": {
-      "espn": {
-        "week": 82,
-        "ros": 102
-      },
-      "sleeper": {
-        "week": 88,
-        "ros": 105
       },
       "cbs": {
-        "week": 69
+        "week": 40
       }
     },
-    "troy franklin": {
+    "simi fehoko": {
       "espn": {
-        "week": 83,
-        "ros": 103
+        "week": 51,
+        "ros": 60
       },
       "sleeper": {
-        "week": 86,
-        "ros": 104
+        "week": 75
       },
       "cbs": {
-        "week": 63
+        "week": 82
       }
     },
-    "van jefferson": {
+    "ryan flournoy": {
       "espn": {
-        "week": 84,
-        "ros": 100
-      },
-      "sleeper": {
-        "week": 87,
-        "ros": 175
-      }
-    },
-    "jack bech": {
-      "espn": {
-        "week": 85,
-        "ros": 105
-      },
-      "sleeper": {
-        "week": 78,
-        "ros": 90
-      },
-      "cbs": {
-        "week": 81
-      }
-    },
-    "josh cameron": {
-      "espn": {
-        "week": 86,
-        "ros": 101
-      },
-      "sleeper": {
-        "week": 75,
-        "ros": 112
-      },
-      "cbs": {
-        "week": 73,
-        "ros": 85
-      }
-    },
-    "germie bernard": {
-      "espn": {
-        "week": 87,
-        "ros": 107
-      },
-      "sleeper": {
         "week": 52,
-        "ros": 74
+        "ros": 63
+      },
+      "sleeper": {
+        "week": 38,
+        "ros": 64
+      },
+      "cbs": {
+        "week": 41,
+        "ros": 43
+      }
+    },
+    "courtland sutton": {
+      "espn": {
+        "week": 53,
+        "ros": 47
+      },
+      "sleeper": {
+        "week": 53,
+        "ros": 36
       },
       "cbs": {
         "week": 44
       }
     },
-    "travis hunter": {
+    "tre tucker": {
       "espn": {
-        "week": 88,
-        "ros": 108
-      }
-    },
-    "john metchie": {
-      "espn": {
-        "week": 89,
-        "ros": 111
-      },
-      "sleeper": {
-        "week": 102,
-        "ros": 118
-      },
-      "cbs": {
         "week": 54,
-        "ros": 82
-      }
-    },
-    "dohnte meyers": {
-      "espn": {
-        "week": 90,
-        "ros": 109
+        "ros": 57
       },
       "sleeper": {
-        "week": 85,
-        "ros": 128
+        "week": 40,
+        "ros": 62
       },
       "cbs": {
-        "week": 75
+        "week": 42
       }
     },
-    "ted hurst": {
+    "josh downs": {
       "espn": {
-        "week": 91,
-        "ros": 110
+        "week": 55,
+        "ros": 45
       },
       "sleeper": {
-        "week": 94,
-        "ros": 76
+        "week": 57,
+        "ros": 38
       },
       "cbs": {
-        "week": 67,
-        "ros": 83
+        "week": 31,
+        "ros": 21
       }
     },
-    "zavion thomas": {
+    "treylon burks": {
       "espn": {
-        "week": 92,
-        "ros": 114
+        "week": 56,
+        "ros": 56
+      },
+      "sleeper": {
+        "week": 58,
+        "ros": 130
+      },
+      "cbs": {
+        "week": 59,
+        "ros": 58
+      }
+    },
+    "jahan dotson": {
+      "espn": {
+        "week": 57,
+        "ros": 48
+      },
+      "sleeper": {
+        "week": 62,
+        "ros": 99
+      },
+      "cbs": {
+        "ros": 70
+      }
+    },
+    "cj daniels": {
+      "espn": {
+        "week": 58,
+        "ros": 89
       },
       "sleeper": {
         "week": 79,
-        "ros": 114
+        "ros": 122
+      },
+      "cbs": {
+        "week": 62,
+        "ros": 68
       }
     },
-    "kavontae turpin": {
+    "chimere dike": {
       "espn": {
-        "week": 93,
-        "ros": 117
+        "week": 59,
+        "ros": 49
+      },
+      "sleeper": {
+        "week": 41,
+        "ros": 83
+      },
+      "cbs": {
+        "week": 69,
+        "ros": 69
+      }
+    },
+    "makai lemon": {
+      "espn": {
+        "week": 60,
+        "ros": 70
+      },
+      "sleeper": {
+        "week": 46,
+        "ros": 45
+      },
+      "cbs": {
+        "week": 43,
+        "ros": 51
+      }
+    },
+    "tai felton": {
+      "espn": {
+        "week": 61,
+        "ros": 102
+      },
+      "sleeper": {
+        "week": 56,
+        "ros": 146
+      }
+    },
+    "kalif raymond": {
+      "espn": {
+        "week": 62,
+        "ros": 61
+      },
+      "sleeper": {
+        "week": 51,
+        "ros": 150
+      },
+      "cbs": {
+        "week": 63,
+        "ros": 65
+      }
+    },
+    "marvin harrison": {
+      "espn": {
+        "week": 63,
+        "ros": 66
+      },
+      "sleeper": {
+        "week": 96,
+        "ros": 31
+      },
+      "cbs": {
+        "week": 47,
+        "ros": 46
+      }
+    },
+    "keenan allen": {
+      "espn": {
+        "week": 64,
+        "ros": 58
+      },
+      "sleeper": {
+        "week": 63,
+        "ros": 69
+      },
+      "cbs": {
+        "week": 53,
+        "ros": 39
+      }
+    },
+    "malachi fields": {
+      "espn": {
+        "week": 65,
+        "ros": 62
+      },
+      "sleeper": {
+        "week": 67,
+        "ros": 71
+      },
+      "cbs": {
+        "week": 70,
+        "ros": 64
+      }
+    },
+    "elic ayomanor": {
+      "espn": {
+        "week": 66,
+        "ros": 55
+      },
+      "sleeper": {
+        "week": 54,
+        "ros": 115
+      },
+      "cbs": {
+        "ros": 61
+      }
+    },
+    "tre harris": {
+      "espn": {
+        "week": 67,
+        "ros": 71
+      },
+      "sleeper": {
+        "week": 77,
+        "ros": 66
+      },
+      "cbs": {
+        "week": 39,
+        "ros": 34
+      }
+    },
+    "savion williams": {
+      "espn": {
+        "week": 68,
+        "ros": 59
+      },
+      "sleeper": {
+        "week": 91,
+        "ros": 136
+      },
+      "cbs": {
+        "week": 87,
+        "ros": 80
+      }
+    },
+    "tutu atwell": {
+      "espn": {
+        "week": 69,
+        "ros": 91
+      },
+      "sleeper": {
+        "week": 83,
+        "ros": 164
+      },
+      "cbs": {
+        "week": 67,
+        "ros": 66
+      }
+    },
+    "pat bryant": {
+      "espn": {
+        "week": 70,
+        "ros": 67
+      },
+      "sleeper": {
+        "week": 47,
+        "ros": 77
+      },
+      "cbs": {
+        "week": 58,
+        "ros": 50
+      }
+    },
+    "germie bernard": {
+      "espn": {
+        "week": 71,
+        "ros": 64
+      },
+      "sleeper": {
+        "week": 68,
+        "ros": 74
+      },
+      "cbs": {
+        "week": 55,
+        "ros": 44
+      }
+    },
+    "tez johnson": {
+      "espn": {
+        "week": 72,
+        "ros": 72
+      },
+      "sleeper": {
+        "week": 72,
+        "ros": 125
+      }
+    },
+    "roman wilson": {
+      "espn": {
+        "week": 73,
+        "ros": 65
+      },
+      "sleeper": {
+        "week": 90,
+        "ros": 153
+      },
+      "cbs": {
+        "week": 76,
+        "ros": 56
+      }
+    },
+    "rashid shaheed": {
+      "espn": {
+        "week": 74,
+        "ros": 73
+      },
+      "sleeper": {
+        "week": 71,
+        "ros": 55
+      },
+      "cbs": {
+        "ros": 55
+      }
+    },
+    "darnell mooney": {
+      "espn": {
+        "week": 75,
+        "ros": 74
+      },
+      "sleeper": {
+        "week": 102,
+        "ros": 96
+      },
+      "cbs": {
+        "week": 79,
+        "ros": 77
+      }
+    },
+    "laquon treadwell": {
+      "espn": {
+        "week": 76,
+        "ros": 81
+      },
+      "sleeper": {
+        "week": 66
+      },
+      "cbs": {
+        "week": 80
+      }
+    },
+    "quentin johnston": {
+      "espn": {
+        "week": 77,
+        "ros": 76
+      },
+      "sleeper": {
+        "week": 55,
+        "ros": 49
+      },
+      "cbs": {
+        "week": 50,
+        "ros": 41
+      }
+    },
+    "brian thomas": {
+      "espn": {
+        "week": 78,
+        "ros": 80
       },
       "sleeper": {
         "week": 84,
-        "ros": 98
-      },
-      "cbs": {
-        "week": 66
+        "ros": 29
       }
     },
-    "jalen royals": {
+    "chris godwin": {
       "espn": {
-        "week": 94,
-        "ros": 122
-      },
-      "sleeper": {
-        "week": 133,
-        "ros": 133
-      }
-    },
-    "luke mccaffrey": {
-      "espn": {
-        "week": 95,
-        "ros": 123
-      },
-      "sleeper": {
-        "week": 111,
-        "ros": 166
-      }
-    },
-    "jordan watkins": {
-      "espn": {
-        "week": 96,
-        "ros": 124
-      },
-      "sleeper": {
-        "week": 96,
-        "ros": 209
-      },
-      "cbs": {
+        "week": 79,
         "ros": 75
-      }
-    },
-    "bryce lance": {
-      "espn": {
-        "week": 97,
-        "ros": 125
       },
       "sleeper": {
-        "week": 131,
-        "ros": 124
+        "week": 43,
+        "ros": 37
       },
       "cbs": {
-        "week": 72,
+        "week": 45
+      }
+    },
+    "josh cameron": {
+      "espn": {
+        "week": 80,
+        "ros": 79
+      },
+      "sleeper": {
+        "week": 86,
+        "ros": 112
+      }
+    },
+    "xavier worthy": {
+      "espn": {
+        "week": 81,
+        "ros": 69
+      },
+      "sleeper": {
+        "week": 76,
+        "ros": 50
+      },
+      "cbs": {
+        "week": 68,
+        "ros": 63
+      }
+    },
+    "ashton dulin": {
+      "espn": {
+        "week": 82,
         "ros": 87
-      }
-    },
-    "cody white": {
-      "espn": {
-        "week": 98,
-        "ros": 126
       },
       "sleeper": {
-        "week": 99,
-        "ros": 170
-      }
-    },
-    "kaden wetjen": {
-      "espn": {
-        "week": 99,
-        "ros": 127
-      },
-      "sleeper": {
-        "week": 134,
-        "ros": 198
-      }
-    },
-    "nikko remigio": {
-      "espn": {
-        "week": 100,
-        "ros": 128
-      },
-      "sleeper": {
-        "week": 130,
-        "ros": 216
-      }
-    },
-    "greg dortch": {
-      "espn": {
-        "week": 101,
-        "ros": 129
-      },
-      "sleeper": {
-        "week": 107,
-        "ros": 119
-      }
-    },
-    "lajohntay wester": {
-      "espn": {
-        "week": 102,
-        "ros": 131
-      },
-      "sleeper": {
-        "week": 129,
-        "ros": 213
-      }
-    },
-    "barion brown": {
-      "espn": {
-        "week": 103,
-        "ros": 130
-      },
-      "sleeper": {
-        "week": 106,
-        "ros": 107
-      }
-    },
-    "jacob cowing": {
-      "espn": {
-        "week": 104,
-        "ros": 132
-      },
-      "sleeper": {
-        "week": 139,
-        "ros": 212
-      }
-    },
-    "jonathan mingo": {
-      "espn": {
-        "week": 105,
-        "ros": 135
-      }
-    },
-    "aj brown": {
-      "espn": {
-        "week": 106,
-        "ros": 99
-      },
-      "sleeper": {
-        "ros": 46
-      },
-      "cbs": {
-        "ros": 34
-      }
-    },
-    "alec pierce": {
-      "espn": {
-        "week": 107,
-        "ros": 137
-      },
-      "sleeper": {
-        "ros": 34
-      }
-    },
-    "bo melton": {
-      "espn": {
-        "week": 108,
-        "ros": 136
-      },
-      "sleeper": {
-        "ros": 165
-      }
-    },
-    "brandin cooks": {
-      "espn": {
-        "week": 109,
-        "ros": 138
-      },
-      "sleeper": {
-        "week": 138,
-        "ros": 147
+        "week": 65,
+        "ros": 206
       },
       "cbs": {
         "week": 83
       }
     },
-    "brycen tremayne": {
+    "ted hurst": {
       "espn": {
-        "week": 110,
-        "ros": 139
+        "week": 83,
+        "ros": 78
       },
       "sleeper": {
-        "week": 118,
-        "ros": 163
+        "week": 116,
+        "ros": 76
       },
       "cbs": {
-        "week": 84
+        "week": 78,
+        "ros": 73
       }
     },
-    "charlie jones": {
+    "rashod bateman": {
+      "espn": {
+        "week": 84,
+        "ros": 90
+      },
+      "sleeper": {
+        "week": 70,
+        "ros": 73
+      },
+      "cbs": {
+        "week": 61,
+        "ros": 62
+      }
+    },
+    "deion burks": {
+      "espn": {
+        "week": 85,
+        "ros": 88
+      },
+      "sleeper": {
+        "week": 95,
+        "ros": 160
+      }
+    },
+    "jalen nailor": {
+      "espn": {
+        "week": 86,
+        "ros": 83
+      },
+      "sleeper": {
+        "week": 101,
+        "ros": 58
+      }
+    },
+    "calvin ridley": {
+      "espn": {
+        "week": 87,
+        "ros": 77
+      },
+      "sleeper": {
+        "week": 100,
+        "ros": 92
+      }
+    },
+    "chris bell": {
+      "espn": {
+        "week": 88,
+        "ros": 85
+      },
+      "sleeper": {
+        "week": 85,
+        "ros": 103
+      },
+      "cbs": {
+        "week": 73,
+        "ros": 74
+      }
+    },
+    "kayshon boutte": {
+      "espn": {
+        "week": 89,
+        "ros": 86
+      },
+      "sleeper": {
+        "week": 81,
+        "ros": 63
+      },
+      "cbs": {
+        "week": 52,
+        "ros": 45
+      }
+    },
+    "jerry jeudy": {
+      "espn": {
+        "week": 90,
+        "ros": 94
+      },
+      "sleeper": {
+        "week": 89,
+        "ros": 65
+      },
+      "cbs": {
+        "week": 60,
+        "ros": 59
+      }
+    },
+    "cooper kupp": {
+      "espn": {
+        "week": 91,
+        "ros": 84
+      },
+      "sleeper": {
+        "week": 73,
+        "ros": 85
+      },
+      "cbs": {
+        "week": 51,
+        "ros": 49
+      }
+    },
+    "efton chism": {
+      "espn": {
+        "week": 92,
+        "ros": 112
+      },
+      "sleeper": {
+        "week": 98,
+        "ros": 195
+      }
+    },
+    "jakobi lane": {
+      "espn": {
+        "week": 93,
+        "ros": 97
+      },
+      "sleeper": {
+        "week": 61,
+        "ros": 72
+      },
+      "cbs": {
+        "week": 75
+      }
+    },
+    "keon coleman": {
+      "espn": {
+        "week": 94,
+        "ros": 82
+      },
+      "sleeper": {
+        "week": 60,
+        "ros": 86
+      },
+      "cbs": {
+        "week": 56,
+        "ros": 52
+      }
+    },
+    "kyle williams": {
+      "espn": {
+        "week": 95,
+        "ros": 107
+      },
+      "sleeper": {
+        "week": 104,
+        "ros": 138
+      }
+    },
+    "isaac teslaa": {
+      "espn": {
+        "week": 96,
+        "ros": 92
+      },
+      "sleeper": {
+        "week": 87,
+        "ros": 84
+      }
+    },
+    "jack bech": {
+      "espn": {
+        "week": 97,
+        "ros": 96
+      },
+      "sleeper": {
+        "week": 97,
+        "ros": 90
+      },
+      "cbs": {
+        "week": 74
+      }
+    },
+    "michael pittman": {
+      "espn": {
+        "week": 98,
+        "ros": 93
+      },
+      "sleeper": {
+        "week": 64,
+        "ros": 40
+      }
+    },
+    "kevin coleman": {
+      "espn": {
+        "week": 99,
+        "ros": 98
+      },
+      "sleeper": {
+        "week": 114,
+        "ros": 135
+      },
+      "cbs": {
+        "week": 84,
+        "ros": 79
+      }
+    },
+    "andrei iosivas": {
+      "espn": {
+        "week": 100,
+        "ros": 99
+      },
+      "sleeper": {
+        "week": 80,
+        "ros": 82
+      }
+    },
+    "zavion thomas": {
+      "espn": {
+        "week": 101,
+        "ros": 103
+      },
+      "sleeper": {
+        "week": 99,
+        "ros": 114
+      }
+    },
+    "marvin mims": {
+      "espn": {
+        "week": 102,
+        "ros": 106
+      },
+      "sleeper": {
+        "week": 92,
+        "ros": 101
+      }
+    },
+    "olamide zaccheaus": {
+      "espn": {
+        "week": 103,
+        "ros": 101
+      },
+      "sleeper": {
+        "week": 121,
+        "ros": 94
+      }
+    },
+    "john metchie": {
+      "espn": {
+        "week": 104,
+        "ros": 104
+      },
+      "sleeper": {
+        "week": 132,
+        "ros": 118
+      },
+      "cbs": {
+        "ros": 78
+      }
+    },
+    "cyrus allen": {
+      "espn": {
+        "week": 105,
+        "ros": 105
+      },
+      "sleeper": {
+        "week": 126,
+        "ros": 79
+      }
+    },
+    "xavier smith": {
+      "espn": {
+        "week": 106,
+        "ros": 122
+      },
+      "sleeper": {
+        "week": 93,
+        "ros": 158
+      },
+      "cbs": {
+        "week": 77
+      }
+    },
+    "troy franklin": {
+      "espn": {
+        "week": 107,
+        "ros": 111
+      },
+      "sleeper": {
+        "week": 112,
+        "ros": 104
+      }
+    },
+    "van jefferson": {
+      "espn": {
+        "week": 108,
+        "ros": 108
+      },
+      "sleeper": {
+        "week": 108,
+        "ros": 175
+      }
+    },
+    "travis hunter": {
+      "espn": {
+        "week": 109,
+        "ros": 113
+      }
+    },
+    "tory horton": {
+      "espn": {
+        "week": 110,
+        "ros": 109
+      },
+      "sleeper": {
+        "week": 110,
+        "ros": 81
+      }
+    },
+    "dohnte meyers": {
       "espn": {
         "week": 111,
-        "ros": 140
+        "ros": 110
+      },
+      "sleeper": {
+        "week": 111,
+        "ros": 128
+      },
+      "cbs": {
+        "ros": 81
+      }
+    },
+    "kavontae turpin": {
+      "espn": {
+        "week": 112,
+        "ros": 114
+      },
+      "sleeper": {
+        "week": 113,
+        "ros": 98
+      }
+    },
+    "myles price": {
+      "espn": {
+        "week": 113,
+        "ros": 123
+      },
+      "sleeper": {
+        "week": 105
+      }
+    },
+    "brycen tremayne": {
+      "espn": {
+        "week": 114,
+        "ros": 115
+      },
+      "sleeper": {
+        "week": 151,
+        "ros": 163
+      }
+    },
+    "zachariah branch": {
+      "espn": {
+        "week": 115,
+        "ros": 116
+      },
+      "sleeper": {
+        "week": 109,
+        "ros": 89
+      }
+    },
+    "jalen tolbert": {
+      "espn": {
+        "week": 116,
+        "ros": 117
+      },
+      "sleeper": {
+        "week": 133,
+        "ros": 132
+      }
+    },
+    "reggie virgil": {
+      "espn": {
+        "week": 117,
+        "ros": 118
+      },
+      "sleeper": {
+        "week": 74,
+        "ros": 154
+      },
+      "cbs": {
+        "week": 81,
+        "ros": 75
+      }
+    },
+    "luke mccaffrey": {
+      "espn": {
+        "week": 118,
+        "ros": 119
+      },
+      "sleeper": {
+        "week": 145,
+        "ros": 166
+      }
+    },
+    "jordan watkins": {
+      "espn": {
+        "week": 119,
+        "ros": 120
+      },
+      "sleeper": {
+        "week": 119,
+        "ros": 209
+      },
+      "cbs": {
+        "ros": 76
+      }
+    },
+    "isaiah williams": {
+      "espn": {
+        "week": 120,
+        "ros": 124
+      },
+      "sleeper": {
+        "week": 138,
+        "ros": 137
+      },
+      "cbs": {
+        "week": 71,
+        "ros": 82
+      }
+    },
+    "bryce lance": {
+      "espn": {
+        "week": 121,
+        "ros": 121
+      },
+      "sleeper": {
+        "week": 161,
+        "ros": 124
+      }
+    },
+    "devin duvernay": {
+      "espn": {
+        "week": 122,
+        "ros": 126
+      },
+      "sleeper": {
+        "week": 94,
+        "ros": 219
+      },
+      "cbs": {
+        "week": 85
+      }
+    },
+    "devontez walker": {
+      "espn": {
+        "week": 123,
+        "ros": 127
+      },
+      "sleeper": {
+        "week": 107,
+        "ros": 143
+      }
+    },
+    "jalen royals": {
+      "espn": {
+        "week": 124,
+        "ros": 125
+      },
+      "sleeper": {
+        "week": 167,
+        "ros": 133
+      }
+    },
+    "barion brown": {
+      "espn": {
+        "week": 125,
+        "ros": 128
+      },
+      "sleeper": {
+        "week": 137,
+        "ros": 107
+      }
+    },
+    "greg dortch": {
+      "espn": {
+        "week": 126,
+        "ros": 129
+      },
+      "sleeper": {
+        "week": 140,
+        "ros": 119
+      }
+    },
+    "lajohntay wester": {
+      "espn": {
+        "week": 127,
+        "ros": 131
+      },
+      "sleeper": {
+        "ros": 213
+      }
+    },
+    "jacob cowing": {
+      "espn": {
+        "week": 128,
+        "ros": 130
+      },
+      "sleeper": {
+        "week": 168,
+        "ros": 212
+      }
+    },
+    "skyy moore": {
+      "espn": {
+        "week": 129,
+        "ros": 132
+      },
+      "sleeper": {
+        "week": 130,
+        "ros": 207
+      }
+    },
+    "isaiah bond": {
+      "espn": {
+        "week": 130,
+        "ros": 133
+      },
+      "sleeper": {
+        "week": 127,
+        "ros": 108
+      }
+    },
+    "bo melton": {
+      "espn": {
+        "week": 131,
+        "ros": 134
+      },
+      "sleeper": {
+        "week": 157,
+        "ros": 165
+      }
+    },
+    "aj brown": {
+      "espn": {
+        "week": 132,
+        "ros": 100
+      },
+      "sleeper": {
+        "ros": 46
+      },
+      "cbs": {
+        "ros": 48
+      }
+    },
+    "alec pierce": {
+      "espn": {
+        "week": 133,
+        "ros": 135
+      },
+      "sleeper": {
+        "ros": 34
+      }
+    },
+    "brandin cooks": {
+      "espn": {
+        "week": 134,
+        "ros": 136
+      },
+      "sleeper": {
+        "ros": 147
       }
     },
     "chris brazzell": {
       "espn": {
-        "week": 112,
-        "ros": 141
+        "week": 135,
+        "ros": 137
       }
     },
     "christian kirk": {
       "espn": {
-        "week": 113,
-        "ros": 142
+        "week": 136,
+        "ros": 138
       },
       "sleeper": {
         "ros": 120
       }
     },
-    "christian watson": {
-      "espn": {
-        "week": 114,
-        "ros": 17
-      },
-      "sleeper": {
-        "ros": 26
-      },
-      "cbs": {
-        "ros": 9
-      }
-    },
-    "cj daniels": {
-      "espn": {
-        "week": 115,
-        "ros": 97
-      },
-      "sleeper": {
-        "ros": 122
-      },
-      "cbs": {
-        "ros": 79
-      }
-    },
-    "cooper kupp": {
-      "espn": {
-        "week": 116,
-        "ros": 92
-      },
-      "sleeper": {
-        "ros": 85
-      },
-      "cbs": {
-        "ros": 56
-      }
-    },
     "darius slayton": {
       "espn": {
-        "week": 117,
-        "ros": 143
+        "week": 137,
+        "ros": 139
       },
       "sleeper": {
         "ros": 93
@@ -3010,116 +3243,59 @@
     },
     "davante adams": {
       "espn": {
-        "week": 118,
-        "ros": 30
+        "week": 138,
+        "ros": 26
       },
       "sleeper": {
         "ros": 30
       },
       "cbs": {
-        "ros": 19
+        "ros": 26
       }
     },
     "dezhaun stribling": {
       "espn": {
-        "week": 119,
-        "ros": 144
+        "week": 139,
+        "ros": 140
       },
       "sleeper": {
         "ros": 59
       },
       "cbs": {
-        "ros": 65
+        "ros": 53
       }
     },
     "demarcus robinson": {
       "espn": {
-        "week": 120,
-        "ros": 145
+        "week": 140,
+        "ros": 141
       },
       "sleeper": {
-        "week": 92,
         "ros": 97
-      }
-    },
-    "demario douglas": {
-      "espn": {
-        "week": 121,
-        "ros": 59
-      },
-      "sleeper": {
-        "ros": 88
-      },
-      "cbs": {
-        "ros": 57
-      }
-    },
-    "denzel boston": {
-      "espn": {
-        "week": 122,
-        "ros": 35
-      },
-      "sleeper": {
-        "ros": 56
-      }
-    },
-    "devontez walker": {
-      "espn": {
-        "week": 123,
-        "ros": 146
-      },
-      "sleeper": {
-        "week": 100,
-        "ros": 143
-      },
-      "cbs": {
-        "week": 86
       }
     },
     "donte thornton": {
       "espn": {
-        "week": 124,
-        "ros": 147
+        "week": 141,
+        "ros": 142
       },
       "sleeper": {
-        "week": 104,
         "ros": 193
       }
     },
     "dontayvion wicks": {
       "espn": {
-        "week": 125,
-        "ros": 55
+        "week": 142,
+        "ros": 143
       },
       "sleeper": {
         "ros": 100
       }
     },
-    "drake london": {
-      "espn": {
-        "week": 126,
-        "ros": 19
-      },
-      "sleeper": {
-        "ros": 8
-      },
-      "cbs": {
-        "ros": 15
-      }
-    },
-    "efton chism": {
-      "espn": {
-        "week": 127,
-        "ros": 113
-      },
-      "sleeper": {
-        "ros": 195
-      }
-    },
     "elijah sarratt": {
       "espn": {
-        "week": 128,
-        "ros": 148
+        "week": 143,
+        "ros": 144
       },
       "sleeper": {
         "ros": 110
@@ -3127,91 +3303,42 @@
     },
     "hollywood brown": {
       "espn": {
-        "week": 129,
-        "ros": 149
-      }
-    },
-    "isaiah bond": {
-      "espn": {
-        "week": 130,
-        "ros": 134
-      },
-      "sleeper": {
-        "ros": 108
-      }
-    },
-    "isaiah williams": {
-      "espn": {
-        "week": 131,
-        "ros": 121
-      },
-      "sleeper": {
-        "ros": 137
-      }
-    },
-    "jahan dotson": {
-      "espn": {
-        "week": 132,
-        "ros": 62
-      },
-      "sleeper": {
-        "ros": 99
-      },
-      "cbs": {
-        "ros": 78
+        "week": 144,
+        "ros": 145
       }
     },
     "jahdae walker": {
       "espn": {
-        "week": 133,
-        "ros": 150
+        "week": 145,
+        "ros": 146
       },
       "sleeper": {
-        "week": 124,
+        "week": 152,
         "ros": 156
       }
     },
     "jalen mcmillan": {
       "espn": {
-        "week": 134,
-        "ros": 151
+        "week": 146,
+        "ros": 147
       },
       "sleeper": {
         "ros": 60
       },
       "cbs": {
-        "ros": 81
-      }
-    },
-    "jalen tolbert": {
-      "espn": {
-        "week": 135,
-        "ros": 152
-      },
-      "sleeper": {
-        "week": 105,
-        "ros": 132
-      }
-    },
-    "jaxon smithnjigba": {
-      "espn": {
-        "week": 136,
-        "ros": 4
-      },
-      "sleeper": {
-        "ros": 3
+        "ros": 72
       }
     },
     "jayden higgins": {
       "espn": {
-        "week": 137,
-        "ros": 153
+        "week": 147,
+        "ros": 148
       }
     },
     "jayden reed": {
       "espn": {
-        "week": 138,
-        "ros": 154
+        "week": 148,
+        "ros": 149
       },
       "sleeper": {
         "ros": 28
@@ -3219,41 +3346,35 @@
     },
     "jaylin noel": {
       "espn": {
-        "week": 139,
-        "ros": 155
+        "week": 149,
+        "ros": 150
       },
       "sleeper": {
         "ros": 87
       }
     },
-    "jerry jeudy": {
+    "jonathan mingo": {
       "espn": {
-        "week": 140,
-        "ros": 95
-      },
-      "sleeper": {
-        "ros": 65
-      },
-      "cbs": {
-        "ros": 72
+        "week": 150,
+        "ros": 151
       }
     },
     "jordan addison": {
       "espn": {
-        "week": 141,
-        "ros": 34
+        "week": 151,
+        "ros": 39
       },
       "sleeper": {
         "ros": 39
       },
       "cbs": {
-        "ros": 54
+        "week": 86
       }
     },
     "jordan whittington": {
       "espn": {
-        "week": 142,
-        "ros": 156
+        "week": 152,
+        "ros": 152
       },
       "sleeper": {
         "ros": 161
@@ -3261,102 +3382,46 @@
     },
     "joshua palmer": {
       "espn": {
-        "week": 143,
-        "ros": 157
+        "week": 153,
+        "ros": 153
       },
       "sleeper": {
         "ros": 134
       }
     },
-    "kc concepcion": {
+    "kaden wetjen": {
       "espn": {
-        "week": 144,
-        "ros": 42
+        "week": 154,
+        "ros": 154
       },
       "sleeper": {
-        "ros": 53
-      },
-      "cbs": {
-        "ros": 45
+        "week": 164,
+        "ros": 198
       }
     },
     "kendrick bourne": {
       "espn": {
-        "week": 145,
-        "ros": 158
+        "week": 155,
+        "ros": 155
       },
       "sleeper": {
         "ros": 91
       }
     },
-    "konata mumpfield": {
-      "espn": {
-        "week": 146,
-        "ros": 80
-      },
-      "sleeper": {
-        "ros": 121
-      }
-    },
-    "kyle williams": {
-      "espn": {
-        "week": 147,
-        "ros": 106
-      },
-      "sleeper": {
-        "ros": 138
-      }
-    },
     "liljordan humphrey": {
       "espn": {
-        "week": 148,
+        "week": 156,
+        "ros": 156
+      },
+      "sleeper": {
+        "week": 129,
         "ros": 159
-      },
-      "sleeper": {
-        "week": 101,
-        "ros": 159
-      }
-    },
-    "mack hollins": {
-      "espn": {
-        "week": 149,
-        "ros": 58
-      },
-      "sleeper": {
-        "ros": 113
-      },
-      "cbs": {
-        "ros": 67
-      }
-    },
-    "marvin harrison": {
-      "espn": {
-        "week": 150,
-        "ros": 76
-      },
-      "sleeper": {
-        "ros": 31
-      },
-      "cbs": {
-        "ros": 59
-      }
-    },
-    "matthew golden": {
-      "espn": {
-        "week": 151,
-        "ros": 10
-      },
-      "sleeper": {
-        "ros": 43
-      },
-      "cbs": {
-        "ros": 11
       }
     },
     "michael wilson": {
       "espn": {
-        "week": 152,
-        "ros": 160
+        "week": 157,
+        "ros": 157
       },
       "sleeper": {
         "ros": 47
@@ -3364,132 +3429,63 @@
     },
     "odell beckham": {
       "espn": {
-        "week": 153,
-        "ros": 161
+        "week": 158,
+        "ros": 158
       },
       "sleeper": {
         "ros": 149
       }
     },
-    "olamide zaccheaus": {
-      "espn": {
-        "week": 154,
-        "ros": 104
-      },
-      "sleeper": {
-        "ros": 94
-      }
-    },
-    "omar cooper": {
-      "espn": {
-        "week": 155,
-        "ros": 67
-      },
-      "sleeper": {
-        "ros": 61
-      },
-      "cbs": {
-        "ros": 51
-      }
-    },
     "puka nacua": {
       "espn": {
-        "week": 156,
-        "ros": 162
+        "week": 159,
+        "ros": 159
       },
       "sleeper": {
         "ros": 1
       }
     },
-    "rashid shaheed": {
-      "espn": {
-        "week": 157,
-        "ros": 79
-      },
-      "sleeper": {
-        "ros": 55
-      },
-      "cbs": {
-        "ros": 69
-      }
-    },
     "ricky pearsall": {
       "espn": {
-        "week": 158,
-        "ros": 163
+        "week": 160,
+        "ros": 160
       }
     },
     "romeo doubs": {
       "espn": {
-        "week": 159,
-        "ros": 164
+        "week": 161,
+        "ros": 161
       },
       "sleeper": {
         "ros": 51
       },
       "cbs": {
-        "ros": 53
-      }
-    },
-    "savion williams": {
-      "espn": {
-        "week": 160,
-        "ros": 69
-      },
-      "sleeper": {
-        "ros": 136
+        "week": 48,
+        "ros": 42
       }
     },
     "skyler bell": {
       "espn": {
-        "week": 161,
-        "ros": 165
-      },
-      "sleeper": {
-        "week": 126,
-        "ros": 106
-      }
-    },
-    "skyy moore": {
-      "espn": {
         "week": 162,
-        "ros": 133
+        "ros": 162
       },
       "sleeper": {
-        "ros": 207
+        "ros": 106
       }
     },
     "terry mclaurin": {
       "espn": {
         "week": 163,
-        "ros": 166
+        "ros": 163
       },
       "sleeper": {
         "ros": 22
       }
     },
-    "tory horton": {
-      "espn": {
-        "week": 164,
-        "ros": 112
-      },
-      "sleeper": {
-        "ros": 81
-      }
-    },
-    "tutu atwell": {
-      "espn": {
-        "week": 165,
-        "ros": 98
-      },
-      "sleeper": {
-        "ros": 164
-      }
-    },
     "tyquan thornton": {
       "espn": {
-        "week": 166,
-        "ros": 167
+        "week": 164,
+        "ros": 164
       },
       "sleeper": {
         "ros": 109
@@ -3497,61 +3493,953 @@
     },
     "wandale robinson": {
       "espn": {
-        "week": 167,
-        "ros": 168
+        "week": 165,
+        "ros": 165
       },
       "sleeper": {
         "ros": 42
       }
     },
-    "zachariah branch": {
+    "xavier legette": {
       "espn": {
-        "week": 168,
-        "ros": 118
+        "week": 166,
+        "ros": 166
       },
       "sleeper": {
-        "ros": 89
+        "week": 115,
+        "ros": 105
+      },
+      "cbs": {
+        "ros": 83
       }
     },
-    "josh allen": {
+    "brock bowers": {
       "espn": {
+        "week": 1,
+        "ros": 1
+      },
+      "sleeper": {
         "week": 1,
         "ros": 2
       },
+      "cbs": {
+        "week": 4
+      }
+    },
+    "trey mcbride": {
+      "espn": {
+        "week": 2,
+        "ros": 3
+      },
       "sleeper": {
-        "week": 3,
+        "week": 2,
         "ros": 1
       },
       "cbs": {
-        "week": 1,
-        "ros": 2
+        "week": 1
       }
     },
-    "joe burrow": {
+    "george kittle": {
       "espn": {
-        "week": 2,
-        "ros": 1
+        "week": 3,
+        "ros": 2
       },
       "sleeper": {
+        "week": 6,
+        "ros": 10
+      },
+      "cbs": {
+        "week": 7,
+        "ros": 3
+      }
+    },
+    "isaiah likely": {
+      "espn": {
+        "week": 4,
+        "ros": 5
+      },
+      "sleeper": {
+        "week": 3,
+        "ros": 15
+      },
+      "cbs": {
         "week": 2,
+        "ros": 1
+      }
+    },
+    "travis kelce": {
+      "espn": {
+        "week": 5,
+        "ros": 4
+      },
+      "sleeper": {
+        "week": 12,
+        "ros": 9
+      },
+      "cbs": {
+        "week": 8,
+        "ros": 4
+      }
+    },
+    "harold fannin": {
+      "espn": {
+        "week": 6,
+        "ros": 8
+      },
+      "sleeper": {
+        "week": 7,
         "ros": 6
       },
       "cbs": {
         "week": 3,
-        "ros": 1
+        "ros": 2
       }
     },
-    "dak prescott": {
+    "tj hockenson": {
       "espn": {
-        "week": 3,
-        "ros": 12
+        "week": 7,
+        "ros": 7
+      },
+      "sleeper": {
+        "week": 8,
+        "ros": 16
+      },
+      "cbs": {
+        "week": 15,
+        "ros": 6
+      }
+    },
+    "sam laporta": {
+      "espn": {
+        "week": 8,
+        "ros": 6
       },
       "sleeper": {
         "week": 4,
+        "ros": 5
+      },
+      "cbs": {
+        "week": 10,
+        "ros": 9
+      }
+    },
+    "colston loveland": {
+      "espn": {
+        "week": 9,
+        "ros": 9
+      },
+      "sleeper": {
+        "week": 5,
+        "ros": 3
+      },
+      "cbs": {
+        "week": 12,
+        "ros": 7
+      }
+    },
+    "chig okonkwo": {
+      "espn": {
+        "week": 10,
+        "ros": 11
+      },
+      "sleeper": {
+        "week": 14,
+        "ros": 19
+      }
+    },
+    "tucker kraft": {
+      "espn": {
+        "week": 11,
+        "ros": 10
+      },
+      "sleeper": {
+        "week": 9,
         "ros": 7
       },
       "cbs": {
+        "week": 11,
+        "ros": 5
+      }
+    },
+    "brenton strange": {
+      "espn": {
+        "week": 12,
+        "ros": 14
+      },
+      "sleeper": {
+        "week": 13,
+        "ros": 13
+      },
+      "cbs": {
+        "week": 9,
+        "ros": 10
+      }
+    },
+    "dallas goedert": {
+      "espn": {
+        "week": 13,
+        "ros": 16
+      },
+      "sleeper": {
+        "week": 10,
+        "ros": 23
+      },
+      "cbs": {
+        "week": 6,
         "ros": 8
+      }
+    },
+    "kyle pitts": {
+      "espn": {
+        "week": 14,
+        "ros": 13
+      },
+      "sleeper": {
+        "week": 19,
+        "ros": 8
+      },
+      "cbs": {
+        "week": 23,
+        "ros": 12
+      }
+    },
+    "dalton kincaid": {
+      "espn": {
+        "week": 15,
+        "ros": 12
+      },
+      "sleeper": {
+        "week": 21,
+        "ros": 11
+      },
+      "cbs": {
+        "week": 13,
+        "ros": 11
+      }
+    },
+    "dalton schultz": {
+      "espn": {
+        "week": 16,
+        "ros": 18
+      },
+      "sleeper": {
+        "week": 15,
+        "ros": 18
+      },
+      "cbs": {
+        "ros": 24
+      }
+    },
+    "aj barner": {
+      "espn": {
+        "week": 17,
+        "ros": 15
+      },
+      "sleeper": {
+        "week": 24,
+        "ros": 20
+      },
+      "cbs": {
+        "week": 25,
+        "ros": 17
+      }
+    },
+    "mike gesicki": {
+      "espn": {
+        "week": 18,
+        "ros": 19
+      },
+      "sleeper": {
+        "week": 17,
+        "ros": 29
+      },
+      "cbs": {
+        "week": 17,
+        "ros": 14
+      }
+    },
+    "tyler higbee": {
+      "espn": {
+        "week": 19,
+        "ros": 22
+      },
+      "sleeper": {
+        "week": 20,
+        "ros": 63
+      },
+      "cbs": {
+        "week": 19,
+        "ros": 16
+      }
+    },
+    "pat freiermuth": {
+      "espn": {
+        "week": 20,
+        "ros": 20
+      },
+      "sleeper": {
+        "week": 23,
+        "ros": 25
+      },
+      "cbs": {
+        "week": 27,
+        "ros": 20
+      }
+    },
+    "tyler warren": {
+      "espn": {
+        "week": 21,
+        "ros": 25
+      },
+      "sleeper": {
+        "week": 11,
+        "ros": 4
+      },
+      "cbs": {
+        "week": 5,
+        "ros": 13
+      }
+    },
+    "greg dulcich": {
+      "espn": {
+        "week": 22,
+        "ros": 23
+      },
+      "sleeper": {
+        "week": 29,
+        "ros": 28
+      },
+      "cbs": {
+        "week": 18,
+        "ros": 18
+      }
+    },
+    "cade otton": {
+      "espn": {
+        "week": 23,
+        "ros": 21
+      },
+      "sleeper": {
+        "week": 33,
+        "ros": 27
+      },
+      "cbs": {
+        "week": 24,
+        "ros": 23
+      }
+    },
+    "darren waller": {
+      "espn": {
+        "week": 24,
+        "ros": 17
+      },
+      "sleeper": {
+        "week": 18,
+        "ros": 26
+      },
+      "cbs": {
+        "week": 20
+      }
+    },
+    "hunter henry": {
+      "espn": {
+        "week": 25,
+        "ros": 26
+      },
+      "sleeper": {
+        "week": 16,
+        "ros": 17
+      },
+      "cbs": {
+        "week": 22,
+        "ros": 19
+      }
+    },
+    "eli raridon": {
+      "espn": {
+        "week": 26,
+        "ros": 28
+      },
+      "sleeper": {
+        "week": 37,
+        "ros": 62
+      },
+      "cbs": {
+        "week": 40,
+        "ros": 35
+      }
+    },
+    "colby parkinson": {
+      "espn": {
+        "week": 27,
+        "ros": 24
+      },
+      "sleeper": {
+        "week": 27,
+        "ros": 39
+      },
+      "cbs": {
+        "week": 29,
+        "ros": 31
+      }
+    },
+    "mark andrews": {
+      "espn": {
+        "week": 28,
+        "ros": 31
+      },
+      "sleeper": {
+        "week": 22,
+        "ros": 12
+      },
+      "cbs": {
+        "ros": 21
+      }
+    },
+    "evan engram": {
+      "espn": {
+        "week": 29,
+        "ros": 27
+      },
+      "sleeper": {
+        "week": 35,
+        "ros": 42
+      },
+      "cbs": {
+        "week": 31,
+        "ros": 25
+      }
+    },
+    "david njoku": {
+      "espn": {
+        "week": 30,
+        "ros": 30
+      },
+      "sleeper": {
+        "week": 41,
+        "ros": 45
+      },
+      "cbs": {
+        "ros": 40
+      }
+    },
+    "mason taylor": {
+      "espn": {
+        "week": 31,
+        "ros": 36
+      },
+      "sleeper": {
+        "week": 28,
+        "ros": 32
+      },
+      "cbs": {
+        "week": 21,
+        "ros": 26
+      }
+    },
+    "darnell washington": {
+      "espn": {
+        "week": 32,
+        "ros": 33
+      },
+      "sleeper": {
+        "week": 30,
+        "ros": 33
+      },
+      "cbs": {
+        "week": 33,
+        "ros": 22
+      }
+    },
+    "tommy tremble": {
+      "espn": {
+        "week": 33,
+        "ros": 29
+      },
+      "sleeper": {
+        "week": 36,
+        "ros": 68
+      },
+      "cbs": {
+        "week": 35
+      }
+    },
+    "michael mayer": {
+      "espn": {
+        "week": 34,
+        "ros": 35
+      },
+      "sleeper": {
+        "week": 26,
+        "ros": 35
+      },
+      "cbs": {
+        "week": 26,
+        "ros": 27
+      }
+    },
+    "gunnar helm": {
+      "espn": {
+        "week": 35,
+        "ros": 32
+      },
+      "sleeper": {
+        "week": 38,
+        "ros": 24
+      },
+      "cbs": {
+        "week": 34,
+        "ros": 30
+      }
+    },
+    "juwan johnson": {
+      "espn": {
+        "week": 36,
+        "ros": 34
+      },
+      "sleeper": {
+        "week": 31,
+        "ros": 22
+      },
+      "cbs": {
+        "week": 14,
+        "ros": 15
+      }
+    },
+    "kenyon sadiq": {
+      "espn": {
+        "week": 37,
+        "ros": 38
+      },
+      "sleeper": {
+        "week": 34,
+        "ros": 31
+      },
+      "cbs": {
+        "week": 30,
+        "ros": 33
+      }
+    },
+    "davis allen": {
+      "espn": {
+        "week": 38,
+        "ros": 40
+      },
+      "sleeper": {
+        "week": 43,
+        "ros": 105
+      },
+      "cbs": {
+        "week": 38,
+        "ros": 37
+      }
+    },
+    "dawson knox": {
+      "espn": {
+        "week": 39,
+        "ros": 37
+      },
+      "sleeper": {
+        "week": 51,
+        "ros": 38
+      },
+      "cbs": {
+        "week": 49,
+        "ros": 46
+      }
+    },
+    "noah gray": {
+      "espn": {
+        "week": 40,
+        "ros": 39
+      },
+      "sleeper": {
+        "week": 44,
+        "ros": 44
+      },
+      "cbs": {
+        "week": 56,
+        "ros": 61
+      }
+    },
+    "brevyn spannford": {
+      "espn": {
+        "week": 41,
+        "ros": 45
+      },
+      "sleeper": {
+        "week": 46,
+        "ros": 76
+      },
+      "cbs": {
+        "week": 44,
+        "ros": 43
+      }
+    },
+    "elijah higgins": {
+      "espn": {
+        "week": 42,
+        "ros": 43
+      },
+      "sleeper": {
+        "week": 25,
+        "ros": 50
+      },
+      "cbs": {
+        "week": 41,
+        "ros": 39
+      }
+    },
+    "nate boerkircher": {
+      "espn": {
+        "week": 43,
+        "ros": 42
+      },
+      "sleeper": {
+        "week": 49,
+        "ros": 80
+      },
+      "cbs": {
+        "week": 39
+      }
+    },
+    "charlie kolar": {
+      "espn": {
+        "week": 44,
+        "ros": 44
+      },
+      "sleeper": {
+        "week": 42,
+        "ros": 54
+      },
+      "cbs": {
+        "week": 37,
+        "ros": 32
+      }
+    },
+    "noah fant": {
+      "espn": {
+        "week": 45,
+        "ros": 46
+      },
+      "sleeper": {
+        "week": 32,
+        "ros": 56
+      },
+      "cbs": {
+        "week": 32,
+        "ros": 29
+      }
+    },
+    "luke schoonmaker": {
+      "espn": {
+        "week": 46,
+        "ros": 60
+      },
+      "sleeper": {
+        "week": 71,
+        "ros": 74
+      },
+      "cbs": {
+        "week": 62,
+        "ros": 89
+      }
+    },
+    "drew sample": {
+      "espn": {
+        "week": 47,
+        "ros": 47
+      },
+      "sleeper": {
+        "week": 40,
+        "ros": 69
+      },
+      "cbs": {
+        "week": 42,
+        "ros": 34
+      }
+    },
+    "oronde gadsden": {
+      "espn": {
+        "week": 48,
+        "ros": 49
+      },
+      "sleeper": {
+        "week": 39,
+        "ros": 21
+      },
+      "cbs": {
+        "week": 28,
+        "ros": 28
+      }
+    },
+    "theo johnson": {
+      "espn": {
+        "week": 49,
+        "ros": 48
+      },
+      "sleeper": {
+        "week": 47,
+        "ros": 37
+      },
+      "cbs": {
+        "week": 55,
+        "ros": 50
+      }
+    },
+    "gavin bartholomew": {
+      "espn": {
+        "week": 50,
+        "ros": 50
+      },
+      "sleeper": {
+        "week": 63
+      },
+      "cbs": {
+        "week": 36,
+        "ros": 52
+      }
+    },
+    "zach ertz": {
+      "espn": {
+        "week": 51,
+        "ros": 53
+      },
+      "sleeper": {
+        "week": 52,
+        "ros": 55
+      }
+    },
+    "adam trautman": {
+      "espn": {
+        "week": 52,
+        "ros": 51
+      },
+      "sleeper": {
+        "week": 54,
+        "ros": 77
+      },
+      "cbs": {
+        "week": 65,
+        "ros": 54
+      }
+    },
+    "austin hooper": {
+      "espn": {
+        "week": 53,
+        "ros": 52
+      },
+      "sleeper": {
+        "week": 53,
+        "ros": 60
+      },
+      "cbs": {
+        "week": 48,
+        "ros": 45
+      }
+    },
+    "ben sinnott": {
+      "espn": {
+        "week": 54,
+        "ros": 54
+      },
+      "sleeper": {
+        "week": 72,
+        "ros": 79
+      },
+      "cbs": {
+        "week": 58,
+        "ros": 51
+      }
+    },
+    "brock wright": {
+      "espn": {
+        "week": 55,
+        "ros": 55
+      },
+      "sleeper": {
+        "week": 64,
+        "ros": 81
+      },
+      "cbs": {
+        "week": 46,
+        "ros": 42
+      }
+    },
+    "sam roush": {
+      "espn": {
+        "week": 56,
+        "ros": 56
+      },
+      "sleeper": {
+        "week": 48,
+        "ros": 59
+      },
+      "cbs": {
+        "week": 87,
+        "ros": 74
+      }
+    },
+    "ian thomas": {
+      "espn": {
+        "week": 57,
+        "ros": 57
+      },
+      "sleeper": {
+        "week": 85,
+        "ros": 116
+      },
+      "cbs": {
+        "week": 68,
+        "ros": 58
+      }
+    },
+    "jonnu smith": {
+      "espn": {
+        "week": 58,
+        "ros": 58
+      },
+      "sleeper": {
+        "week": 61,
+        "ros": 57
+      },
+      "cbs": {
+        "week": 78,
+        "ros": 65
+      }
+    },
+    "jackson hawes": {
+      "espn": {
+        "week": 59,
+        "ros": 59
+      },
+      "sleeper": {
+        "week": 78,
+        "ros": 65
+      },
+      "cbs": {
+        "week": 69,
+        "ros": 55
+      }
+    },
+    "cole kmet": {
+      "espn": {
+        "week": 60,
+        "ros": 61
+      },
+      "sleeper": {
+        "ros": 36
+      }
+    },
+    "eli stowers": {
+      "espn": {
+        "week": 61,
+        "ros": 62
+      },
+      "sleeper": {
+        "week": 50,
+        "ros": 34
+      }
+    },
+    "elijah arroyo": {
+      "espn": {
+        "week": 62,
+        "ros": 63
+      },
+      "sleeper": {
+        "ros": 40
+      }
+    },
+    "erick all": {
+      "espn": {
+        "week": 63,
+        "ros": 64
+      }
+    },
+    "jatavion sanders": {
+      "espn": {
+        "week": 64,
+        "ros": 65
+      },
+      "sleeper": {
+        "week": 93,
+        "ros": 84
+      },
+      "cbs": {
+        "week": 85,
+        "ros": 85
+      }
+    },
+    "jake ferguson": {
+      "espn": {
+        "week": 65,
+        "ros": 41
+      },
+      "sleeper": {
+        "ros": 14
+      },
+      "cbs": {
+        "week": 77
+      }
+    },
+    "jake tonges": {
+      "espn": {
+        "week": 66,
+        "ros": 66
+      },
+      "sleeper": {
+        "ros": 41
+      }
+    },
+    "terrance ferguson": {
+      "espn": {
+        "week": 67,
+        "ros": 67
+      },
+      "sleeper": {
+        "ros": 30
+      }
+    },
+    "joe burrow": {
+      "espn": {
+        "week": 1,
+        "ros": 1
+      },
+      "sleeper": {
+        "week": 1,
+        "ros": 6
+      },
+      "cbs": {
+        "week": 1,
+        "ros": 1
+      }
+    },
+    "trevor lawrence": {
+      "espn": {
+        "week": 2,
+        "ros": 6
+      },
+      "sleeper": {
+        "week": 2,
+        "ros": 8
+      },
+      "cbs": {
+        "week": 2,
+        "ros": 4
+      }
+    },
+    "jayden daniels": {
+      "espn": {
+        "week": 3,
+        "ros": 4
+      },
+      "sleeper": {
+        "week": 3,
+        "ros": 5
+      },
+      "cbs": {
+        "week": 3,
+        "ros": 3
       }
     },
     "cj stroud": {
@@ -3560,345 +4448,355 @@
         "ros": 5
       },
       "sleeper": {
-        "week": 6,
+        "week": 5,
         "ros": 23
       },
       "cbs": {
+        "week": 6,
+        "ros": 6
+      }
+    },
+    "deshaun watson": {
+      "espn": {
+        "week": 5,
+        "ros": 11
+      },
+      "sleeper": {
+        "week": 14,
+        "ros": 32
+      },
+      "cbs": {
+        "week": 5,
+        "ros": 8
+      }
+    },
+    "dak prescott": {
+      "espn": {
+        "week": 6,
+        "ros": 18
+      },
+      "sleeper": {
+        "week": 6,
+        "ros": 7
+      },
+      "cbs": {
         "week": 4,
-        "ros": 10
-      }
-    },
-    "patrick mahomes": {
-      "espn": {
-        "week": 5,
-        "ros": 6
-      },
-      "sleeper": {
-        "week": 1,
-        "ros": 14
-      },
-      "cbs": {
-        "week": 2,
-        "ros": 3
-      }
-    },
-    "bo nix": {
-      "espn": {
-        "week": 6,
-        "ros": 8
-      },
-      "sleeper": {
-        "week": 10,
-        "ros": 12
-      },
-      "cbs": {
-        "week": 8,
-        "ros": 9
-      }
-    },
-    "jayden daniels": {
-      "espn": {
-        "week": 7,
-        "ros": 4
-      },
-      "sleeper": {
-        "week": 5,
-        "ros": 5
-      },
-      "cbs": {
-        "week": 6,
-        "ros": 4
-      }
-    },
-    "trevor lawrence": {
-      "espn": {
-        "week": 8,
-        "ros": 3
-      },
-      "sleeper": {
-        "week": 7,
-        "ros": 8
-      },
-      "cbs": {
-        "week": 7
-      }
-    },
-    "caleb williams": {
-      "espn": {
-        "week": 9,
-        "ros": 9
-      },
-      "sleeper": {
-        "week": 8,
-        "ros": 10
-      },
-      "cbs": {
-        "week": 5,
-        "ros": 6
+        "ros": 13
       }
     },
     "brock purdy": {
       "espn": {
-        "week": 10,
-        "ros": 7
+        "week": 7,
+        "ros": 3
       },
       "sleeper": {
-        "week": 11,
+        "week": 16,
         "ros": 9
       },
       "cbs": {
-        "week": 12,
+        "week": 13,
         "ros": 5
       }
     },
-    "bryce young": {
+    "josh allen": {
       "espn": {
-        "week": 11,
-        "ros": 14
+        "week": 8,
+        "ros": 2
       },
       "sleeper": {
-        "week": 9,
-        "ros": 24
+        "week": 7,
+        "ros": 1
       },
       "cbs": {
-        "ros": 15
-      }
-    },
-    "cam ward": {
-      "espn": {
-        "week": 12,
-        "ros": 18
-      },
-      "sleeper": {
-        "week": 14,
-        "ros": 25
-      },
-      "cbs": {
-        "week": 10,
-        "ros": 19
-      }
-    },
-    "aaron rodgers": {
-      "espn": {
-        "week": 13,
-        "ros": 15
-      },
-      "sleeper": {
-        "week": 13,
-        "ros": 29
-      },
-      "cbs": {
-        "week": 16,
-        "ros": 21
-      }
-    },
-    "tyler shough": {
-      "espn": {
-        "week": 14,
-        "ros": 13
-      },
-      "sleeper": {
-        "week": 18,
-        "ros": 20
-      },
-      "cbs": {
-        "week": 13,
-        "ros": 7
-      }
-    },
-    "jared goff": {
-      "espn": {
-        "week": 15,
-        "ros": 10
-      },
-      "sleeper": {
-        "week": 15,
-        "ros": 15
-      }
-    },
-    "justin herbert": {
-      "espn": {
-        "week": 16,
-        "ros": 26
-      },
-      "sleeper": {
-        "week": 16,
-        "ros": 13
-      },
-      "cbs": {
-        "week": 9
+        "week": 7,
+        "ros": 2
       }
     },
     "kirk cousins": {
       "espn": {
-        "week": 17,
-        "ros": 11
+        "week": 9,
+        "ros": 12
       },
       "sleeper": {
-        "week": 12,
+        "week": 10,
         "ros": 36
       },
       "cbs": {
-        "ros": 13
+        "ros": 21
       }
     },
-    "fernando mendoza": {
+    "patrick mahomes": {
       "espn": {
-        "week": 18,
-        "ros": 20
+        "week": 10,
+        "ros": 7
       },
       "sleeper": {
-        "week": 22,
-        "ros": 28
-      },
-      "cbs": {
-        "ros": 18
-      }
-    },
-    "geno smith": {
-      "espn": {
-        "week": 19,
-        "ros": 25
-      },
-      "sleeper": {
-        "week": 17,
-        "ros": 27
-      },
-      "cbs": {
         "week": 15,
-        "ros": 24
+        "ros": 14
+      },
+      "cbs": {
+        "week": 15
+      }
+    },
+    "jared goff": {
+      "espn": {
+        "week": 11,
+        "ros": 9
+      },
+      "sleeper": {
+        "week": 8,
+        "ros": 15
+      },
+      "cbs": {
+        "week": 10,
+        "ros": 9
       }
     },
     "jj mccarthy": {
       "espn": {
-        "week": 20,
-        "ros": 17
+        "week": 12,
+        "ros": 14
       },
       "sleeper": {
-        "week": 19,
+        "week": 11,
         "ros": 49
       },
       "cbs": {
-        "ros": 14
+        "week": 17,
+        "ros": 18
       }
     },
-    "baker mayfield": {
+    "justin herbert": {
       "espn": {
-        "week": 21,
+        "week": 13,
         "ros": 22
       },
       "sleeper": {
-        "week": 20,
-        "ros": 19
+        "week": 21,
+        "ros": 13
       },
       "cbs": {
-        "week": 17,
+        "week": 28,
+        "ros": 19
+      }
+    },
+    "fernando mendoza": {
+      "espn": {
+        "week": 14,
         "ros": 16
+      },
+      "sleeper": {
+        "week": 23,
+        "ros": 28
+      },
+      "cbs": {
+        "week": 21,
+        "ros": 17
+      }
+    },
+    "caleb williams": {
+      "espn": {
+        "week": 15,
+        "ros": 13
+      },
+      "sleeper": {
+        "week": 4,
+        "ros": 10
+      },
+      "cbs": {
+        "week": 14,
+        "ros": 10
+      }
+    },
+    "geno smith": {
+      "espn": {
+        "week": 16,
+        "ros": 25
+      },
+      "sleeper": {
+        "week": 9,
+        "ros": 27
+      },
+      "cbs": {
+        "week": 11,
+        "ros": 28
       }
     },
     "joe milton": {
       "espn": {
-        "week": 22,
-        "ros": 21
+        "week": 17,
+        "ros": 27
       },
       "sleeper": {
-        "week": 21,
+        "week": 22,
         "ros": 63
       },
       "cbs": {
-        "week": 14,
         "ros": 20
       }
     },
-    "jacoby brissett": {
+    "matthew stafford": {
       "espn": {
-        "week": 23,
-        "ros": 31
+        "week": 18,
+        "ros": 21
       },
       "sleeper": {
-        "week": 23,
-        "ros": 30
+        "week": 28,
+        "ros": 17
       },
       "cbs": {
-        "week": 11,
-        "ros": 27
+        "week": 12,
+        "ros": 11
       }
     },
-    "daniel jones": {
+    "tyler shough": {
       "espn": {
-        "week": 24,
-        "ros": 35
+        "week": 19,
+        "ros": 17
       },
       "sleeper": {
-        "ros": 26
+        "week": 13,
+        "ros": 20
       },
       "cbs": {
-        "week": 20
+        "week": 8
+      }
+    },
+    "baker mayfield": {
+      "espn": {
+        "week": 20,
+        "ros": 23
+      },
+      "sleeper": {
+        "week": 18,
+        "ros": 19
+      },
+      "cbs": {
+        "week": 20,
+        "ros": 14
+      }
+    },
+    "aaron rodgers": {
+      "espn": {
+        "week": 21,
+        "ros": 19
+      },
+      "sleeper": {
+        "week": 24,
+        "ros": 29
+      },
+      "cbs": {
+        "ros": 24
+      }
+    },
+    "bryce young": {
+      "espn": {
+        "week": 22,
+        "ros": 15
+      },
+      "sleeper": {
+        "week": 19,
+        "ros": 24
+      },
+      "cbs": {
+        "week": 19,
+        "ros": 16
+      }
+    },
+    "tommy devito": {
+      "espn": {
+        "week": 23,
+        "ros": 28
+      },
+      "sleeper": {
+        "week": 27,
+        "ros": 66
+      },
+      "cbs": {
+        "week": 26,
+        "ros": 25
+      }
+    },
+    "bo nix": {
+      "espn": {
+        "week": 24,
+        "ros": 8
+      },
+      "sleeper": {
+        "week": 20,
+        "ros": 12
+      },
+      "cbs": {
+        "week": 22,
+        "ros": 15
       }
     },
     "kyle mccord": {
       "espn": {
         "week": 25,
-        "ros": 34
+        "ros": 33
       },
       "sleeper": {
-        "week": 24
+        "week": 26
       },
       "cbs": {
-        "week": 18,
-        "ros": 28
-      }
-    },
-    "josh johnson": {
-      "espn": {
-        "week": 26,
-        "ros": 36
-      },
-      "sleeper": {
-        "ros": 77
-      },
-      "cbs": {
-        "week": 19,
         "ros": 30
       }
     },
-    "jameis winston": {
+    "jordan love": {
       "espn": {
-        "week": 27,
-        "ros": 37
+        "week": 26,
+        "ros": 10
       },
       "sleeper": {
-        "ros": 53
+        "week": 12,
+        "ros": 18
       },
       "cbs": {
-        "week": 30,
-        "ros": 45
+        "week": 16,
+        "ros": 7
       }
     },
     "anthony richardson": {
       "espn": {
-        "week": 28,
+        "week": 27,
         "ros": 29
       },
       "sleeper": {
+        "week": 32,
         "ros": 46
       },
       "cbs": {
-        "week": 33,
-        "ros": 22
+        "week": 9,
+        "ros": 26
       }
     },
-    "cade klubnik": {
+    "sam darnold": {
       "espn": {
-        "week": 29,
-        "ros": 38
+        "week": 28,
+        "ros": 26
       },
       "sleeper": {
-        "ros": 43
+        "week": 17,
+        "ros": 22
       },
       "cbs": {
-        "week": 35,
-        "ros": 49
+        "week": 18,
+        "ros": 12
+      }
+    },
+    "cam ward": {
+      "espn": {
+        "week": 29,
+        "ros": 20
+      },
+      "sleeper": {
+        "week": 29,
+        "ros": 25
+      },
+      "cbs": {
+        "week": 25,
+        "ros": 22
       }
     },
     "carson beck": {
@@ -3911,47 +4809,92 @@
         "ros": 35
       },
       "cbs": {
-        "week": 37,
+        "week": 24,
+        "ros": 27
+      }
+    },
+    "jacoby brissett": {
+      "espn": {
+        "week": 31,
+        "ros": 31
+      },
+      "sleeper": {
+        "week": 30,
+        "ros": 30
+      },
+      "cbs": {
+        "week": 23,
         "ros": 23
+      }
+    },
+    "michael penix": {
+      "espn": {
+        "week": 32,
+        "ros": 24
+      },
+      "sleeper": {
+        "week": 31,
+        "ros": 31
+      },
+      "cbs": {
+        "week": 27
+      }
+    },
+    "jameis winston": {
+      "espn": {
+        "week": 33,
+        "ros": 34
+      },
+      "sleeper": {
+        "ros": 53
+      },
+      "cbs": {
+        "ros": 46
+      }
+    },
+    "cade klubnik": {
+      "espn": {
+        "week": 34,
+        "ros": 35
+      },
+      "sleeper": {
+        "ros": 43
+      },
+      "cbs": {
+        "ros": 53
       }
     },
     "carson wentz": {
       "espn": {
-        "week": 31,
-        "ros": 39
+        "week": 35,
+        "ros": 36
       },
       "sleeper": {
         "ros": 59
-      },
-      "cbs": {
-        "week": 25
       }
     },
     "case keenum": {
       "espn": {
-        "week": 32,
-        "ros": 40
+        "week": 36,
+        "ros": 37
       },
       "sleeper": {
         "ros": 78
       }
     },
-    "deshaun watson": {
+    "daniel jones": {
       "espn": {
-        "week": 33,
-        "ros": 19
+        "week": 37,
+        "ros": 38
       },
       "sleeper": {
-        "ros": 32
-      },
-      "cbs": {
-        "ros": 12
+        "ros": 26
       }
     },
     "drake maye": {
       "espn": {
-        "week": 34,
-        "ros": 33
+        "week": 38,
+        "ros": 39
       },
       "sleeper": {
         "ros": 3
@@ -3959,8 +4902,8 @@
     },
     "drew allar": {
       "espn": {
-        "week": 35,
-        "ros": 41
+        "week": 39,
+        "ros": 40
       },
       "sleeper": {
         "ros": 45
@@ -3968,17 +4911,17 @@
     },
     "drew lock": {
       "espn": {
-        "week": 36,
-        "ros": 42
+        "week": 40,
+        "ros": 41
       },
       "cbs": {
-        "ros": 43
+        "ros": 39
       }
     },
     "gardner minshew": {
       "espn": {
-        "week": 37,
-        "ros": 43
+        "week": 41,
+        "ros": 42
       },
       "sleeper": {
         "ros": 40
@@ -3986,8 +4929,8 @@
     },
     "jalen hurts": {
       "espn": {
-        "week": 38,
-        "ros": 44
+        "week": 42,
+        "ros": 43
       },
       "sleeper": {
         "ros": 4
@@ -3995,18 +4938,18 @@
     },
     "jalon daniels": {
       "espn": {
-        "week": 39,
-        "ros": 45
+        "week": 43,
+        "ros": 44
       },
       "cbs": {
-        "week": 21,
-        "ros": 32
+        "week": 31,
+        "ros": 42
       }
     },
     "jaxson dart": {
       "espn": {
-        "week": 40,
-        "ros": 46
+        "week": 44,
+        "ros": 45
       },
       "sleeper": {
         "ros": 11
@@ -4014,192 +4957,157 @@
     },
     "joe fagnano": {
       "espn": {
-        "week": 41,
-        "ros": 47
+        "week": 45,
+        "ros": 46
       },
       "cbs": {
-        "week": 36
+        "week": 45,
+        "ros": 54
       }
     },
     "joe flacco": {
       "espn": {
-        "week": 42,
-        "ros": 48
+        "week": 46,
+        "ros": 47
       },
       "sleeper": {
         "ros": 39
       },
       "cbs": {
-        "week": 31,
-        "ros": 33
+        "week": 42,
+        "ros": 32
       }
     },
-    "jordan love": {
+    "josh johnson": {
       "espn": {
-        "week": 43,
-        "ros": 16
+        "week": 47,
+        "ros": 48
       },
       "sleeper": {
-        "ros": 18
+        "ros": 77
       },
       "cbs": {
-        "ros": 11
+        "week": 44,
+        "ros": 55
       }
     },
     "justin fields": {
       "espn": {
-        "week": 44,
+        "week": 48,
         "ros": 49
       },
       "sleeper": {
         "ros": 37
       },
       "cbs": {
-        "week": 23,
-        "ros": 34
+        "ros": 36
       }
     },
     "kyle allen": {
       "espn": {
-        "week": 45,
+        "week": 49,
         "ros": 50
       },
       "sleeper": {
         "ros": 71
       },
       "cbs": {
-        "week": 32,
-        "ros": 57
+        "week": 50,
+        "ros": 61
       }
     },
     "kyler murray": {
       "espn": {
-        "week": 46,
+        "week": 50,
         "ros": 51
       },
       "sleeper": {
         "ros": 16
       },
       "cbs": {
-        "ros": 51
+        "week": 39,
+        "ros": 56
       }
     },
     "lamar jackson": {
       "espn": {
-        "week": 47,
+        "week": 51,
         "ros": 52
       },
       "sleeper": {
         "ros": 2
-      },
-      "cbs": {
-        "ros": 29
       }
     },
     "mac jones": {
       "espn": {
-        "week": 48,
+        "week": 52,
         "ros": 53
       },
       "sleeper": {
         "ros": 42
+      },
+      "cbs": {
+        "ros": 40
       }
     },
     "malik willis": {
       "espn": {
-        "week": 49,
+        "week": 53,
         "ros": 32
       },
       "sleeper": {
         "ros": 21
       },
       "cbs": {
-        "ros": 26
+        "ros": 29
       }
     },
     "marcus mariota": {
       "espn": {
-        "week": 50,
+        "week": 54,
         "ros": 54
       },
       "sleeper": {
         "ros": 51
-      }
-    },
-    "matthew stafford": {
-      "espn": {
-        "week": 51,
-        "ros": 23
-      },
-      "sleeper": {
-        "ros": 17
-      }
-    },
-    "michael penix": {
-      "espn": {
-        "week": 52,
-        "ros": 27
-      },
-      "sleeper": {
-        "ros": 31
-      }
-    },
-    "sam darnold": {
-      "espn": {
-        "week": 53,
-        "ros": 28
-      },
-      "sleeper": {
-        "ros": 22
       },
       "cbs": {
-        "ros": 17
+        "week": 33,
+        "ros": 41
       }
     },
     "sam howell": {
       "espn": {
-        "week": 54,
+        "week": 55,
         "ros": 55
       },
       "cbs": {
-        "ros": 44
+        "week": 41,
+        "ros": 58
       }
     },
     "shedeur sanders": {
       "espn": {
-        "week": 55,
+        "week": 56,
         "ros": 56
       },
       "sleeper": {
         "ros": 33
       },
       "cbs": {
-        "ros": 46
+        "week": 35,
+        "ros": 43
       }
     },
     "tanner mckee": {
       "espn": {
-        "week": 56,
+        "week": 57,
         "ros": 57
       },
       "sleeper": {
         "ros": 61
       },
       "cbs": {
-        "week": 29,
-        "ros": 47
-      }
-    },
-    "tommy devito": {
-      "espn": {
-        "week": 57,
-        "ros": 24
-      },
-      "sleeper": {
-        "ros": 66
-      },
-      "cbs": {
-        "ros": 25
+        "ros": 59
       }
     },
     "tua tagovailoa": {
@@ -4211,7 +5119,8 @@
         "ros": 34
       },
       "cbs": {
-        "ros": 54
+        "week": 47,
+        "ros": 51
       }
     },
     "ty simpson": {
@@ -4223,6 +5132,7 @@
         "ros": 50
       },
       "cbs": {
+        "week": 30,
         "ros": 31
       }
     },
@@ -4244,7 +5154,7 @@
         "ros": 52
       },
       "cbs": {
-        "ros": 41
+        "ros": 38
       }
     },
     "tyson bagent": {
@@ -4256,1254 +5166,456 @@
         "ros": 58
       },
       "cbs": {
-        "week": 34
-      }
-    },
-    "brock bowers": {
-      "espn": {
-        "week": 1,
-        "ros": 1
-      },
-      "sleeper": {
-        "week": 2,
-        "ros": 2
-      },
-      "cbs": {
-        "week": 4,
-        "ros": 2
-      }
-    },
-    "isaiah likely": {
-      "espn": {
-        "week": 2,
-        "ros": 4
-      },
-      "sleeper": {
-        "week": 1,
-        "ros": 15
-      },
-      "cbs": {
-        "week": 2,
-        "ros": 1
-      }
-    },
-    "trey mcbride": {
-      "espn": {
-        "week": 3,
-        "ros": 3
-      },
-      "sleeper": {
-        "week": 4,
-        "ros": 1
-      },
-      "cbs": {
-        "week": 1
-      }
-    },
-    "george kittle": {
-      "espn": {
-        "week": 4,
-        "ros": 2
-      },
-      "sleeper": {
-        "week": 5,
-        "ros": 10
-      },
-      "cbs": {
-        "week": 7,
-        "ros": 4
-      }
-    },
-    "colston loveland": {
-      "espn": {
-        "week": 5,
-        "ros": 5
-      },
-      "sleeper": {
-        "week": 7,
-        "ros": 3
-      },
-      "cbs": {
-        "week": 6,
-        "ros": 8
-      }
-    },
-    "tj hockenson": {
-      "espn": {
-        "week": 6,
-        "ros": 6
-      },
-      "sleeper": {
-        "week": 12,
-        "ros": 16
-      },
-      "cbs": {
-        "week": 28,
-        "ros": 6
-      }
-    },
-    "travis kelce": {
-      "espn": {
-        "week": 7,
-        "ros": 7
-      },
-      "sleeper": {
-        "week": 3,
-        "ros": 9
-      },
-      "cbs": {
-        "week": 3,
-        "ros": 3
-      }
-    },
-    "chig okonkwo": {
-      "espn": {
-        "week": 8,
-        "ros": 8
-      },
-      "sleeper": {
-        "week": 9,
-        "ros": 19
-      }
-    },
-    "sam laporta": {
-      "espn": {
-        "week": 9,
-        "ros": 9
-      },
-      "sleeper": {
-        "week": 6,
-        "ros": 5
-      },
-      "cbs": {
-        "ros": 7
-      }
-    },
-    "dalton schultz": {
-      "espn": {
-        "week": 10,
-        "ros": 11
-      },
-      "sleeper": {
-        "week": 18,
-        "ros": 18
-      },
-      "cbs": {
-        "week": 15,
-        "ros": 33
-      }
-    },
-    "tyler warren": {
-      "espn": {
-        "week": 11,
-        "ros": 21
-      },
-      "sleeper": {
-        "week": 8,
-        "ros": 4
-      },
-      "cbs": {
-        "week": 8,
-        "ros": 17
-      }
-    },
-    "darren waller": {
-      "espn": {
-        "week": 12,
-        "ros": 14
-      },
-      "sleeper": {
-        "week": 15,
-        "ros": 26
-      },
-      "cbs": {
-        "week": 14,
-        "ros": 20
-      }
-    },
-    "dallas goedert": {
-      "espn": {
-        "week": 13,
-        "ros": 15
-      },
-      "sleeper": {
-        "week": 10,
-        "ros": 23
-      },
-      "cbs": {
-        "week": 5,
-        "ros": 9
-      }
-    },
-    "brenton strange": {
-      "espn": {
-        "week": 14,
-        "ros": 13
-      },
-      "sleeper": {
-        "week": 13,
-        "ros": 13
-      },
-      "cbs": {
-        "week": 9,
-        "ros": 12
-      }
-    },
-    "mark andrews": {
-      "espn": {
-        "week": 15,
-        "ros": 26
-      },
-      "sleeper": {
-        "week": 22,
-        "ros": 12
-      },
-      "cbs": {
-        "week": 11,
-        "ros": 21
-      }
-    },
-    "pat freiermuth": {
-      "espn": {
-        "week": 16,
-        "ros": 16
-      },
-      "sleeper": {
-        "week": 21,
-        "ros": 25
-      },
-      "cbs": {
-        "week": 23,
-        "ros": 19
-      }
-    },
-    "cade otton": {
-      "espn": {
-        "week": 17,
-        "ros": 19
-      },
-      "sleeper": {
-        "week": 25,
-        "ros": 27
-      },
-      "cbs": {
-        "week": 18,
-        "ros": 22
-      }
-    },
-    "mike gesicki": {
-      "espn": {
-        "week": 18,
-        "ros": 20
-      },
-      "sleeper": {
-        "week": 14,
-        "ros": 29
-      },
-      "cbs": {
-        "week": 13,
-        "ros": 13
-      }
-    },
-    "dawson knox": {
-      "espn": {
-        "week": 19,
-        "ros": 35
-      },
-      "sleeper": {
-        "week": 37,
-        "ros": 38
-      },
-      "cbs": {
-        "ros": 51
-      }
-    },
-    "mason taylor": {
-      "espn": {
-        "week": 20,
-        "ros": 33
-      },
-      "sleeper": {
-        "week": 19,
-        "ros": 32
-      },
-      "cbs": {
-        "week": 17,
-        "ros": 27
-      }
-    },
-    "gunnar helm": {
-      "espn": {
-        "week": 21,
-        "ros": 25
-      },
-      "sleeper": {
-        "week": 24,
-        "ros": 24
-      },
-      "cbs": {
-        "week": 25,
-        "ros": 34
-      }
-    },
-    "greg dulcich": {
-      "espn": {
-        "week": 22,
-        "ros": 22
-      },
-      "sleeper": {
-        "week": 27,
-        "ros": 28
-      },
-      "cbs": {
-        "week": 16,
-        "ros": 16
-      }
-    },
-    "michael mayer": {
-      "espn": {
-        "week": 23,
-        "ros": 28
-      },
-      "sleeper": {
-        "week": 17,
-        "ros": 35
-      },
-      "cbs": {
-        "week": 21,
-        "ros": 29
-      }
-    },
-    "tommy tremble": {
-      "espn": {
-        "week": 24,
-        "ros": 24
-      },
-      "sleeper": {
-        "week": 30,
-        "ros": 68
-      },
-      "cbs": {
-        "week": 27,
-        "ros": 35
-      }
-    },
-    "evan engram": {
-      "espn": {
-        "week": 25,
-        "ros": 32
-      },
-      "sleeper": {
-        "week": 28,
-        "ros": 42
-      },
-      "cbs": {
-        "week": 19,
-        "ros": 30
-      }
-    },
-    "darnell washington": {
-      "espn": {
-        "week": 26,
-        "ros": 27
-      },
-      "sleeper": {
-        "week": 26,
-        "ros": 33
-      },
-      "cbs": {
-        "week": 20,
-        "ros": 23
-      }
-    },
-    "juwan johnson": {
-      "espn": {
-        "week": 27,
-        "ros": 29
-      },
-      "sleeper": {
-        "week": 16,
-        "ros": 22
-      },
-      "cbs": {
-        "week": 10,
-        "ros": 11
-      }
-    },
-    "brevyn spannford": {
-      "espn": {
-        "week": 28,
-        "ros": 46
-      },
-      "sleeper": {
-        "week": 20,
-        "ros": 76
-      },
-      "cbs": {
-        "week": 34,
-        "ros": 49
-      }
-    },
-    "kenyon sadiq": {
-      "espn": {
-        "week": 29,
-        "ros": 43
-      },
-      "sleeper": {
-        "week": 23,
-        "ros": 31
-      },
-      "cbs": {
-        "week": 31,
-        "ros": 38
-      }
-    },
-    "charlie kolar": {
-      "espn": {
-        "week": 30,
-        "ros": 38
-      },
-      "sleeper": {
-        "week": 36,
-        "ros": 54
-      },
-      "cbs": {
-        "week": 26,
-        "ros": 32
-      }
-    },
-    "david njoku": {
-      "espn": {
-        "week": 31,
-        "ros": 41
-      },
-      "sleeper": {
-        "week": 34,
-        "ros": 45
-      },
-      "cbs": {
-        "week": 32,
-        "ros": 42
-      }
-    },
-    "noah gray": {
-      "espn": {
-        "week": 32,
-        "ros": 42
-      },
-      "sleeper": {
-        "week": 32,
-        "ros": 44
-      },
-      "cbs": {
-        "week": 41,
-        "ros": 58
-      }
-    },
-    "nate boerkircher": {
-      "espn": {
-        "week": 33,
-        "ros": 39
-      },
-      "sleeper": {
-        "week": 43,
-        "ros": 80
-      },
-      "cbs": {
-        "week": 36,
-        "ros": 47
-      }
-    },
-    "oronde gadsden": {
-      "espn": {
-        "week": 34,
-        "ros": 45
-      },
-      "sleeper": {
-        "week": 31,
-        "ros": 21
-      },
-      "cbs": {
-        "week": 22,
-        "ros": 24
-      }
-    },
-    "drew sample": {
-      "espn": {
-        "week": 35,
-        "ros": 44
-      },
-      "sleeper": {
-        "week": 33,
-        "ros": 69
-      },
-      "cbs": {
-        "week": 33,
-        "ros": 37
-      }
-    },
-    "luke schoonmaker": {
-      "espn": {
-        "week": 36,
-        "ros": 59
-      },
-      "sleeper": {
-        "week": 38,
-        "ros": 74
-      },
-      "cbs": {
-        "week": 45,
-        "ros": 86
-      }
-    },
-    "elijah higgins": {
-      "espn": {
-        "week": 37,
-        "ros": 47
-      },
-      "sleeper": {
-        "week": 29,
-        "ros": 50
-      },
-      "cbs": {
-        "week": 35,
-        "ros": 41
-      }
-    },
-    "noah fant": {
-      "espn": {
-        "week": 38,
-        "ros": 48
-      },
-      "sleeper": {
-        "week": 35,
-        "ros": 56
-      },
-      "cbs": {
-        "week": 29,
-        "ros": 31
-      }
-    },
-    "theo johnson": {
-      "espn": {
-        "week": 39,
-        "ros": 49
-      },
-      "sleeper": {
-        "week": 40,
-        "ros": 37
-      },
-      "cbs": {
-        "week": 43,
-        "ros": 59
-      }
-    },
-    "jackson hawes": {
-      "espn": {
-        "week": 40,
-        "ros": 55
-      },
-      "sleeper": {
-        "week": 64,
-        "ros": 65
-      },
-      "cbs": {
-        "week": 51,
-        "ros": 63
-      }
-    },
-    "adam trautman": {
-      "espn": {
-        "week": 41,
-        "ros": 50
-      },
-      "sleeper": {
-        "week": 41,
-        "ros": 77
-      },
-      "cbs": {
-        "ros": 80
-      }
-    },
-    "eli stowers": {
-      "espn": {
-        "week": 42,
-        "ros": 53
-      },
-      "sleeper": {
-        "week": 45,
-        "ros": 34
-      },
-      "cbs": {
-        "week": 75
-      }
-    },
-    "ben sinnott": {
-      "espn": {
-        "week": 43,
-        "ros": 54
-      },
-      "sleeper": {
-        "week": 58,
-        "ros": 79
-      },
-      "cbs": {
         "week": 46,
-        "ros": 60
-      }
-    },
-    "sam roush": {
-      "espn": {
-        "week": 44,
-        "ros": 57
-      },
-      "sleeper": {
-        "week": 42,
-        "ros": 59
-      },
-      "cbs": {
-        "week": 65,
-        "ros": 76
-      }
-    },
-    "brock wright": {
-      "espn": {
-        "week": 45,
-        "ros": 56
-      },
-      "sleeper": {
-        "week": 54,
-        "ros": 81
-      },
-      "cbs": {
-        "week": 39,
-        "ros": 48
-      }
-    },
-    "aj barner": {
-      "espn": {
-        "week": 46,
-        "ros": 23
-      },
-      "sleeper": {
-        "ros": 20
-      },
-      "cbs": {
-        "ros": 26
-      }
-    },
-    "austin hooper": {
-      "espn": {
-        "week": 47,
-        "ros": 51
-      },
-      "sleeper": {
-        "ros": 60
-      },
-      "cbs": {
-        "ros": 54
-      }
-    },
-    "colby parkinson": {
-      "espn": {
-        "week": 48,
-        "ros": 36
-      },
-      "sleeper": {
-        "ros": 39
-      },
-      "cbs": {
-        "ros": 40
-      }
-    },
-    "cole kmet": {
-      "espn": {
-        "week": 49,
-        "ros": 60
-      },
-      "sleeper": {
-        "ros": 36
-      }
-    },
-    "dalton kincaid": {
-      "espn": {
-        "week": 50,
-        "ros": 18
-      },
-      "sleeper": {
-        "week": 11,
-        "ros": 11
-      },
-      "cbs": {
-        "ros": 14
-      }
-    },
-    "davis allen": {
-      "espn": {
-        "week": 51,
-        "ros": 52
-      },
-      "sleeper": {
-        "ros": 105
-      },
-      "cbs": {
-        "ros": 46
-      }
-    },
-    "eli raridon": {
-      "espn": {
-        "week": 52,
-        "ros": 34
-      },
-      "sleeper": {
-        "ros": 62
-      },
-      "cbs": {
-        "ros": 43
-      }
-    },
-    "elijah arroyo": {
-      "espn": {
-        "week": 53,
-        "ros": 61
-      },
-      "sleeper": {
-        "ros": 40
-      }
-    },
-    "erick all": {
-      "espn": {
-        "week": 54,
-        "ros": 62
-      }
-    },
-    "gavin bartholomew": {
-      "espn": {
-        "week": 55,
-        "ros": 63
-      },
-      "sleeper": {
-        "week": 48
-      },
-      "cbs": {
-        "week": 24,
-        "ros": 56
-      }
-    },
-    "harold fannin": {
-      "espn": {
-        "week": 56,
-        "ros": 10
-      },
-      "sleeper": {
-        "ros": 6
-      },
-      "cbs": {
-        "ros": 5
-      }
-    },
-    "hunter henry": {
-      "espn": {
-        "week": 57,
-        "ros": 31
-      },
-      "sleeper": {
-        "ros": 17
-      },
-      "cbs": {
-        "ros": 28
-      }
-    },
-    "jatavion sanders": {
-      "espn": {
-        "week": 58,
-        "ros": 64
-      },
-      "sleeper": {
-        "week": 77,
-        "ros": 84
-      },
-      "cbs": {
-        "week": 69,
-        "ros": 88
-      }
-    },
-    "jake ferguson": {
-      "espn": {
-        "week": 59,
-        "ros": 40
-      },
-      "sleeper": {
-        "ros": 14
-      },
-      "cbs": {
-        "ros": 39
-      }
-    },
-    "jake tonges": {
-      "espn": {
-        "week": 60,
-        "ros": 65
-      },
-      "sleeper": {
-        "ros": 41
-      }
-    },
-    "jonnu smith": {
-      "espn": {
-        "week": 61,
-        "ros": 58
-      },
-      "sleeper": {
-        "ros": 57
-      },
-      "cbs": {
-        "ros": 78
-      }
-    },
-    "kyle pitts": {
-      "espn": {
-        "week": 62,
-        "ros": 17
-      },
-      "sleeper": {
-        "ros": 8
-      },
-      "cbs": {
-        "ros": 18
-      }
-    },
-    "terrance ferguson": {
-      "espn": {
-        "week": 63,
-        "ros": 30
-      },
-      "sleeper": {
-        "ros": 30
-      },
-      "cbs": {
-        "ros": 36
-      }
-    },
-    "tucker kraft": {
-      "espn": {
-        "week": 64,
-        "ros": 12
-      },
-      "sleeper": {
-        "ros": 7
-      },
-      "cbs": {
-        "ros": 10
-      }
-    },
-    "tyler higbee": {
-      "espn": {
-        "week": 65,
-        "ros": 37
-      },
-      "sleeper": {
-        "ros": 63
-      },
-      "cbs": {
-        "ros": 25
-      }
-    },
-    "zach ertz": {
-      "espn": {
-        "week": 66,
-        "ros": 66
-      },
-      "sleeper": {
-        "week": 50,
-        "ros": 55
-      },
-      "cbs": {
-        "week": 83
-      }
-    },
-    "brandon aubrey": {
-      "espn": {
-        "week": 1,
-        "ros": 12
-      },
-      "sleeper": {
-        "week": 2,
-        "ros": 1
-      },
-      "cbs": {
-        "week": 2,
-        "ros": 9
-      }
-    },
-    "tyler bass": {
-      "espn": {
-        "week": 2,
-        "ros": 2
-      },
-      "sleeper": {
-        "week": 8,
-        "ros": 14
-      },
-      "cbs": {
-        "week": 4,
-        "ros": 4
+        "ros": 45
       }
     },
     "cam little": {
       "espn": {
-        "week": 3,
-        "ros": 1
+        "week": 1,
+        "ros": 2
       },
       "sleeper": {
-        "week": 7,
+        "week": 4,
         "ros": 3
       },
       "cbs": {
-        "week": 9,
-        "ros": 2
+        "week": 3,
+        "ros": 1
       }
     },
-    "kaimi fairbairn": {
+    "will reichard": {
       "espn": {
-        "week": 4,
-        "ros": 5
+        "week": 2,
+        "ros": 3
       },
       "sleeper": {
-        "week": 1,
-        "ros": 2
+        "week": 2,
+        "ros": 5
       },
       "cbs": {
-        "week": 1,
+        "week": 6,
         "ros": 7
       }
     },
-    "cameron dicker": {
+    "andre szmyt": {
       "espn": {
-        "week": 5,
-        "ros": 9
+        "week": 3,
+        "ros": 6
       },
       "sleeper": {
-        "week": 15,
-        "ros": 17
+        "week": 17,
+        "ros": 27
       },
       "cbs": {
+        "week": 10,
+        "ros": 17
+      }
+    },
+    "dominic zvada": {
+      "espn": {
+        "week": 4,
+        "ros": 4
+      },
+      "sleeper": {
+        "week": 6,
+        "ros": 36
+      },
+      "cbs": {
+        "week": 15,
+        "ros": 16
+      }
+    },
+    "brandon aubrey": {
+      "espn": {
         "week": 5,
+        "ros": 18
+      },
+      "sleeper": {
+        "week": 3,
+        "ros": 1
+      },
+      "cbs": {
+        "week": 2,
         "ros": 12
       }
     },
     "chris boswell": {
       "espn": {
         "week": 6,
+        "ros": 5
+      },
+      "sleeper": {
+        "week": 20,
+        "ros": 7
+      },
+      "cbs": {
+        "week": 23,
+        "ros": 13
+      }
+    },
+    "tyler bass": {
+      "espn": {
+        "week": 7,
+        "ros": 1
+      },
+      "sleeper": {
+        "week": 15,
+        "ros": 14
+      },
+      "cbs": {
+        "week": 9,
         "ros": 4
-      },
-      "sleeper": {
-        "week": 10,
-        "ros": 7
-      },
-      "cbs": {
-        "week": 15,
-        "ros": 15
-      }
-    },
-    "will reichard": {
-      "espn": {
-        "week": 7,
-        "ros": 3
-      },
-      "sleeper": {
-        "week": 5,
-        "ros": 5
-      },
-      "cbs": {
-        "week": 12,
-        "ros": 5
-      }
-    },
-    "wil lutz": {
-      "espn": {
-        "week": 8,
-        "ros": 11
-      },
-      "sleeper": {
-        "week": 17,
-        "ros": 19
-      },
-      "cbs": {
-        "ros": 6
-      }
-    },
-    "cairo santos": {
-      "espn": {
-        "week": 9,
-        "ros": 10
-      },
-      "sleeper": {
-        "week": 12,
-        "ros": 16
-      },
-      "cbs": {
-        "week": 3,
-        "ros": 10
-      }
-    },
-    "chase mclaughlin": {
-      "espn": {
-        "week": 10,
-        "ros": 6
-      },
-      "sleeper": {
-        "week": 9,
-        "ros": 11
-      },
-      "cbs": {
-        "week": 14,
-        "ros": 3
-      }
-    },
-    "jason sanders": {
-      "espn": {
-        "week": 11,
-        "ros": 16
-      },
-      "sleeper": {
-        "week": 22,
-        "ros": 24
-      },
-      "cbs": {
-        "week": 13,
-        "ros": 20
-      }
-    },
-    "spencer shrader": {
-      "espn": {
-        "week": 12,
-        "ros": 18
-      },
-      "sleeper": {
-        "week": 3,
-        "ros": 33
-      },
-      "cbs": {
-        "week": 17,
-        "ros": 28
-      }
-    },
-    "harrison butker": {
-      "espn": {
-        "week": 13,
-        "ros": 15
-      },
-      "sleeper": {
-        "week": 21,
-        "ros": 18
-      },
-      "cbs": {
-        "week": 6,
-        "ros": 8
-      }
-    },
-    "jake bates": {
-      "espn": {
-        "week": 14,
-        "ros": 7
-      },
-      "sleeper": {
-        "week": 6,
-        "ros": 12
-      },
-      "cbs": {
-        "week": 7,
-        "ros": 11
-      }
-    },
-    "dominic zvada": {
-      "espn": {
-        "week": 15,
-        "ros": 8
-      },
-      "sleeper": {
-        "week": 13,
-        "ros": 36
-      },
-      "cbs": {
-        "week": 22,
-        "ros": 17
       }
     },
     "drew stevens": {
       "espn": {
-        "week": 16,
-        "ros": 13
+        "week": 8,
+        "ros": 7
       },
       "sleeper": {
-        "week": 11,
+        "week": 8,
         "ros": 34
       },
       "cbs": {
-        "week": 16,
-        "ros": 16
+        "week": 8,
+        "ros": 11
       }
     },
-    "joey slye": {
+    "jason sanders": {
+      "espn": {
+        "week": 9,
+        "ros": 13
+      },
+      "sleeper": {
+        "week": 18,
+        "ros": 24
+      },
+      "cbs": {
+        "week": 5,
+        "ros": 21
+      }
+    },
+    "kaimi fairbairn": {
+      "espn": {
+        "week": 10,
+        "ros": 9
+      },
+      "sleeper": {
+        "week": 1,
+        "ros": 2
+      },
+      "cbs": {
+        "week": 1,
+        "ros": 3
+      }
+    },
+    "spencer shrader": {
+      "espn": {
+        "week": 11,
+        "ros": 22
+      },
+      "sleeper": {
+        "week": 7,
+        "ros": 33
+      },
+      "cbs": {
+        "week": 12,
+        "ros": 28
+      }
+    },
+    "jake bates": {
+      "espn": {
+        "week": 12,
+        "ros": 8
+      },
+      "sleeper": {
+        "week": 10,
+        "ros": 12
+      },
+      "cbs": {
+        "week": 7,
+        "ros": 8
+      }
+    },
+    "cameron dicker": {
+      "espn": {
+        "week": 13,
+        "ros": 11
+      },
+      "sleeper": {
+        "week": 26,
+        "ros": 17
+      },
+      "cbs": {
+        "week": 21,
+        "ros": 15
+      }
+    },
+    "chase mclaughlin": {
+      "espn": {
+        "week": 14,
+        "ros": 10
+      },
+      "sleeper": {
+        "week": 5,
+        "ros": 11
+      },
+      "cbs": {
+        "week": 11,
+        "ros": 5
+      }
+    },
+    "daniel carlson": {
+      "espn": {
+        "week": 15,
+        "ros": 17
+      },
+      "sleeper": {
+        "week": 16,
+        "ros": 13
+      },
+      "cbs": {
+        "week": 13,
+        "ros": 25
+      }
+    },
+    "cairo santos": {
+      "espn": {
+        "week": 16,
+        "ros": 14
+      },
+      "sleeper": {
+        "week": 9,
+        "ros": 16
+      },
+      "cbs": {
+        "week": 20,
+        "ros": 14
+      }
+    },
+    "evan mcpherson": {
       "espn": {
         "week": 17,
         "ros": 19
       },
       "sleeper": {
-        "week": 14,
-        "ros": 31
-      },
-      "cbs": {
-        "week": 10
-      }
-    },
-    "evan mcpherson": {
-      "espn": {
-        "week": 18,
-        "ros": 17
-      },
-      "sleeper": {
-        "week": 4,
+        "week": 11,
         "ros": 8
       },
       "cbs": {
-        "week": 8,
-        "ros": 1
+        "week": 4,
+        "ros": 2
       }
     },
-    "ryan fitzgerald": {
+    "brandon mcmanus": {
       "espn": {
-        "week": 19,
-        "ros": 21
+        "week": 18,
+        "ros": 24
       },
       "sleeper": {
-        "week": 18,
-        "ros": 25
+        "week": 22,
+        "ros": 6
       },
       "cbs": {
-        "week": 11,
-        "ros": 19
+        "week": 25,
+        "ros": 24
+      }
+    },
+    "joey slye": {
+      "espn": {
+        "week": 19,
+        "ros": 12
+      },
+      "sleeper": {
+        "week": 31,
+        "ros": 31
+      },
+      "cbs": {
+        "week": 22,
+        "ros": 18
       }
     },
     "matt gay": {
       "espn": {
         "week": 20,
-        "ros": 24
+        "ros": 27
       },
       "sleeper": {
-        "week": 20,
+        "week": 14,
         "ros": 32
       },
       "cbs": {
-        "week": 20,
-        "ros": 21
+        "week": 28,
+        "ros": 23
+      }
+    },
+    "charlie smyth": {
+      "espn": {
+        "week": 21,
+        "ros": 20
+      },
+      "sleeper": {
+        "week": 29,
+        "ros": 26
+      },
+      "cbs": {
+        "week": 16,
+        "ros": 20
+      }
+    },
+    "wil lutz": {
+      "espn": {
+        "week": 22,
+        "ros": 15
+      },
+      "sleeper": {
+        "week": 24,
+        "ros": 19
+      },
+      "cbs": {
+        "week": 14,
+        "ros": 10
+      }
+    },
+    "jason myers": {
+      "espn": {
+        "week": 23,
+        "ros": 25
+      },
+      "sleeper": {
+        "week": 13,
+        "ros": 4
+      },
+      "cbs": {
+        "week": 17,
+        "ros": 6
+      }
+    },
+    "harrison butker": {
+      "espn": {
+        "week": 24,
+        "ros": 16
+      },
+      "sleeper": {
+        "week": 30,
+        "ros": 18
+      },
+      "cbs": {
+        "week": 18,
+        "ros": 9
+      }
+    },
+    "ryan fitzgerald": {
+      "espn": {
+        "week": 25,
+        "ros": 23
+      },
+      "sleeper": {
+        "week": 21,
+        "ros": 25
+      },
+      "cbs": {
+        "week": 29,
+        "ros": 26
       }
     },
     "riley patterson": {
       "espn": {
-        "week": 21,
-        "ros": 29
+        "week": 26,
+        "ros": 31
       },
       "sleeper": {
         "week": 19,
         "ros": 37
       },
       "cbs": {
-        "week": 21,
-        "ros": 31
-      }
-    },
-    "charlie smyth": {
-      "espn": {
-        "week": 22,
-        "ros": 20
-      },
-      "sleeper": {
-        "week": 25,
-        "ros": 26
-      },
-      "cbs": {
-        "week": 19,
-        "ros": 18
+        "week": 26,
+        "ros": 32
       }
     },
     "chad ryland": {
       "espn": {
-        "week": 23,
-        "ros": 22
-      },
-      "sleeper": {
-        "week": 26,
-        "ros": 29
-      },
-      "cbs": {
-        "week": 23,
-        "ros": 22
-      }
-    },
-    "daniel carlson": {
-      "espn": {
-        "week": 24,
-        "ros": 25
-      },
-      "sleeper": {
-        "week": 23,
-        "ros": 13
-      }
-    },
-    "eddy pineiro": {
-      "espn": {
-        "week": 25,
-        "ros": 23
-      },
-      "sleeper": {
-        "week": 16,
-        "ros": 15
-      },
-      "cbs": {
-        "week": 18,
-        "ros": 14
-      }
-    },
-    "jake elliott": {
-      "espn": {
-        "week": 26,
+        "week": 27,
         "ros": 32
       },
       "sleeper": {
-        "week": 24,
-        "ros": 28
+        "week": 28,
+        "ros": 29
       },
       "cbs": {
         "week": 24,
         "ros": 27
       }
     },
-    "andre szmyt": {
+    "trey smack": {
       "espn": {
-        "week": 27,
-        "ros": 14
+        "week": 28,
+        "ros": 21
       },
       "sleeper": {
-        "ros": 27
+        "week": 23,
+        "ros": 35
       },
       "cbs": {
-        "ros": 23
+        "week": 19,
+        "ros": 19
       }
     },
     "andy borregales": {
       "espn": {
-        "week": 28,
-        "ros": 31
+        "week": 29,
+        "ros": 28
       },
       "sleeper": {
+        "week": 27,
+        "ros": 22
+      }
+    },
+    "jake elliott": {
+      "espn": {
+        "week": 30,
+        "ros": 30
+      },
+      "sleeper": {
+        "week": 25,
+        "ros": 28
+      },
+      "cbs": {
+        "week": 27,
+        "ros": 29
+      }
+    },
+    "eddy pineiro": {
+      "espn": {
+        "week": 31,
+        "ros": 29
+      },
+      "sleeper": {
+        "week": 12,
+        "ros": 15
+      },
+      "cbs": {
+        "week": 30
+      }
+    },
+    "jake moody": {
+      "espn": {
+        "week": 32,
+        "ros": 26
+      },
+      "sleeper": {
+        "week": 32,
+        "ros": 30
+      },
+      "cbs": {
+        "week": 31,
         "ros": 22
       }
     },
     "ben sauls": {
       "espn": {
-        "week": 29,
+        "week": 33,
         "ros": 33
       },
       "sleeper": {
@@ -5512,77 +5624,29 @@
     },
     "blake grupe": {
       "espn": {
-        "week": 30,
+        "week": 34,
         "ros": 34
       },
       "sleeper": {
         "ros": 20
       }
     },
-    "brandon mcmanus": {
-      "espn": {
-        "week": 31,
-        "ros": 28
-      },
-      "sleeper": {
-        "ros": 6
-      },
-      "cbs": {
-        "ros": 26
-      }
-    },
     "harrison mevis": {
       "espn": {
-        "week": 32,
+        "week": 35,
         "ros": 35
       },
       "sleeper": {
         "ros": 9
       }
     },
-    "jake moody": {
-      "espn": {
-        "week": 33,
-        "ros": 30
-      },
-      "sleeper": {
-        "ros": 30
-      },
-      "cbs": {
-        "ros": 25
-      }
-    },
-    "jason myers": {
-      "espn": {
-        "week": 34,
-        "ros": 27
-      },
-      "sleeper": {
-        "ros": 4
-      },
-      "cbs": {
-        "ros": 13
-      }
-    },
     "nick folk": {
       "espn": {
-        "week": 35,
+        "week": 36,
         "ros": 36
       },
       "sleeper": {
         "ros": 23
-      }
-    },
-    "trey smack": {
-      "espn": {
-        "week": 36,
-        "ros": 26
-      },
-      "sleeper": {
-        "ros": 35
-      },
-      "cbs": {
-        "ros": 24
       }
     },
     "tyler loop": {
@@ -5594,7 +5658,7 @@
         "ros": 10
       },
       "cbs": {
-        "ros": 30
+        "ros": 31
       }
     },
     "younghoe koo": {
@@ -5615,971 +5679,1018 @@
         "ros": 21
       }
     },
-    "steelers dst": {
+    "commanders dst": {
       "espn": {
         "week": 1,
-        "ros": 4
+        "ros": 18
       },
       "sleeper": {
-        "week": 5,
-        "ros": 11
+        "week": 6,
+        "ros": 26
       }
     },
-    "bills dst": {
+    "rams dst": {
       "espn": {
         "week": 2,
-        "ros": 9
+        "ros": 2
       },
       "sleeper": {
-        "week": 2,
-        "ros": 19
+        "week": 15,
+        "ros": 1
       }
     },
-    "jaguars dst": {
+    "49ers dst": {
       "espn": {
         "week": 3,
-        "ros": 6
+        "ros": 1
       },
       "sleeper": {
-        "week": 7,
-        "ros": 10
+        "week": 16,
+        "ros": 18
       }
     },
-    "chiefs dst": {
+    "chargers dst": {
       "espn": {
         "week": 4,
-        "ros": 7
+        "ros": 24
       },
       "sleeper": {
-        "week": 1,
-        "ros": 12
+        "week": 14,
+        "ros": 13
       }
     },
     "texans dst": {
       "espn": {
         "week": 5,
-        "ros": 12
-      },
-      "sleeper": {
-        "week": 3,
-        "ros": 2
-      }
-    },
-    "broncos dst": {
-      "espn": {
-        "week": 6,
-        "ros": 5
+        "ros": 10
       },
       "sleeper": {
         "week": 4,
-        "ros": 5
-      }
-    },
-    "jets dst": {
-      "espn": {
-        "week": 7,
-        "ros": 21
-      },
-      "sleeper": {
-        "week": 15,
-        "ros": 31
-      }
-    },
-    "bears dst": {
-      "espn": {
-        "week": 8,
-        "ros": 17
-      },
-      "sleeper": {
-        "week": 6,
-        "ros": 17
-      }
-    },
-    "panthers dst": {
-      "espn": {
-        "week": 9,
-        "ros": 16
-      },
-      "sleeper": {
-        "week": 9,
-        "ros": 23
-      }
-    },
-    "lions dst": {
-      "espn": {
-        "week": 10,
-        "ros": 13
-      },
-      "sleeper": {
-        "week": 8,
-        "ros": 7
-      }
-    },
-    "chargers dst": {
-      "espn": {
-        "week": 11,
-        "ros": 19
-      },
-      "sleeper": {
-        "week": 11,
-        "ros": 13
-      }
-    },
-    "49ers dst": {
-      "espn": {
-        "week": 12,
-        "ros": 1
-      },
-      "sleeper": {
-        "week": 13,
-        "ros": 18
-      }
-    },
-    "bengals dst": {
-      "espn": {
-        "week": 13,
-        "ros": 8
-      },
-      "sleeper": {
-        "week": 14,
-        "ros": 24
-      }
-    },
-    "ravens dst": {
-      "espn": {
-        "week": 14,
-        "ros": 25
-      },
-      "sleeper": {
-        "week": 16,
-        "ros": 6
-      }
-    },
-    "eagles dst": {
-      "espn": {
-        "week": 15,
-        "ros": 20
-      },
-      "sleeper": {
-        "week": 12,
-        "ros": 4
-      }
-    },
-    "buccaneers dst": {
-      "espn": {
-        "week": 16,
-        "ros": 3
-      },
-      "sleeper": {
-        "week": 18,
-        "ros": 22
-      }
-    },
-    "vikings dst": {
-      "espn": {
-        "week": 17,
         "ros": 2
-      },
-      "sleeper": {
-        "week": 17,
-        "ros": 9
-      }
-    },
-    "commanders dst": {
-      "espn": {
-        "week": 18,
-        "ros": 18
-      },
-      "sleeper": {
-        "week": 22,
-        "ros": 26
       }
     },
     "cowboys dst": {
       "espn": {
-        "week": 19,
-        "ros": 31
+        "week": 6,
+        "ros": 29
       },
       "sleeper": {
-        "week": 10,
+        "week": 9,
         "ros": 14
       }
     },
     "giants dst": {
       "espn": {
-        "week": 20,
-        "ros": 14
+        "week": 7,
+        "ros": 13
       },
       "sleeper": {
-        "week": 19,
+        "week": 10,
         "ros": 15
       }
     },
-    "saints dst": {
+    "jaguars dst": {
       "espn": {
-        "week": 21,
+        "week": 8,
+        "ros": 8
+      },
+      "sleeper": {
+        "week": 1,
+        "ros": 10
+      }
+    },
+    "browns dst": {
+      "espn": {
+        "week": 9,
+        "ros": 14
+      },
+      "sleeper": {
+        "week": 5,
+        "ros": 27
+      }
+    },
+    "bengals dst": {
+      "espn": {
+        "week": 10,
+        "ros": 11
+      },
+      "sleeper": {
+        "week": 3,
+        "ros": 24
+      }
+    },
+    "jets dst": {
+      "espn": {
+        "week": 11,
+        "ros": 21
+      },
+      "sleeper": {
+        "week": 8,
+        "ros": 31
+      }
+    },
+    "buccaneers dst": {
+      "espn": {
+        "week": 12,
+        "ros": 5
+      },
+      "sleeper": {
+        "week": 12,
         "ros": 22
+      }
+    },
+    "steelers dst": {
+      "espn": {
+        "week": 13,
+        "ros": 6
+      },
+      "sleeper": {
+        "week": 13,
+        "ros": 11
+      }
+    },
+    "vikings dst": {
+      "espn": {
+        "week": 14,
+        "ros": 4
+      },
+      "sleeper": {
+        "week": 2,
+        "ros": 9
+      }
+    },
+    "broncos dst": {
+      "espn": {
+        "week": 15,
+        "ros": 7
+      },
+      "sleeper": {
+        "week": 7,
+        "ros": 5
+      }
+    },
+    "patriots dst": {
+      "espn": {
+        "week": 16,
+        "ros": 27
+      },
+      "sleeper": {
+        "week": 11,
+        "ros": 8
+      }
+    },
+    "lions dst": {
+      "espn": {
+        "week": 17,
+        "ros": 15
+      },
+      "sleeper": {
+        "week": 29,
+        "ros": 7
+      }
+    },
+    "chiefs dst": {
+      "espn": {
+        "week": 18,
+        "ros": 9
+      },
+      "sleeper": {
+        "week": 24,
+        "ros": 12
+      }
+    },
+    "panthers dst": {
+      "espn": {
+        "week": 19,
+        "ros": 17
       },
       "sleeper": {
         "week": 23,
-        "ros": 25
+        "ros": 23
+      }
+    },
+    "colts dst": {
+      "espn": {
+        "week": 20,
+        "ros": 28
+      },
+      "sleeper": {
+        "week": 22,
+        "ros": 20
+      }
+    },
+    "raiders dst": {
+      "espn": {
+        "week": 21,
+        "ros": 30
+      },
+      "sleeper": {
+        "week": 17,
+        "ros": 30
       }
     },
     "dolphins dst": {
       "espn": {
         "week": 22,
-        "ros": 23
+        "ros": 22
       },
       "sleeper": {
-        "week": 26,
-        "ros": 32
-      }
-    },
-    "raiders dst": {
-      "espn": {
-        "week": 23,
-        "ros": 30
-      },
-      "sleeper": {
-        "week": 20,
-        "ros": 30
-      }
-    },
-    "colts dst": {
-      "espn": {
-        "week": 24,
-        "ros": 26
-      },
-      "sleeper": {
-        "week": 21,
-        "ros": 20
-      }
-    },
-    "cardinals dst": {
-      "espn": {
-        "week": 25,
-        "ros": 28
-      },
-      "sleeper": {
-        "week": 25,
-        "ros": 29
-      }
-    },
-    "titans dst": {
-      "espn": {
-        "week": 26,
-        "ros": 32
-      },
-      "sleeper": {
-        "week": 24,
-        "ros": 28
-      }
-    },
-    "browns dst": {
-      "espn": {
         "week": 27,
-        "ros": 15
-      },
-      "sleeper": {
-        "ros": 27
-      }
-    },
-    "falcons dst": {
-      "espn": {
-        "week": 28,
-        "ros": 27
-      },
-      "sleeper": {
-        "ros": 21
-      }
-    },
-    "packers dst": {
-      "espn": {
-        "week": 29,
-        "ros": 24
-      },
-      "sleeper": {
-        "ros": 16
-      }
-    },
-    "patriots dst": {
-      "espn": {
-        "week": 30,
-        "ros": 29
-      },
-      "sleeper": {
-        "ros": 8
-      }
-    },
-    "rams dst": {
-      "espn": {
-        "week": 31,
-        "ros": 11
-      },
-      "sleeper": {
-        "ros": 1
+        "ros": 32
       }
     },
     "seahawks dst": {
       "espn": {
-        "week": 32,
-        "ros": 10
+        "week": 23,
+        "ros": 3
       },
       "sleeper": {
+        "week": 19,
         "ros": 3
+      }
+    },
+    "packers dst": {
+      "espn": {
+        "week": 24,
+        "ros": 20
+      },
+      "sleeper": {
+        "week": 21,
+        "ros": 16
+      }
+    },
+    "bears dst": {
+      "espn": {
+        "week": 25,
+        "ros": 19
+      },
+      "sleeper": {
+        "week": 18,
+        "ros": 17
+      }
+    },
+    "bills dst": {
+      "espn": {
+        "week": 26,
+        "ros": 12
+      },
+      "sleeper": {
+        "week": 20,
+        "ros": 19
+      }
+    },
+    "falcons dst": {
+      "espn": {
+        "week": 27,
+        "ros": 25
+      },
+      "sleeper": {
+        "week": 26,
+        "ros": 21
+      }
+    },
+    "cardinals dst": {
+      "espn": {
+        "week": 28,
+        "ros": 31
+      },
+      "sleeper": {
+        "week": 28,
+        "ros": 29
+      }
+    },
+    "eagles dst": {
+      "espn": {
+        "week": 29,
+        "ros": 16
+      },
+      "sleeper": {
+        "week": 30,
+        "ros": 4
+      }
+    },
+    "ravens dst": {
+      "espn": {
+        "week": 30,
+        "ros": 26
+      },
+      "sleeper": {
+        "week": 25,
+        "ros": 6
+      }
+    },
+    "saints dst": {
+      "espn": {
+        "week": 31,
+        "ros": 23
+      },
+      "sleeper": {
+        "week": 31,
+        "ros": 25
+      }
+    },
+    "titans dst": {
+      "espn": {
+        "week": 32,
+        "ros": 32
+      },
+      "sleeper": {
+        "week": 32,
+        "ros": 28
       }
     },
     "zonovan knight": {
       "sleeper": {
-        "week": 37
+        "week": 36
       },
       "cbs": {
+        "week": 42,
         "ros": 60
       }
     },
     "cj donaldson": {
       "sleeper": {
-        "week": 58,
+        "week": 64,
         "ros": 125
+      },
+      "cbs": {
+        "week": 73
+      }
+    },
+    "jashaun corbin": {
+      "sleeper": {
+        "week": 66
       }
     },
     "dj herman": {
       "sleeper": {
-        "week": 63,
+        "week": 77,
         "ros": 100
       },
       "cbs": {
-        "week": 51,
-        "ros": 62
+        "week": 59,
+        "ros": 61
       }
     },
     "robert henry": {
       "sleeper": {
-        "week": 65
+        "week": 78
       },
       "cbs": {
-        "week": 57,
-        "ros": 67
+        "week": 63,
+        "ros": 80
       }
     },
     "evan hull": {
       "sleeper": {
-        "week": 67
+        "week": 79
       }
     },
     "connor heyward": {
       "sleeper": {
-        "week": 69,
+        "week": 81,
         "ros": 101
       }
     },
     "gregory desrosiers": {
       "sleeper": {
-        "week": 72
+        "week": 90
       }
     },
     "julius chestnut": {
       "sleeper": {
-        "week": 76,
+        "week": 94,
         "ros": 121
-      },
-      "cbs": {
-        "week": 86
       }
     },
-    "ben vansumeren": {
+    "reggie gilliam": {
       "sleeper": {
-        "week": 80
-      },
-      "cbs": {
-        "week": 89
+        "week": 100,
+        "ros": 136
+      }
+    },
+    "brady russell": {
+      "sleeper": {
+        "week": 101
       }
     },
     "max bredeson": {
       "sleeper": {
-        "week": 88,
+        "week": 103,
         "ros": 140
       }
     },
     "riley nowakowski": {
       "sleeper": {
-        "week": 89,
+        "week": 104,
         "ros": 107
+      }
+    },
+    "salvon ahmed": {
+      "sleeper": {
+        "week": 105
       }
     },
     "lew nichols": {
       "sleeper": {
-        "week": 90
+        "week": 107
       },
       "cbs": {
-        "week": 69,
-        "ros": 76
+        "ros": 78
       }
     },
     "andrew beck": {
       "sleeper": {
-        "week": 91
+        "week": 108
       }
     },
     "travis homer": {
       "sleeper": {
-        "week": 92
-      },
-      "cbs": {
-        "week": 88
+        "week": 110
       }
     },
     "anthony gould": {
       "sleeper": {
-        "week": 66,
+        "week": 78,
         "ros": 205
-      },
-      "cbs": {
-        "week": 74
       }
     },
     "xavier restrepo": {
       "sleeper": {
-        "week": 80,
+        "week": 106,
         "ros": 192
-      }
-    },
-    "tyrell shavers": {
-      "sleeper": {
-        "week": 89,
-        "ros": 203
-      },
-      "cbs": {
-        "week": 68
-      }
-    },
-    "keandre lambertsmith": {
-      "sleeper": {
-        "week": 93,
-        "ros": 129
       }
     },
     "harrison wallace": {
       "sleeper": {
-        "week": 97
+        "week": 117
       },
       "cbs": {
-        "week": 77
+        "week": 37,
+        "ros": 40
+      }
+    },
+    "zay jones": {
+      "sleeper": {
+        "week": 118
+      }
+    },
+    "keandre lambertsmith": {
+      "sleeper": {
+        "week": 120,
+        "ros": 129
+      }
+    },
+    "cody white": {
+      "sleeper": {
+        "week": 122,
+        "ros": 170
+      }
+    },
+    "jeshaun jones": {
+      "sleeper": {
+        "week": 123
+      }
+    },
+    "tyrell shavers": {
+      "sleeper": {
+        "week": 124,
+        "ros": 203
+      }
+    },
+    "elijah moore": {
+      "sleeper": {
+        "week": 125
+      }
+    },
+    "jared wayne": {
+      "sleeper": {
+        "week": 128
+      }
+    },
+    "chris blair": {
+      "sleeper": {
+        "week": 131
       }
     },
     "brenen thompson": {
       "sleeper": {
-        "week": 103,
+        "week": 134,
         "ros": 123
-      },
-      "cbs": {
-        "week": 80
+      }
+    },
+    "tylan wallace": {
+      "sleeper": {
+        "week": 135,
+        "ros": 200
+      }
+    },
+    "sterling shepard": {
+      "sleeper": {
+        "week": 136,
+        "ros": 217
       }
     },
     "derius davis": {
       "sleeper": {
-        "week": 108,
+        "week": 139,
         "ros": 218
-      },
-      "cbs": {
-        "week": 82
       }
     },
     "nick westbrookikhine": {
       "sleeper": {
-        "week": 109,
+        "week": 141,
         "ros": 144
       }
     },
     "dareke young": {
       "sleeper": {
-        "week": 110,
+        "week": 142,
         "ros": 194
+      }
+    },
+    "xavier gipson": {
+      "sleeper": {
+        "week": 143
+      }
+    },
+    "deandre carter": {
+      "sleeper": {
+        "week": 144,
+        "ros": 211
       }
     },
     "kameron johnson": {
       "sleeper": {
-        "week": 112,
+        "week": 146,
         "ros": 191
       }
     },
     "jalin hyatt": {
       "sleeper": {
-        "week": 113
-      }
-    },
-    "deandre carter": {
-      "sleeper": {
-        "week": 114,
-        "ros": 211
-      }
-    },
-    "andrew armstrong": {
-      "sleeper": {
-        "week": 115,
-        "ros": 131
-      }
-    },
-    "xavier gipson": {
-      "sleeper": {
-        "week": 116
-      }
-    },
-    "mitch tinsley": {
-      "sleeper": {
-        "week": 117
-      }
-    },
-    "malik benson": {
-      "sleeper": {
-        "week": 119,
-        "ros": 111
-      }
-    },
-    "theo wease": {
-      "sleeper": {
-        "week": 120,
-        "ros": 169
-      }
-    },
-    "elijah moore": {
-      "sleeper": {
-        "week": 121
+        "week": 147
       }
     },
     "tay martin": {
       "sleeper": {
-        "week": 122
+        "week": 148
+      }
+    },
+    "max hurleman": {
+      "sleeper": {
+        "week": 149
+      }
+    },
+    "mitch tinsley": {
+      "sleeper": {
+        "week": 150
+      }
+    },
+    "andrew armstrong": {
+      "sleeper": {
+        "week": 153,
+        "ros": 131
+      }
+    },
+    "beaux collins": {
+      "sleeper": {
+        "week": 154
       }
     },
     "camden brown": {
       "sleeper": {
-        "week": 123
+        "week": 155
+      }
+    },
+    "malachi corley": {
+      "sleeper": {
+        "week": 156,
+        "ros": 174
       }
     },
     "ben skowronek": {
       "sleeper": {
-        "week": 125,
+        "week": 158,
         "ros": 214
-      },
-      "cbs": {
-        "week": 79
-      }
-    },
-    "jeshaun jones": {
-      "sleeper": {
-        "week": 127
       }
     },
     "quez watkins": {
       "sleeper": {
-        "week": 128
+        "week": 159
+      },
+      "cbs": {
+        "week": 72
       }
     },
-    "colbie young": {
+    "nikko remigio": {
       "sleeper": {
-        "week": 132,
-        "ros": 139
+        "week": 160,
+        "ros": 216
       }
     },
     "britain covey": {
       "sleeper": {
-        "week": 135
+        "week": 162
+      }
+    },
+    "colbie young": {
+      "sleeper": {
+        "week": 163,
+        "ros": 139
+      },
+      "cbs": {
+        "week": 65,
+        "ros": 60
       }
     },
     "tim patrick": {
       "sleeper": {
-        "week": 136,
+        "week": 165,
         "ros": 162
-      },
-      "cbs": {
-        "week": 85
       }
     },
-    "cj williams": {
+    "irvin charles": {
       "sleeper": {
-        "week": 137
+        "week": 166
       }
     },
     "malik mcclain": {
       "sleeper": {
-        "week": 140
+        "week": 169
       }
     },
     "mitchell evans": {
       "sleeper": {
-        "week": 39,
+        "week": 45,
         "ros": 85
       },
       "cbs": {
-        "week": 42,
-        "ros": 64
-      }
-    },
-    "daniel bellinger": {
-      "sleeper": {
-        "week": 44,
-        "ros": 52
-      },
-      "cbs": {
-        "week": 37,
-        "ros": 50
+        "week": 52,
+        "ros": 60
       }
     },
     "josh cuevas": {
       "sleeper": {
-        "week": 46,
+        "week": 55,
         "ros": 78
       },
       "cbs": {
-        "week": 40,
-        "ros": 52
+        "week": 50,
+        "ros": 49
       }
     },
     "foster moreau": {
       "sleeper": {
-        "week": 47,
+        "week": 56,
         "ros": 91
       },
       "cbs": {
-        "week": 30,
-        "ros": 44
+        "ros": 36
       }
     },
     "matt hibner": {
       "sleeper": {
-        "week": 49,
+        "week": 57,
         "ros": 67
       }
     },
-    "john bates": {
+    "blake whiteheart": {
       "sleeper": {
-        "week": 51,
-        "ros": 66
+        "week": 58,
+        "ros": 112
       },
       "cbs": {
-        "week": 73,
-        "ros": 89
+        "week": 66,
+        "ros": 56
       }
     },
     "oscar delp": {
       "sleeper": {
-        "week": 52,
+        "week": 59,
         "ros": 53
       },
       "cbs": {
-        "week": 71,
-        "ros": 79
+        "ros": 72
       }
     },
-    "teagan quitoriano": {
+    "john bates": {
       "sleeper": {
-        "week": 53
+        "week": 60,
+        "ros": 66
       },
       "cbs": {
-        "week": 55,
-        "ros": 65
+        "week": 73,
+        "ros": 86
+      }
+    },
+    "daniel bellinger": {
+      "sleeper": {
+        "week": 62,
+        "ros": 52
+      },
+      "cbs": {
+        "week": 47,
+        "ros": 44
+      }
+    },
+    "jack endries": {
+      "sleeper": {
+        "week": 65,
+        "ros": 49
+      },
+      "cbs": {
+        "ros": 38
       }
     },
     "luke farrell": {
       "sleeper": {
-        "week": 55,
+        "week": 66,
         "ros": 89
-      },
-      "cbs": {
-        "week": 82
       }
     },
-    "nate adkins": {
+    "eric saubert": {
       "sleeper": {
-        "week": 56,
-        "ros": 108
-      },
-      "cbs": {
-        "ros": 45
+        "week": 67,
+        "ros": 107
       }
     },
     "tanner koziol": {
       "sleeper": {
-        "week": 57,
+        "week": 68,
         "ros": 64
       },
       "cbs": {
-        "week": 59,
-        "ros": 90
+        "week": 63,
+        "ros": 81
       }
     },
-    "ben yurosek": {
+    "nate adkins": {
       "sleeper": {
-        "week": 59,
-        "ros": 113
+        "week": 69,
+        "ros": 108
       },
       "cbs": {
-        "week": 63,
-        "ros": 75
+        "week": 45,
+        "ros": 41
+      }
+    },
+    "teagan quitoriano": {
+      "sleeper": {
+        "week": 70
+      },
+      "cbs": {
+        "week": 64,
+        "ros": 59
       }
     },
     "will kacmarek": {
       "sleeper": {
-        "week": 60,
+        "week": 73,
         "ros": 43
       },
       "cbs": {
-        "week": 67,
-        "ros": 74
+        "week": 59,
+        "ros": 67
       }
     },
     "grant calcaterra": {
       "sleeper": {
-        "week": 61,
+        "week": 74,
         "ros": 83
       },
       "cbs": {
-        "week": 68,
-        "ros": 95
-      }
-    },
-    "jake briningstool": {
-      "sleeper": {
-        "week": 62
-      },
-      "cbs": {
-        "ros": 73
+        "ros": 84
       }
     },
     "marlin klein": {
       "sleeper": {
-        "week": 63,
+        "week": 75,
         "ros": 75
       },
       "cbs": {
-        "week": 49,
-        "ros": 94
+        "ros": 70
       }
     },
     "johnny mundt": {
       "sleeper": {
-        "week": 65
-      },
-      "cbs": {
-        "week": 78
+        "week": 76
       }
     },
     "colson yankoff": {
       "sleeper": {
-        "week": 66
+        "week": 77
+      }
+    },
+    "cameron latu": {
+      "sleeper": {
+        "week": 79,
+        "ros": 114
+      }
+    },
+    "jake briningstool": {
+      "sleeper": {
+        "week": 80
+      },
+      "cbs": {
+        "week": 86,
+        "ros": 69
+      }
+    },
+    "jeremy ruckert": {
+      "sleeper": {
+        "week": 81,
+        "ros": 93
+      },
+      "cbs": {
+        "week": 43,
+        "ros": 48
+      }
+    },
+    "ben yurosek": {
+      "sleeper": {
+        "week": 82,
+        "ros": 113
+      },
+      "cbs": {
+        "week": 89,
+        "ros": 73
+      }
+    },
+    "pharaoh brown": {
+      "sleeper": {
+        "week": 83
+      }
+    },
+    "charlie woerner": {
+      "sleeper": {
+        "week": 84,
+        "ros": 96
+      },
+      "cbs": {
+        "week": 54,
+        "ros": 47
+      }
+    },
+    "jelani woods": {
+      "sleeper": {
+        "week": 86
+      }
+    },
+    "keleki latu": {
+      "sleeper": {
+        "week": 87
       },
       "cbs": {
         "week": 80
       }
     },
-    "cam grandy": {
+    "max klare": {
       "sleeper": {
-        "week": 67
-      }
-    },
-    "keleki latu": {
-      "sleeper": {
-        "week": 68
+        "week": 88,
+        "ros": 48
       },
       "cbs": {
-        "week": 61
-      }
-    },
-    "pharaoh brown": {
-      "sleeper": {
-        "week": 69
-      }
-    },
-    "jeremy ruckert": {
-      "sleeper": {
-        "week": 70,
-        "ros": 93
-      },
-      "cbs": {
-        "ros": 57
-      }
-    },
-    "jelani woods": {
-      "sleeper": {
-        "week": 71
-      },
-      "cbs": {
-        "week": 79
-      }
-    },
-    "ian thomas": {
-      "sleeper": {
-        "week": 72,
-        "ros": 116
-      },
-      "cbs": {
-        "week": 57,
-        "ros": 67
+        "ros": 66
       }
     },
     "drew ogletree": {
       "sleeper": {
-        "week": 73,
+        "week": 89,
         "ros": 111
       }
     },
     "quintin morris": {
       "sleeper": {
-        "week": 74,
+        "week": 90,
         "ros": 97
       }
     },
-    "justin joly": {
+    "mark redman": {
       "sleeper": {
-        "week": 75,
-        "ros": 46
-      },
-      "cbs": {
-        "week": 76,
-        "ros": 96
+        "week": 91
       }
     },
     "james mitchell": {
       "sleeper": {
-        "week": 76
+        "week": 92
       },
       "cbs": {
-        "week": 44,
-        "ros": 85
-      }
-    },
-    "dallen bentley": {
-      "sleeper": {
-        "week": 78
-      },
-      "cbs": {
-        "week": 50,
-        "ros": 81
-      }
-    },
-    "thomas fidone": {
-      "sleeper": {
-        "week": 79
-      },
-      "cbs": {
-        "week": 66,
-        "ros": 77
+        "week": 57,
+        "ros": 71
       }
     },
     "hunter long": {
       "sleeper": {
-        "week": 80
+        "week": 94
       },
       "cbs": {
-        "week": 72,
-        "ros": 92
+        "week": 84,
+        "ros": 88
       }
     },
-    "cade stover": {
+    "nick kallerup": {
       "sleeper": {
-        "week": 81,
-        "ros": 61
-      },
-      "cbs": {
-        "week": 47,
-        "ros": 91
+        "week": 95
       }
     },
     "payne durham": {
       "sleeper": {
-        "week": 82,
+        "week": 96,
         "ros": 95
       },
       "cbs": {
-        "week": 62
-      }
-    },
-    "kylen granson": {
-      "sleeper": {
         "week": 83,
-        "ros": 117
-      },
-      "cbs": {
-        "week": 70,
-        "ros": 83
+        "ros": 63
       }
     },
     "stephen carlson": {
       "sleeper": {
-        "week": 84
+        "week": 97
       }
     },
-    "jack endries": {
+    "cade stover": {
       "sleeper": {
-        "week": 85,
-        "ros": 49
-      },
-      "cbs": {
-        "week": 48,
+        "week": 98,
         "ros": 61
-      }
-    },
-    "david martinrobinson": {
-      "sleeper": {
-        "week": 86
-      }
-    },
-    "bauer sharp": {
-      "sleeper": {
-        "week": 87
-      }
-    },
-    "chris manhertz": {
-      "sleeper": {
-        "week": 88,
-        "ros": 119
       },
       "cbs": {
-        "week": 60,
-        "ros": 66
+        "ros": 68
+      }
+    },
+    "nick muse": {
+      "sleeper": {
+        "week": 99
+      },
+      "cbs": {
+        "week": 82,
+        "ros": 62
+      }
+    },
+    "kylen granson": {
+      "sleeper": {
+        "week": 100,
+        "ros": 117
+      },
+      "cbs": {
+        "ros": 79
       }
     },
     "tyler conklin": {
       "sleeper": {
-        "week": 89,
+        "week": 101,
         "ros": 124
+      }
+    },
+    "david martinrobinson": {
+      "sleeper": {
+        "week": 102
+      }
+    },
+    "bauer sharp": {
+      "sleeper": {
+        "week": 103
+      }
+    },
+    "chris manhertz": {
+      "sleeper": {
+        "week": 104,
+        "ros": 119
+      },
+      "cbs": {
+        "week": 60,
+        "ros": 53
       }
     },
     "brayden willis": {
       "sleeper": {
-        "week": 90
-      }
-    },
-    "robert tonyan": {
-      "sleeper": {
-        "week": 91,
-        "ros": 123
+        "week": 105
       }
     },
     "seydou traore": {
       "sleeper": {
-        "week": 92,
+        "week": 106,
         "ros": 98
       },
       "cbs": {
-        "week": 77,
-        "ros": 97
+        "week": 76
+      }
+    },
+    "robert tonyan": {
+      "sleeper": {
+        "week": 107,
+        "ros": 123
       }
     },
     "feleipe franks": {
       "sleeper": {
-        "week": 93,
+        "week": 108,
         "ros": 122
       }
     },
     "ko kieft": {
       "sleeper": {
-        "week": 94,
+        "week": 109,
         "ros": 120
-      },
-      "cbs": {
-        "week": 84
       }
     },
     "taylen green": {
@@ -6617,8 +6728,8 @@
         "ros": 55
       },
       "cbs": {
-        "week": 28,
-        "ros": 40
+        "week": 36,
+        "ros": 44
       }
     },
     "diego pavia": {
@@ -6631,7 +6742,8 @@
         "ros": 60
       },
       "cbs": {
-        "ros": 56
+        "week": 43,
+        "ros": 62
       }
     },
     "clayton tune": {
@@ -6644,7 +6756,7 @@
         "ros": 64
       },
       "cbs": {
-        "ros": 36
+        "ros": 35
       }
     },
     "quinn ewers": {
@@ -6652,7 +6764,8 @@
         "ros": 65
       },
       "cbs": {
-        "ros": 35
+        "week": 34,
+        "ros": 37
       }
     },
     "jimmy garoppolo": {
@@ -6665,7 +6778,8 @@
         "ros": 68
       },
       "cbs": {
-        "ros": 37
+        "week": 38,
+        "ros": 47
       }
     },
     "davis mills": {
@@ -6673,8 +6787,8 @@
         "ros": 69
       },
       "cbs": {
-        "week": 22,
-        "ros": 42
+        "week": 32,
+        "ros": 34
       }
     },
     "nick mullens": {
@@ -6702,7 +6816,8 @@
         "ros": 75
       },
       "cbs": {
-        "ros": 39
+        "week": 40,
+        "ros": 49
       }
     },
     "teddy bridgewater": {
@@ -6755,18 +6870,13 @@
         "ros": 112
       }
     },
-    "michael carter": {
-      "sleeper": {
-        "ros": 114
-      }
-    },
     "phil mafah": {
       "sleeper": {
         "ros": 119
       },
       "cbs": {
-        "week": 59,
-        "ros": 65
+        "week": 66,
+        "ros": 64
       }
     },
     "isaac guerendo": {
@@ -6774,8 +6884,8 @@
         "ros": 120
       },
       "cbs": {
-        "week": 53,
-        "ros": 64
+        "week": 62,
+        "ros": 63
       }
     },
     "kalel mullings": {
@@ -6818,11 +6928,6 @@
         "ros": 135
       }
     },
-    "reggie gilliam": {
-      "sleeper": {
-        "ros": 136
-      }
-    },
     "jamal haynes": {
       "sleeper": {
         "ros": 137
@@ -6856,6 +6961,11 @@
     "marquise brown": {
       "sleeper": {
         "ros": 102
+      }
+    },
+    "malik benson": {
+      "sleeper": {
+        "ros": 111
       }
     },
     "brandon aiyuk": {
@@ -6913,11 +7023,6 @@
         "ros": 157
       }
     },
-    "xavier smith": {
-      "sleeper": {
-        "ros": 158
-      }
-    },
     "noah brown": {
       "sleeper": {
         "ros": 167
@@ -6926,6 +7031,11 @@
     "isaiah hodgins": {
       "sleeper": {
         "ros": 168
+      }
+    },
+    "theo wease": {
+      "sleeper": {
+        "ros": 169
       }
     },
     "dante pettis": {
@@ -6941,11 +7051,6 @@
     "xavier weaver": {
       "sleeper": {
         "ros": 173
-      }
-    },
-    "malachi corley": {
-      "sleeper": {
-        "ros": 174
       }
     },
     "cedric tillman": {
@@ -7001,6 +7106,9 @@
     "velus jones": {
       "sleeper": {
         "ros": 187
+      },
+      "cbs": {
+        "week": 85
       }
     },
     "curtis samuel": {
@@ -7033,11 +7141,6 @@
         "ros": 199
       }
     },
-    "tylan wallace": {
-      "sleeper": {
-        "ros": 200
-      }
-    },
     "chris moore": {
       "sleeper": {
         "ros": 201
@@ -7068,22 +7171,22 @@
         "ros": 215
       }
     },
-    "sterling shepard": {
+    "justin joly": {
       "sleeper": {
-        "ros": 217
+        "ros": 46
+      },
+      "cbs": {
+        "week": 75,
+        "ros": 87
       }
     },
     "joe royer": {
       "sleeper": {
         "ros": 47
-      }
-    },
-    "max klare": {
-      "sleeper": {
-        "ros": 48
       },
       "cbs": {
-        "ros": 87
+        "week": 61,
+        "ros": 78
       }
     },
     "john michael gyllenborg": {
@@ -7129,6 +7232,9 @@
     "tip reiman": {
       "sleeper": {
         "ros": 87
+      },
+      "cbs": {
+        "ros": 91
       }
     },
     "josh whyle": {
@@ -7151,14 +7257,6 @@
         "ros": 94
       }
     },
-    "charlie woerner": {
-      "sleeper": {
-        "ros": 96
-      },
-      "cbs": {
-        "ros": 55
-      }
-    },
     "dallin holker": {
       "sleeper": {
         "ros": 99
@@ -7167,9 +7265,6 @@
     "jack stoll": {
       "sleeper": {
         "ros": 100
-      },
-      "cbs": {
-        "week": 81
       }
     },
     "tucker fisk": {
@@ -7182,8 +7277,8 @@
         "ros": 102
       },
       "cbs": {
-        "week": 52,
-        "ros": 82
+        "week": 71,
+        "ros": 77
       }
     },
     "jack velling": {
@@ -7201,11 +7296,6 @@
         "ros": 106
       }
     },
-    "eric saubert": {
-      "sleeper": {
-        "ros": 107
-      }
-    },
     "stone smartt": {
       "sleeper": {
         "ros": 109
@@ -7214,19 +7304,6 @@
     "julian hill": {
       "sleeper": {
         "ros": 110
-      }
-    },
-    "blake whiteheart": {
-      "sleeper": {
-        "ros": 112
-      },
-      "cbs": {
-        "ros": 68
-      }
-    },
-    "cameron latu": {
-      "sleeper": {
-        "ros": 114
       }
     },
     "harrison bryant": {
@@ -7274,92 +7351,84 @@
         "ros": 45
       }
     },
-    "aidan oconnell": {
-      "cbs": {
-        "week": 24,
-        "ros": 48
-      }
-    },
     "dj uiagalelei": {
       "cbs": {
-        "week": 26,
-        "ros": 50
+        "week": 29,
+        "ros": 33
+      }
+    },
+    "aidan oconnell": {
+      "cbs": {
+        "week": 37,
+        "ros": 52
+      }
+    },
+    "behren morton": {
+      "cbs": {
+        "week": 48,
+        "ros": 60
       }
     },
     "mitch trubisky": {
       "cbs": {
-        "week": 27,
-        "ros": 52
-      }
-    },
-    "joey aguilar": {
-      "cbs": {
-        "week": 38,
-        "ros": 55
+        "week": 49,
+        "ros": 57
       }
     },
     "kenneth gainwell": {
       "cbs": {
-        "week": 28,
-        "ros": 34
+        "week": 31
       }
     },
     "greg desrosiers": {
       "cbs": {
-        "week": 58,
-        "ros": 75
+        "week": 64,
+        "ros": 77
       }
     },
     "jerome ford": {
       "cbs": {
-        "week": 64,
-        "ros": 73
+        "week": 71,
+        "ros": 70
       }
     },
     "carson steele": {
       "cbs": {
-        "week": 77
+        "week": 79
       }
     },
     "chigoziem okonkwo": {
       "cbs": {
-        "week": 12,
-        "ros": 15
+        "week": 16
       }
     },
     "matthew hibner": {
       "cbs": {
-        "week": 38,
-        "ros": 53
+        "week": 51
       }
     },
-    "hayden rucci": {
+    "will mallory": {
       "cbs": {
         "week": 53,
-        "ros": 62
-      }
-    },
-    "patrick herbert": {
-      "cbs": {
-        "week": 54,
-        "ros": 84
+        "ros": 64
       }
     },
     "ej jenkins": {
       "cbs": {
-        "week": 56
+        "week": 67,
+        "ros": 83
       }
     },
-    "nick vannett": {
+    "zaire mitchellpaden": {
       "cbs": {
-        "week": 58,
-        "ros": 69
+        "week": 70,
+        "ros": 82
       }
     },
-    "josiah deguara": {
+    "hayden rucci": {
       "cbs": {
-        "week": 64,
-        "ros": 70
+        "week": 72,
+        "ros": 57
       }
     },
     "andrew ogletree": {
@@ -7367,39 +7436,58 @@
         "week": 74
       }
     },
-    "kenny pickett": {
+    "josiah deguara": {
       "cbs": {
-        "ros": 38
+        "week": 79
       }
     },
-    "stetson bennett": {
+    "nick vannett": {
       "cbs": {
-        "ros": 53
+        "week": 81
       }
     },
-    "behren morton": {
+    "thomas fidone": {
       "cbs": {
-        "ros": 58
+        "week": 88,
+        "ros": 75
       }
     },
-    "nick muse": {
+    "dallen bentley": {
       "cbs": {
-        "ros": 71
+        "week": 90,
+        "ros": 76
       }
     },
-    "will mallory": {
+    "patrick herbert": {
       "cbs": {
-        "ros": 72
-      }
-    },
-    "luke musgrave": {
-      "cbs": {
-        "ros": 93
+        "week": 91,
+        "ros": 80
       }
     },
     "andres borregales": {
       "cbs": {
-        "ros": 29
+        "week": 32,
+        "ros": 30
+      }
+    },
+    "kenny pickett": {
+      "cbs": {
+        "ros": 48
+      }
+    },
+    "stetson bennett": {
+      "cbs": {
+        "ros": 50
+      }
+    },
+    "christopher brooks": {
+      "cbs": {
+        "ros": 75
+      }
+    },
+    "carter runyon": {
+      "cbs": {
+        "ros": 90
       }
     }
   }
