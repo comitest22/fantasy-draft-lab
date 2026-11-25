@@ -372,9 +372,17 @@ export async function run(season = SEASON): Promise<void> {
       if (!venue || !team || opp === 'BYE') continue;
       const date = kickoffDate(row[kickIdx]);
       if (!date) continue;
-      const forecast = await forecastForVenue(venue, date);
-      forecasts[`${week}:${team}`] = forecast;
-      forecasts[`${week}:${opp}`] = forecast;
+      try {
+        const forecast = await forecastForVenue(venue, date);
+        forecasts[`${week}:${team}`] = forecast;
+        forecasts[`${week}:${opp}`] = forecast;
+      } catch (err) {
+        // One Open-Meteo failure used to abort the whole slate mid-loop, leaving
+        // My Team outdoor games stuck on the "forecast fills in" placeholder.
+        console.warn(`  forecast skip ${team} week ${week}: ${(err as Error).message}`);
+        forecasts[`${week}:${team}`] = { outdoor: venue.roof === 'outdoor' };
+        forecasts[`${week}:${opp}`] = { outdoor: venue.roof === 'outdoor' };
+      }
     }
     console.log(`  forecasts: ${Object.keys(forecasts).length / 2} games`);
   } catch (err) {

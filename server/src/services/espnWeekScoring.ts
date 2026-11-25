@@ -16,6 +16,10 @@ export interface EspnWeekPlayerScoring {
   lastWeekPoints?: number;
   /** ESPN % rostered across public leagues. */
   percentOwned?: number;
+  /** ESPN season positional rank (`ratings["0"].positionalRanking`) — Lineup PRK. */
+  posRank?: number;
+  /** Season-to-date fantasy points (`scoringPeriodId=0`, actual). */
+  fantasyPoints?: number;
 }
 
 export interface EspnWeekScoringFile {
@@ -82,6 +86,13 @@ function pickWeekStat(
   return preferred?.appliedTotal != null ? round1(preferred.appliedTotal) : undefined;
 }
 
+type EspnRatings = Record<string, { positionalRanking?: number }>;
+
+function readPosRank(ratings: EspnRatings | undefined): number | undefined {
+  const raw = ratings?.['0']?.positionalRanking;
+  return raw != null && Number.isFinite(raw) && raw > 0 ? Math.round(raw) : undefined;
+}
+
 function parseRoster(
   body: {
     teams?: Array<{
@@ -89,12 +100,14 @@ function parseRoster(
       roster?: {
         entries?: Array<{
           playerPoolEntry?: {
+            ratings?: EspnRatings;
             player?: {
               id?: number;
               stats?: EspnStat[];
               ownership?: { percentOwned?: number };
             };
           };
+          ratings?: EspnRatings;
           player?: {
             id?: number;
             stats?: EspnStat[];
@@ -121,10 +134,20 @@ function parseRoster(
       const weekScore = pickWeekStat(stats, season, week, 0);
       const lastWeekPoints =
         lastWeek != null ? pickWeekStat(stats, season, lastWeek, 0) : undefined;
+      const fantasyPoints = pickWeekStat(stats, season, 0, 0);
       const owned = player?.ownership?.percentOwned;
       const percentOwned =
         owned != null && Number.isFinite(owned) ? Math.round(owned * 10) / 10 : undefined;
-      out.set(espnId, { espnId, projectedPoints, weekScore, lastWeekPoints, percentOwned });
+      const posRank = readPosRank(entry.playerPoolEntry?.ratings ?? entry.ratings);
+      out.set(espnId, {
+        espnId,
+        projectedPoints,
+        weekScore,
+        lastWeekPoints,
+        percentOwned,
+        posRank,
+        fantasyPoints,
+      });
     }
   }
   return out;
@@ -276,6 +299,8 @@ export function mergeWeekScoring(
       weekScore: cur.weekScore ?? c.weekScore,
       lastWeekPoints: cur.lastWeekPoints ?? c.lastWeekPoints,
       percentOwned: cur.percentOwned ?? c.percentOwned,
+      posRank: cur.posRank ?? c.posRank,
+      fantasyPoints: cur.fantasyPoints ?? c.fantasyPoints,
     });
   }
   return out;
@@ -351,4 +376,65 @@ export async function fillMissingWeekProjections(
       byId.set(id, { espnId: id, projectedPoints: pts });
     })
   );
+}
+
+/**
+ * Backfill ESPN season PRK + FPTS when mRoster omitted ratings / season totals
+ * (same public kona feed Free Agents use for positionalRanking).
+ */
+export async function fillMissingSeasonPosStats(
+  byId: Map<number, EspnWeekPlayerScoring>,
+  season: number,
+  espnIds: number[]
+): Promise<void> {
+  const missing = [...new Set(espnIds)].filter((id) => {
+    if (!Number.isFinite(id)) return false;
+    const row = byId.get(id);
+    return row == null || row.posRank == null || row.fantasyPoints == null;
+  });
+  if (missing.length === 0) return;
+
+  const filter = {
+    players: {
+      filterIds: { value: missing },
+      limit: missing.length,
+    },
+  };
+  const url =
+    `${ESPN_LEAGUE_BASE}/${season}/segments/0/leaguedefaults/3` +
+    `?view=kona_player_info&scoringPeriodId=0`;
+  try {
+    const res = await fetch(url, {
+      headers: {
+        Accept: 'application/json',
+        'User-Agent':
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+        'x-fantasy-filter': JSON.stringify(filter),
+      },
+    });
+    if (!res.ok) return;
+    const body = (await res.json()) as {
+      players?: Array<{
+        id?: number;
+        ratings?: EspnRatings;
+        player?: { id?: number; stats?: EspnStat[] };
+      }>;
+    };
+    for (const wrap of body.players ?? []) {
+      const espnId = wrap.player?.id ?? wrap.id;
+      if (espnId == null) continue;
+      const posRank = readPosRank(wrap.ratings);
+      const fantasyPoints = pickWeekStat(wrap.player?.stats ?? [], season, 0, 0);
+      if (posRank == null && fantasyPoints == null) continue;
+      const cur = byId.get(espnId);
+      if (cur) {
+        if (cur.posRank == null && posRank != null) cur.posRank = posRank;
+        if (cur.fantasyPoints == null && fantasyPoints != null) cur.fantasyPoints = fantasyPoints;
+        continue;
+      }
+      byId.set(espnId, { espnId, posRank, fantasyPoints });
+    }
+  } catch {
+    /* keep enrichment-store fallbacks */
+  }
 }

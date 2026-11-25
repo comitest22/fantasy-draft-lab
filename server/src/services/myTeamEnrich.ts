@@ -16,6 +16,7 @@ import {
 import { fetchEspnLeague, rosterForTeam, type EspnAuth } from './espnLeague';
 import {
   fetchEspnWeekScoring,
+  fillMissingSeasonPosStats,
   fillMissingWeekProjections,
   mergeWeekScoring,
   readCommittedEspnWeekScoring,
@@ -90,12 +91,18 @@ function enrichPlayer(
   const status = player.status || enrichmentStore.getPlayerStatus(player.name);
   const game = team ? enrichmentStore.getScheduleGame(team, week) : undefined;
   const points = enrichmentStore.getSeasonPoints(player.name, season);
-  const fpts = points?.fantasyPoints ?? enrichmentStore.getFantasyPoints(player.name, season);
+  const scoring = weekScoring?.get(player.espnId);
+  // Prefer ESPN season totals / positionalRanking (same as the league site + FA strip).
+  const fpts =
+    scoring?.fantasyPoints ??
+    points?.fantasyPoints ??
+    enrichmentStore.getFantasyPoints(player.name, season);
   const gp = points?.gamesPlayed;
   const avg =
     fpts != null && gp != null && gp > 0 ? Math.round((fpts / gp) * 100) / 100 : undefined;
   const depth = enrichmentStore.getDepthPlayer(player.name, season);
   const posRank =
+    scoring?.posRank ??
     enrichmentStore.getPositionalEosRank(player.name, season) ??
     enrichmentStore.getEspnPosRank(player.name, player.position);
 
@@ -124,7 +131,6 @@ function enrichPlayer(
       ? status
       : undefined;
 
-  const scoring = weekScoring?.get(player.espnId);
   const weather = attachWeather(resolvedTeam, week, game, assets);
   const onBye = Boolean(game?.bye);
   const opponent = onBye ? undefined : game?.opponent;
@@ -247,6 +253,11 @@ export async function enrichMyTeam(
       needsProj.map((p) => p.espnId)
     );
   }
+  await fillMissingSeasonPosStats(
+    weekScoring,
+    team.season,
+    rosterSource.players.map((p) => p.espnId)
+  );
   const completedWeeks = enrichmentStore.completedWeeks();
   const weekly = await loadWeeklyDefenseAllowed(team.season);
 

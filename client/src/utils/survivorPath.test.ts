@@ -260,6 +260,27 @@ describe('bpaLocks', () => {
     assert.equal(path.slots[2]?.team, 'CCC');
   });
 
+  it('preserveUnlockedChosen soft-locks manual picks so unlock does not wipe them', () => {
+    const rows: SurvivorSeasonRow[] = ['AAA', 'BBB', 'CCC'].map((code, i) => ({
+      team: code,
+      teamName: code,
+      futureValue: 1,
+      cells: [
+        { week: 1, winPct: 90 - i * 10, losePct: 10 + i * 10, opp: 'X', bye: false },
+        { week: 2, winPct: 80 - i * 10, losePct: 20 + i * 10, opp: 'Y', bye: false },
+        { week: 3, winPct: 70 - i * 5, losePct: 30 + i * 5, opp: 'Z', bye: false },
+      ],
+    }));
+    const chosen = ['AAA', 'CCC', ''];
+    const hard = bpaLocks(chosen, [], rows, 1, 1, false);
+    assert.equal(hard[0], null);
+    assert.equal(hard[1], null);
+    const soft = bpaLocks(chosen, [], rows, 1, 1, true);
+    assert.equal(soft[0], 'AAA');
+    assert.equal(soft[1], 'CCC');
+    assert.equal(soft[2], null);
+  });
+
   it('joint BPA keeps played locks and splits leftover weeks across tickets', () => {
     const rows: SurvivorSeasonRow[] = ['AAA', 'BBB', 'CCC', 'DDD'].map((code, i) => ({
       team: code,

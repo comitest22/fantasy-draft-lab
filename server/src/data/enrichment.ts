@@ -127,6 +127,41 @@ export interface SeasonState {
   asOf?: string;
 }
 
+/** Same rules as `fetch-sos-schedule` seasonStateFromGames — home non-bye slate. */
+export function seasonStateFromSchedule(
+  scheduleByTeam: Map<string, ScheduleGame[]>,
+  maxWeek = 18
+): { completedWeeks: number; currentWeek: number } {
+  const byWeek = new Map<number, ScheduleGame[]>();
+  for (const games of scheduleByTeam.values()) {
+    for (const game of games) {
+      if (game.bye || game.home !== true) continue;
+      const list = byWeek.get(game.week) ?? [];
+      list.push(game);
+      byWeek.set(game.week, list);
+    }
+  }
+  let completedWeeks = 0;
+  let currentWeek = 1;
+  for (let week = 1; week <= maxWeek; week++) {
+    const homeGames = byWeek.get(week) ?? [];
+    if (homeGames.length === 0) continue;
+    const allFinal = homeGames.every((g) => g.status === 'FINAL');
+    const anyStarted = homeGames.some((g) => g.status === 'FINAL' || g.status === 'IN_PROGRESS');
+    if (allFinal) {
+      completedWeeks = week;
+      currentWeek = Math.min(maxWeek, week + 1);
+    } else if (anyStarted) {
+      currentWeek = week;
+      break;
+    } else {
+      currentWeek = week;
+      break;
+    }
+  }
+  return { completedWeeks, currentWeek };
+}
+
 export interface DefStats {
   pa: number;
   oppPass: number;
@@ -407,6 +442,7 @@ export class EnrichmentStore {
     const files = [
       'adp.csv',
       'season-state.json',
+      'nfl-schedule-2026.csv',
       'fantasy-points.csv',
       'poolgenius-survivor-2026.json',
       'game-context-2026.json',
@@ -948,6 +984,8 @@ export class EnrichmentStore {
     }
 
     await this.loadSeasonState(dir);
+    // Schedule FINAL flags are the live clock — don't stay stuck on a stale season-state.json.
+    await this.syncSeasonStateFromSchedule(dir);
     await this.loadConsensusLayer(dir);
     await this.loadTdMatchups(dir);
 
@@ -1771,6 +1809,38 @@ export class EnrichmentStore {
       }
     } catch {
       this.seasonState = undefined;
+    }
+  }
+
+  /** Prefer schedule-derived week when the committed season-state lags behind finals. */
+  private async syncSeasonStateFromSchedule(dir: string): Promise<void> {
+    if (this.scheduleByTeam.size === 0) return;
+    const maxWeek = Math.max(18, this.scheduleWeeks || 18);
+    const derived = seasonStateFromSchedule(this.scheduleByTeam, maxWeek);
+    const prev = this.seasonState;
+    const season =
+      prev?.season ?? this.latestRankingSeason() ?? new Date().getFullYear();
+    if (
+      prev &&
+      prev.completedWeeks === derived.completedWeeks &&
+      prev.currentWeek === derived.currentWeek
+    ) {
+      return;
+    }
+    this.seasonState = {
+      season,
+      completedWeeks: derived.completedWeeks,
+      currentWeek: derived.currentWeek,
+      asOf: new Date().toISOString(),
+    };
+    try {
+      await fs.writeFile(
+        path.join(dir, 'season-state.json'),
+        `${JSON.stringify(this.seasonState, null, 2)}\n`,
+        'utf-8'
+      );
+    } catch {
+      // Read-only deploy FS is fine — in-memory week still advances for this process.
     }
   }
 

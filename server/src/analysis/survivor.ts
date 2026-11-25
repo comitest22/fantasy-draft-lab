@@ -374,7 +374,14 @@ function reason(
 export async function buildSurvivorBoard(mode: SurvivorMode, week?: number): Promise<SurvivorBoard> {
   await enrichmentStore.load();
   const raw = await fs.readFile(path.join(enrichmentDir(), FILE), 'utf8');
-  const file = JSON.parse(raw) as FilePayload;
+  let file: FilePayload;
+  try {
+    file = JSON.parse(raw) as FilePayload;
+  } catch (err) {
+    throw new Error(
+      `Survivor data file ${FILE} is invalid JSON (${(err as Error).message}). Re-run enrichment:fetch-poolgenius or restore the last good snapshot.`
+    );
+  }
   const assets = await loadContextAssets();
   const currentWeek = file.week ?? enrichmentStore.currentWeek();
   const w = Math.min(18, Math.max(1, week ?? currentWeek));

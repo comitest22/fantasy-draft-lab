@@ -148,6 +148,12 @@ export function bpaLocks(
   rows: SurvivorSeasonRow[],
   currentWeek = 0,
   startWeek = 1,
+  /**
+   * When true, keep every non-empty `chosen` week as a soft lock (auto-BPA / unlock).
+   * When false (toolbar Best Path Available), only sparse locks + finished weeks stick
+   * so unlocked leftovers can be refilled.
+   */
+  preserveUnlockedChosen = false,
 ): Array<string | null> {
   const weekCount = weekCountOf(rows);
   const start = Math.max(1, startWeek);
@@ -160,7 +166,11 @@ export function bpaLocks(
     }
     const team = chosen[week - 1] ?? '';
     if (!team) continue;
-    if (locked.has(week) || (currentWeek > 0 && week < currentWeek && week >= start)) {
+    if (
+      preserveUnlockedChosen ||
+      locked.has(week) ||
+      (currentWeek > 0 && week < currentWeek && week >= start)
+    ) {
       locks[week - 1] = team;
     }
   }

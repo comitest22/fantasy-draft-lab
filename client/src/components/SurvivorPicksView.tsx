@@ -89,7 +89,11 @@ function isWeekLocked(entry: Entry, week: number): boolean {
 }
 
 /** BPA locks for every entry (keeps sparse locks + finished weeks; skips pre-start). */
-function entryBpaLocks(entries: Entry[], board: SurvivorBoard): Array<Array<string | null>> {
+function entryBpaLocks(
+  entries: Entry[],
+  board: SurvivorBoard,
+  preserveUnlockedChosen = false,
+): Array<Array<string | null>> {
   return entries.map((entry) =>
     bpaLocks(
       entry.chosen,
@@ -97,13 +101,23 @@ function entryBpaLocks(entries: Entry[], board: SurvivorBoard): Array<Array<stri
       board.seasonRows,
       board.currentWeek,
       entry.startWeek ?? 1,
+      preserveUnlockedChosen,
     ),
   );
 }
 
-/** Refill leftover weeks into `chosen` the same way as the Best Path Available button. */
-function computeBpaEntries(entries: Entry[], board: SurvivorBoard, invert: boolean): Entry[] {
-  const locks = entryBpaLocks(entries, board);
+/**
+ * Refill leftover weeks into `chosen`.
+ * `preserveUnlockedChosen` (auto-BPA) keeps manual picks when locks change / unlock;
+ * toolbar Best Path Available passes false so unlocked leftovers rebuild around locks.
+ */
+function computeBpaEntries(
+  entries: Entry[],
+  board: SurvivorBoard,
+  invert: boolean,
+  preserveUnlockedChosen = false,
+): Entry[] {
+  const locks = entryBpaLocks(entries, board, preserveUnlockedChosen);
   const { paths: nextPaths } = buildEntryPaths(board.seasonRows, invert, locks);
   return entries.map((entry, i) => {
     const start = entry.startWeek ?? 1;
@@ -446,8 +460,9 @@ export default function SurvivorPicksView({ board, invert, mode }: { board: Surv
     return map;
   }, [board.seasonRows, board.weeks, invert]);
 
+  // Soft-lock unlocked chosen so survival % / path slots match the squares (not a silent BPA override).
   const bpaLocksByEntry = useMemo(
-    () => entryBpaLocks(entries, board),
+    () => entryBpaLocks(entries, board, true),
     [entries, board],
   );
   const { paths } = useMemo(
@@ -477,7 +492,8 @@ export default function SurvivorPicksView({ board, invert, mode }: { board: Surv
     const key = bpaTriggerKey(mode, board, entries);
     if (appliedBpaKey.current === key) return;
     appliedBpaKey.current = key;
-    const next = computeBpaEntries(entries, board, invert);
+    // Preserve unlocked chosen so unlock / lock changes do not wipe a manual pick.
+    const next = computeBpaEntries(entries, board, invert, true);
     if (chosenChanged(entries, next)) write(next);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- write/entries intentional on key only
   }, [authenticated, ready, mode, board, invert, entries]);
@@ -552,18 +568,19 @@ export default function SurvivorPicksView({ board, invert, mode }: { board: Surv
 
   function applyBpa() {
     appliedBpaKey.current = bpaTriggerKey(mode, board, entries);
-    write(computeBpaEntries(entries, board, invert));
+    write(computeBpaEntries(entries, board, invert, false));
   }
 
   return (
     <div>
       <p className="subtitle">
         Click any unlocked week to pick a team, then lock it to freeze that week. You can lock future weeks first and
-        run Best Path Available to refill around them (leftovers also refresh automatically when you open this tab or
-        the board week advances). Unlock a week to edit it again. Leftover weeks are dealt across tickets so no row
-        hoards every top side. Weeks before an entry’s start week are hidden. The number is that ticket’s chance of
-        surviving the full slate (product of weekly odds; finished W/L count as 100%/0%). Independent weeks make long
-        paths look small — we also show 1 in X.
+        run Best Path Available to refill around them (empty leftovers also refresh automatically when you open this tab,
+        the board week advances, or locks change — your unlocked picks stay put; unlock keeps the team you chose).
+        Unlock a week to edit it again. Leftover weeks are dealt across tickets so no row hoards every top side. Weeks
+        before an entry’s start week are hidden. The number is that ticket’s chance of surviving the full slate (product
+        of weekly odds; finished W/L count as 100%/0%). Independent weeks make long paths look small — we also show 1 in
+        X.
       </p>
       <div className="surv-picks-toolbar">
         <button
