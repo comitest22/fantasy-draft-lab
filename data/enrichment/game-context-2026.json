@@ -1,5 +1,5 @@
 {
-  "pulledAt": "2026-11-24T23:48:28.189Z",
+  "pulledAt": "2026-11-27T23:04:40.808Z",
   "season": 2026,
   "currentWeek": 12,
   "teams": {
@@ -24,7 +24,7 @@
       "roadGames": 25
     },
     "CHI": {
-      "roadWinPct": 0.36,
+      "roadWinPct": 0.4,
       "roadGames": 25
     },
     "CIN": {
@@ -104,7 +104,7 @@
       "roadGames": 26
     },
     "PHI": {
-      "roadWinPct": 0.52,
+      "roadWinPct": 0.56,
       "roadGames": 25
     },
     "PIT": {
@@ -141,39 +141,39 @@
     },
     "12:BUF": {
       "outdoor": true,
-      "tempF": 40.3,
-      "precipIn": 0.563,
-      "windMph": 13.5
+      "tempF": 42.8,
+      "precipIn": 0.205,
+      "windMph": 13.4
     },
     "12:KC": {
       "outdoor": true,
-      "tempF": 40.3,
-      "precipIn": 0.563,
-      "windMph": 13.5
+      "tempF": 42.8,
+      "precipIn": 0.205,
+      "windMph": 13.4
     },
     "12:CIN": {
       "outdoor": true,
-      "tempF": 53.2,
-      "precipIn": 0,
-      "windMph": 9.2
+      "tempF": 55.9,
+      "precipIn": 0.302,
+      "windMph": 14.4
     },
     "12:NO": {
       "outdoor": true,
-      "tempF": 53.2,
-      "precipIn": 0,
-      "windMph": 9.2
+      "tempF": 55.9,
+      "precipIn": 0.302,
+      "windMph": 14.4
     },
     "12:CLE": {
       "outdoor": true,
-      "tempF": 46.3,
-      "precipIn": 0,
-      "windMph": 13.5
+      "tempF": 50.8,
+      "precipIn": 0.602,
+      "windMph": 25.2
     },
     "12:LV": {
       "outdoor": true,
-      "tempF": 46.3,
-      "precipIn": 0,
-      "windMph": 13.5
+      "tempF": 50.8,
+      "precipIn": 0.602,
+      "windMph": 25.2
     },
     "12:DAL": {
       "outdoor": false
@@ -201,15 +201,15 @@
     },
     "12:JAX": {
       "outdoor": true,
-      "tempF": 70,
+      "tempF": 71.8,
       "precipIn": 0,
-      "windMph": 3.4
+      "windMph": 8.3
     },
     "12:TEN": {
       "outdoor": true,
-      "tempF": 70,
+      "tempF": 71.8,
       "precipIn": 0,
-      "windMph": 3.4
+      "windMph": 8.3
     },
     "12:LA": {
       "outdoor": false
@@ -225,15 +225,15 @@
     },
     "12:MIA": {
       "outdoor": true,
-      "tempF": 76.6,
-      "precipIn": 0.047,
-      "windMph": 11.2
+      "tempF": 78.1,
+      "precipIn": 0,
+      "windMph": 9.2
     },
     "12:NYJ": {
       "outdoor": true,
-      "tempF": 76.6,
-      "precipIn": 0.047,
-      "windMph": 11.2
+      "tempF": 78.1,
+      "precipIn": 0,
+      "windMph": 9.2
     },
     "12:MIN": {
       "outdoor": false
@@ -243,39 +243,39 @@
     },
     "12:PIT": {
       "outdoor": true,
-      "tempF": 48.9,
-      "precipIn": 0.512,
-      "windMph": 17
+      "tempF": 45.6,
+      "precipIn": 0.134,
+      "windMph": 13.2
     },
     "12:DEN": {
       "outdoor": true,
-      "tempF": 48.9,
-      "precipIn": 0.512,
-      "windMph": 17
+      "tempF": 45.6,
+      "precipIn": 0.134,
+      "windMph": 13.2
     },
     "12:SF": {
       "outdoor": true,
-      "tempF": 61.3,
-      "precipIn": 0.394,
-      "windMph": 10.4
+      "tempF": 67.5,
+      "precipIn": 0.15,
+      "windMph": 10.6
     },
     "12:SEA": {
       "outdoor": true,
-      "tempF": 61.3,
-      "precipIn": 0.394,
-      "windMph": 10.4
+      "tempF": 67.5,
+      "precipIn": 0.15,
+      "windMph": 10.6
     },
     "12:TB": {
       "outdoor": true,
-      "tempF": 78.5,
-      "precipIn": 0.094,
-      "windMph": 15.1
+      "tempF": 68.6,
+      "precipIn": 0.181,
+      "windMph": 8.6
     },
     "12:CAR": {
       "outdoor": true,
-      "tempF": 78.5,
-      "precipIn": 0.094,
-      "windMph": 15.1
+      "tempF": 68.6,
+      "precipIn": 0.181,
+      "windMph": 8.6
     }
   }
 }

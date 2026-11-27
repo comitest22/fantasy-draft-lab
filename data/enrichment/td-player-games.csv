@@ -16363,7 +16363,7 @@ Tyquan Thornton,2025,1,WR,KC,LAC,0,0,0,2,41,4,0
 Tyreek Hill,2025,1,WR,MIA,IND,0,0,0,4,40,6,0
 Tyrone Tracy Jr.,2025,1,RB,NYG,WAS,0,10,24,2,11,5,0
 Ulysses Bentley IV,2025,1,RB,IND,MIA,0,1,0,0,0,0,1
-Velus Jones Jr.,2025,1,WR,NO,ARI,0,0,0,0,0,0,1
+Velus Jones Jr.,2025,1,RB,NO,ARI,0,0,0,0,0,0,1
 Wan'Dale Robinson,2025,1,WR,NYG,WAS,0,0,0,6,55,8,0
 Will Dissly,2025,1,TE,LAC,KC,0,0,0,1,18,1,1
 Will Shipley,2025,1,RB,PHI,DAL,0,3,26,0,0,0,1
@@ -17078,7 +17078,7 @@ Tyrell Shavers,2025,3,WR,BUF,MIA,0,0,0,2,24,2,1
 Tyrod Taylor,2025,3,QB,NYJ,TB,0,8,48,0,0,0,0
 Tyrone Tracy Jr.,2025,3,RB,NYG,KC,0,7,29,2,7,3,1
 Van Jefferson,2025,3,WR,TEN,IND,0,0,0,1,8,1,1
-Velus Jones Jr.,2025,3,WR,NO,SEA,0,0,0,0,0,0,0
+Velus Jones Jr.,2025,3,RB,NO,SEA,0,0,0,0,0,0,0
 Wan'Dale Robinson,2025,3,WR,NYG,KC,0,0,0,1,26,4,1
 Woody Marks,2025,3,RB,HOU,JAX,0,6,27,1,9,2,0
 Xavier Hutchinson,2025,3,WR,HOU,JAX,0,0,0,3,16,3,0
@@ -17385,6 +17385,7 @@ Sam LaPorta,2025,4,TE,DET,CLE,0,0,0,3,39,4,1
 Samaje Perine,2025,4,RB,CIN,DEN,0,1,4,0,0,1,0
 Saquon Barkley,2025,4,RB,PHI,TB,1,19,43,4,31,4,0
 Savion Williams,2025,4,WR,GB,DAL,0,1,1,3,22,3,0
+Scott Matlock,2025,4,RB,LAC,NYG,0,0,0,1,1,1,0
 Scott Miller,2025,4,WR,PIT,MIN,0,0,0,0,0,1,1
 Sean Tucker,2025,4,RB,TB,PHI,0,0,0,0,0,0,1
 Simi Fehoko,2025,4,WR,ARI,SEA,0,0,0,0,0,0,1
@@ -17434,7 +17435,7 @@ Tyquan Thornton,2025,4,WR,KC,BAL,1,0,0,1,11,2,1
 Tyreek Hill,2025,4,WR,MIA,NYJ,0,0,0,6,67,6,1
 Tyrell Shavers,2025,4,WR,BUF,NO,0,0,0,0,0,0,1
 Van Jefferson,2025,4,WR,TEN,HOU,0,0,0,1,6,1,0
-Velus Jones Jr.,2025,4,WR,NO,BUF,0,0,0,0,0,0,0
+Velus Jones Jr.,2025,4,RB,NO,BUF,0,0,0,0,0,0,0
 Wan'Dale Robinson,2025,4,WR,NYG,LAC,0,0,0,3,14,5,1
 Will Shipley,2025,4,RB,PHI,TB,0,0,0,0,0,1,0
 Woody Marks,2025,4,RB,HOU,TEN,2,17,69,4,50,5,1
@@ -17594,9 +17595,9 @@ Jake Ferguson,2025,5,TE,DAL,NYJ,2,0,0,7,49,9,0
 Jake Tonges,2025,5,TE,SF,LA,1,0,0,7,41,11,0
 Jakobi Meyers,2025,5,WR,LV,IND,0,0,0,4,32,6,0
 Jalen Brooks,2025,5,WR,DAL,NYJ,0,0,0,0,0,0,0
+Jalen Cropper,2025,5,WR,DAL,NYJ,0,0,0,0,0,0,0
 Jalen Hurts,2025,5,QB,PHI,DEN,0,2,3,0,0,0,1
 Jalen Milroe,2025,5,QB,SEA,TB,0,1,0,0,0,0,1
-Jalen Moreno-Cropper,2025,5,WR,DAL,NYJ,0,0,0,0,0,0,0
 Jalen Nailor,2025,5,WR,MIN,CLE,0,1,15,3,27,4,0
 Jalen Tolbert,2025,5,WR,DAL,NYJ,0,0,0,0,0,1,0
 Jalin Hyatt,2025,5,WR,NYG,NO,0,0,0,0,0,3,0
@@ -17755,7 +17756,7 @@ Tyler Lockett,2025,5,WR,TEN,ARI,0,0,0,1,6,4,0
 Tyler Warren,2025,5,TE,IND,LV,1,0,0,4,44,4,1
 Tyquan Thornton,2025,5,WR,KC,JAX,0,0,0,3,90,5,0
 Tyrell Shavers,2025,5,WR,BUF,NE,0,0,0,0,0,1,1
-Velus Jones Jr.,2025,5,WR,NO,NYG,0,0,0,0,0,0,1
+Velus Jones Jr.,2025,5,RB,NO,NYG,0,0,0,0,0,0,1
 Wan'Dale Robinson,2025,5,WR,NYG,NO,0,1,2,5,30,7,0
 Will Shipley,2025,5,RB,PHI,DEN,0,1,0,1,4,2,1
 Woody Marks,2025,5,RB,HOU,BAL,0,7,24,0,0,1,0
@@ -17909,8 +17910,8 @@ Jake Ferguson,2025,6,TE,DAL,CAR,1,0,0,3,33,3,0
 Jake Tonges,2025,6,TE,SF,TB,0,0,0,6,58,7,0
 Jakobi Meyers,2025,6,WR,LV,TEN,0,0,0,4,39,4,1
 Jaleel McLaughlin,2025,6,RB,DEN,NYJ,0,1,0,0,0,1,0
+Jalen Cropper,2025,6,WR,DAL,CAR,0,0,0,0,0,0,0
 Jalen Hurts,2025,6,QB,PHI,NYG,1,7,13,0,0,0,0
-Jalen Moreno-Cropper,2025,6,WR,DAL,CAR,0,0,0,0,0,0,0
 Jalen Tolbert,2025,6,WR,DAL,CAR,0,0,0,1,8,1,0
 Jalin Hyatt,2025,6,WR,NYG,PHI,0,0,0,3,17,5,1
 Jamal Agnew,2025,6,WR,ATL,BUF,0,0,0,0,0,0,1
@@ -18989,6 +18990,7 @@ Sam Darnold,2025,9,QB,SEA,WAS,0,0,0,0,0,0,0
 Sam LaPorta,2025,9,TE,DET,MIN,1,0,0,6,97,8,1
 Samaje Perine,2025,9,RB,CIN,CHI,0,1,5,0,0,0,1
 Savion Williams,2025,9,WR,GB,CAR,0,1,0,2,12,2,1
+Scott Matlock,2025,9,RB,LAC,TEN,1,0,0,1,2,1,0
 Simi Fehoko,2025,9,WR,ARI,DAL,0,0,0,0,0,0,0
 Sione Vaki,2025,9,RB,DET,MIN,0,0,0,0,0,0,1
 Skyy Moore,2025,9,WR,SF,NYG,0,0,0,1,21,1,0
@@ -20388,7 +20390,7 @@ Andrew Ogletree,2025,14,TE,IND,JAX,0,0,0,0,0,0,0
 Anthony Firkser,2025,14,TE,DET,DAL,0,0,0,1,7,1,1
 Anthony Gould,2025,14,WR,IND,JAX,0,0,0,1,3,1,0
 Ashton Jeanty,2025,14,RB,LV,DEN,0,10,30,2,8,4,1
-Audric Estimé,2025,14,RB,NO,TB,0,3,11,0,0,0,0
+Audric Estime,2025,14,RB,NO,TB,0,3,11,0,0,0,0
 Austin Trammell,2025,14,WR,JAX,IND,0,0,0,0,0,0,1
 Baker Mayfield,2025,14,QB,TB,NO,0,6,42,0,0,0,1
 Bam Knight,2025,14,RB,ARI,LA,0,7,16,3,18,6,1
@@ -20647,6 +20649,7 @@ Ryan Miller,2025,14,WR,TB,NO,0,0,0,0,0,0,1
 Sam Darnold,2025,14,QB,SEA,ATL,0,3,23,0,0,0,0
 Samaje Perine,2025,14,RB,CIN,BUF,0,6,31,1,7,1,0
 Saquon Barkley,2025,14,RB,PHI,LAC,1,20,122,0,0,2,0
+Scott Matlock,2025,14,RB,LAC,PHI,0,0,0,0,0,0,1
 Sean Tucker,2025,14,RB,TB,NO,1,7,29,0,0,0,1
 Shedeur Sanders,2025,14,QB,CLE,TEN,1,3,29,0,0,0,1
 Shedrick Jackson,2025,14,WR,LV,DEN,1,0,0,1,25,1,1
@@ -20686,7 +20689,7 @@ Tyquan Thornton,2025,14,WR,KC,HOU,0,0,0,2,19,3,1
 Tyrell Shavers,2025,14,WR,BUF,CIN,0,0,0,1,16,1,1
 Tyrod Taylor,2025,14,QB,NYJ,MIA,0,0,0,0,0,0,1
 Van Jefferson,2025,14,WR,TEN,CLE,0,0,0,2,17,4,0
-Velus Jones Jr.,2025,14,WR,SEA,ATL,0,4,32,0,0,0,0
+Velus Jones Jr.,2025,14,RB,SEA,ATL,0,4,32,0,0,0,0
 Will Dissly,2025,14,TE,LAC,PHI,0,0,0,1,1,1,1
 Will Shipley,2025,14,RB,PHI,LAC,0,0,0,1,3,1,0
 Woody Marks,2025,14,RB,HOU,KC,1,26,68,2,8,3,0
@@ -20715,7 +20718,7 @@ Andrei Iosivas,2025,15,WR,CIN,BAL,0,0,0,0,0,1,1
 Andrew Beck,2025,15,RB,NYJ,JAX,0,1,5,0,0,1,0
 Arian Smith,2025,15,WR,NYJ,JAX,0,0,0,0,0,2,0
 Ashton Jeanty,2025,15,RB,LV,PHI,0,9,35,4,7,6,0
-Audric Estimé,2025,15,RB,NO,CAR,0,3,11,3,39,3,1
+Audric Estime,2025,15,RB,NO,CAR,0,3,11,3,39,3,1
 Baker Mayfield,2025,15,QB,TB,ATL,0,1,1,0,0,0,1
 Bam Knight,2025,15,RB,ARI,HOU,0,1,-2,0,0,0,0
 Ben Sinnott,2025,15,TE,WAS,NYG,0,0,0,1,36,1,0
@@ -20992,6 +20995,7 @@ Ryan Flournoy,2025,15,WR,DAL,MIN,0,0,0,4,40,5,1
 Sam Darnold,2025,15,QB,SEA,IND,0,4,5,0,0,0,1
 Samaje Perine,2025,15,RB,CIN,BAL,0,14,42,1,1,1,1
 Saquon Barkley,2025,15,RB,PHI,LV,1,22,78,2,14,3,1
+Scott Matlock,2025,15,RB,LAC,KC,0,0,0,2,9,2,0
 Sean Tucker,2025,15,RB,TB,ATL,1,4,7,0,0,0,1
 Shedeur Sanders,2025,15,QB,CLE,CHI,0,2,24,0,0,0,0
 Sione Vaki,2025,15,RB,DET,LA,0,0,0,0,0,0,0
@@ -21065,7 +21069,7 @@ Andrew Ogletree,2025,16,TE,IND,SF,0,0,0,1,11,2,1
 Anthony Firkser,2025,16,TE,DET,PIT,0,0,0,4,40,4,1
 Arian Smith,2025,16,WR,NYJ,NO,0,0,0,0,0,1,0
 Ashton Jeanty,2025,16,RB,LV,HOU,2,24,128,1,60,2,0
-Audric Estimé,2025,16,RB,NO,NYJ,0,5,19,3,17,4,1
+Audric Estime,2025,16,RB,NO,NYJ,0,5,19,3,17,4,1
 Austin Hooper,2025,16,TE,NE,BAL,0,0,0,2,34,4,0
 Baker Mayfield,2025,16,QB,TB,CAR,0,4,49,0,0,0,0
 Ben Sinnott,2025,16,TE,WAS,PHI,0,0,0,1,5,2,1
@@ -21430,7 +21434,7 @@ Anthony Firkser,2025,17,TE,DET,MIN,0,0,0,0,0,1,0
 Arian Smith,2025,17,WR,NYJ,NE,0,0,0,1,5,1,1
 Ashton Dulin,2025,17,WR,IND,JAX,0,0,0,0,0,0,1
 Ashton Jeanty,2025,17,RB,LV,NYG,0,16,60,2,13,2,1
-Audric Estimé,2025,17,RB,NO,TEN,1,14,94,1,4,1,0
+Audric Estime,2025,17,RB,NO,TEN,1,14,94,1,4,1,0
 Austin Hooper,2025,17,TE,NE,NYJ,1,0,0,2,11,2,0
 Baker Mayfield,2025,17,QB,TB,MIA,0,3,16,0,0,0,0
 Ben Sims,2025,17,TE,MIN,DET,0,0,0,1,3,1,1
@@ -21790,7 +21794,7 @@ Anthony Firkser,2025,18,TE,DET,CHI,0,0,0,2,2,3,0
 Arian Smith,2025,18,WR,NYJ,BUF,0,1,2,0,0,2,0
 Ashton Dulin,2025,18,WR,IND,HOU,0,0,0,0,0,2,0
 Ashton Jeanty,2025,18,RB,LV,KC,0,26,87,3,7,5,1
-Audric Estimé,2025,18,RB,NO,ATL,0,21,63,5,43,5,0
+Audric Estime,2025,18,RB,NO,ATL,0,21,63,5,43,5,0
 Austin Hooper,2025,18,TE,NE,MIA,0,0,0,1,5,1,1
 Baker Mayfield,2025,18,QB,TB,CAR,0,4,31,0,0,0,1
 Ben Sims,2025,18,TE,MIN,GB,0,0,0,1,18,4,1
@@ -25823,3 +25827,90 @@ Xavier Worthy,2026,11,WR,KC,ARI,1,0,0,2,38,4,1
 Zavion Thomas,2026,11,WR,CHI,NO,0,1,30,2,56,3,1
 Zay Flowers,2026,11,WR,BAL,CAR,0,1,-13,8,97,11,0
 Zay Jones,2026,11,WR,ARI,KC,0,1,1,1,17,2,0
+Amon-Ra St. Brown,2026,12,WR,DET,CHI,0,0,0,7,146,10,1
+Andrew Armstrong,2026,12,WR,KC,BUF,0,0,0,0,0,0,0
+Blake Corum,2026,12,RB,LA,GB,1,32,184,2,21,3,1
+Bo Melton,2026,12,WR,GB,LA,0,1,3,2,20,3,0
+Brevyn Spann-Ford,2026,12,TE,DAL,PHI,0,0,0,1,15,1,1
+Britain Covey,2026,12,WR,PHI,DAL,0,0,0,0,0,0,0
+Brock Wright,2026,12,TE,DET,CHI,0,0,0,0,0,1,1
+Caleb Williams,2026,12,QB,CHI,DET,0,3,15,0,0,0,0
+Camden Brown,2026,12,WR,DAL,PHI,0,0,0,1,19,1,1
+CeeDee Lamb,2026,12,WR,DAL,PHI,0,0,0,7,134,10,1
+Chris Brooks,2026,12,RB,GB,LA,0,1,4,4,22,5,0
+Christian Watson,2026,12,WR,GB,LA,1,0,0,4,65,4,0
+Colby Parkinson,2026,12,TE,LA,GB,0,0,0,2,-1,2,1
+Colston Loveland,2026,12,TE,CHI,DET,0,0,0,1,5,1,0
+Cyrus Allen,2026,12,WR,KC,BUF,0,0,0,1,19,1,0
+D'Andre Swift,2026,12,RB,CHI,DET,1,9,65,7,97,8,0
+Dak Prescott,2026,12,QB,DAL,PHI,1,2,19,0,0,0,1
+Dallas Goedert,2026,12,TE,PHI,DAL,0,0,0,1,9,2,0
+Dalton Kincaid,2026,12,TE,BUF,KC,0,0,0,2,13,2,1
+Darius Cooper,2026,12,WR,PHI,DAL,0,0,0,1,14,2,0
+Davis Allen,2026,12,TE,LA,GB,0,0,0,2,14,2,1
+Dawson Knox,2026,12,TE,BUF,KC,0,0,0,0,0,1,1
+DeAndre Carter,2026,12,WR,DET,CHI,0,0,0,0,0,0,1
+DeVonta Smith,2026,12,WR,PHI,DAL,2,0,0,11,200,14,0
+DJ Moore,2026,12,WR,BUF,KC,0,0,0,2,15,6,1
+Elijah Moore,2026,12,WR,PHI,DAL,0,0,0,3,57,5,0
+Emmett Johnson,2026,12,RB,KC,BUF,1,17,72,4,24,4,0
+George Pickens,2026,12,WR,DAL,PHI,0,0,0,5,67,9,1
+Greg Dortch,2026,12,WR,BUF,KC,0,0,0,0,0,0,1
+Hunter Luepke,2026,12,RB,DAL,PHI,0,0,0,1,3,1,1
+Isaac TeSlaa,2026,12,WR,DET,CHI,0,0,0,0,0,1,1
+J. Michael Sturdivant,2026,12,WR,GB,LA,0,0,0,0,0,1,0
+Jacob Saylors,2026,12,RB,DET,CHI,0,0,0,0,0,0,1
+Jahdae Walker,2026,12,WR,CHI,DET,0,0,0,0,0,1,0
+Jahmyr Gibbs,2026,12,RB,DET,CHI,3,21,205,5,47,5,1
+Jake Briningstool,2026,12,TE,KC,BUF,0,0,0,0,0,0,0
+Jalen Royals,2026,12,WR,KC,BUF,0,0,0,1,5,1,0
+James Cook,2026,12,RB,BUF,KC,1,32,117,1,8,1,1
+Jameson Williams,2026,12,WR,DET,CHI,0,1,12,6,68,9,1
+Jared Goff,2026,12,QB,DET,CHI,0,3,10,0,3,0,1
+Jashaun Corbin,2026,12,RB,DAL,PHI,0,5,21,0,0,0,1
+Javonte Williams,2026,12,RB,DAL,PHI,3,29,101,3,22,3,1
+Jaydn Ott,2026,12,RB,KC,BUF,0,0,0,0,0,0,0
+Joe Milton III,2026,12,QB,PHI,DAL,1,3,15,0,0,0,0
+Jordan Love,2026,12,QB,GB,LA,0,1,7,0,0,0,0
+Josh Allen,2026,12,QB,BUF,KC,0,7,43,0,0,0,1
+Josh Downs,2026,12,WR,KC,BUF,0,0,0,1,13,4,0
+Kaleb Johnson,2026,12,RB,GB,LA,0,8,13,1,19,2,0
+Kalif Raymond,2026,12,WR,CHI,DET,0,0,0,3,20,5,0
+KaVontae Turpin,2026,12,WR,DAL,PHI,1,1,10,1,31,3,1
+Keon Coleman,2026,12,WR,BUF,KC,0,0,0,0,0,1,1
+Khalil Shakir,2026,12,WR,BUF,KC,0,0,0,3,33,6,1
+Konata Mumpfield,2026,12,WR,LA,GB,0,0,0,4,69,5,1
+Kyle Monangai,2026,12,RB,CHI,DET,2,8,15,1,14,2,0
+Kyren Williams,2026,12,RB,LA,GB,1,12,46,4,19,5,1
+Luther Burden III,2026,12,WR,CHI,DET,0,1,1,3,44,7,0
+Makai Lemon,2026,12,WR,PHI,DAL,1,0,0,5,51,6,0
+MarShawn Lloyd,2026,12,RB,GB,LA,0,1,10,1,6,1,0
+Matthew Golden,2026,12,WR,GB,LA,0,0,0,1,39,5,0
+Matthew Stafford,2026,12,QB,LA,GB,0,1,0,0,0,0,1
+Nate Carter,2026,12,RB,KC,BUF,0,0,0,0,0,0,0
+Noah Gray,2026,12,TE,KC,BUF,0,0,0,3,23,3,0
+Patrick Mahomes,2026,12,QB,KC,BUF,0,3,2,0,0,0,0
+Rashee Rice,2026,12,WR,KC,BUF,0,0,0,2,19,5,0
+Ray Davis,2026,12,RB,BUF,KC,0,4,6,0,0,1,1
+Rome Odunze,2026,12,WR,CHI,DET,2,0,0,6,87,9,0
+Ronnie Rivers,2026,12,RB,LA,GB,0,0,0,0,0,0,1
+Salvon Ahmed,2026,12,RB,CHI,DET,0,3,50,2,17,2,0
+Sam LaPorta,2026,12,TE,DET,CHI,1,0,0,4,44,5,1
+Sam Roush,2026,12,TE,CHI,DET,0,0,0,5,31,5,0
+Saquon Barkley,2026,12,RB,PHI,DAL,0,5,7,0,0,0,0
+Savion Williams,2026,12,WR,GB,LA,0,2,18,1,3,3,0
+Sione Vaki,2026,12,RB,DET,CHI,0,6,19,2,-4,3,1
+Skyy Moore,2026,12,WR,GB,LA,0,0,0,0,0,0,0
+Stephen Carlson,2026,12,TE,CHI,DET,0,0,0,2,30,4,0
+Tay Martin,2026,12,WR,DET,CHI,0,0,0,0,0,0,1
+Travis Kelce,2026,12,TE,KC,BUF,0,0,0,4,71,7,0
+Tucker Kraft,2026,12,TE,GB,LA,0,0,0,3,24,5,0
+Ty Johnson,2026,12,RB,BUF,KC,0,0,0,2,12,2,1
+Tyler Conklin,2026,12,TE,DET,CHI,0,0,0,1,9,1,1
+Tyler Higbee,2026,12,TE,LA,GB,0,0,0,1,14,3,1
+Tyrell Shavers,2026,12,WR,BUF,KC,0,0,0,0,0,0,1
+Will Shipley,2026,12,RB,PHI,DAL,0,10,46,0,0,1,0
+Xavier Smith,2026,12,WR,LA,GB,0,2,11,1,4,1,1
+Xavier Worthy,2026,12,WR,KC,BUF,0,0,0,0,0,3,0
+Zach Ertz,2026,12,TE,PHI,DAL,0,0,0,0,0,0,0
+Zavion Thomas,2026,12,WR,CHI,DET,0,0,0,0,0,0,0
