@@ -73,7 +73,7 @@ Runtime loading is `server/src/data/enrichment.ts`. Team codes are canonicalized
 | `player-usage-2026.csv` | nflverse `player_stats` + `snap_counts` + PBP dropbacks; ESPN YPRR for RTE% via `fetch-player-usage.ts` (Tue/Fri) | Yes | My Team Stats usage: SNAP%, RTE%, AIR, YAC, aDOT, CARY% |
 | `nfl-venues.json` | Static stadiums | Yes | Lat/lon, tz, roof, division |
 | `game-context-2026.json` | `fetch-game-context.ts` | Yes | Road records, QB weather flag, Open-Meteo forecasts |
-| `player-status-2026.csv` | ESPN fantasy `injuryStatus` + live NFL roster injuries (`fetch-player-status.ts`, also rewritten by `fetch-espn-ranks.ts`) | Yes | Survivor / Loser injury overlay; Routes and Cheat Sheets SUS / IR / Exempt badges |
+| `player-status-2026.csv` | ESPN fantasy `injuryStatus` + live NFL roster injuries + depth-chart starter flags (`fetch-player-status.ts`, also rewritten by `fetch-espn-ranks.ts`) | Yes | `playerName,status[,nflTeam,position,starter]`; Survivor / Loser injury overlay (skill + **starter-only** D/OL OUT/IR/doubtful); Routes and Cheat Sheets SUS / IR / Exempt badges |
 | `team-ranks-2025.csv` / `team-ranks-2026.csv` | Action Network, static | Yes | 2025 prior for Off/OL YoY; 2026 overlaid by consensus units |
 | `espn-ranks-meta.json` | `fetch-espn-ranks.ts` | Yes (note only) | Routes subtitle “ranks pulled {date}”; includes ranked + depth counts |
 | `espn-standings.json` | ESPN league snapshot | Playbook franchise IDs; not EnrichmentStore | Podium continuity |

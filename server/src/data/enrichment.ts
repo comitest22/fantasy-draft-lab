@@ -394,6 +394,16 @@ export class EnrichmentStore {
   private olineRanksBySeason = new Map<number, Map<string, number>>();
   private dstRankByTeam = new Map<string, number>();
   private playerStatusByName = new Map<string, string>();
+  /** Defensive roster rows with team + pos from player-status (for Survivor D injuries). */
+  private defensePlayersByTeam = new Map<
+    string,
+    Array<{ playerName: string; position: string; status?: string }>
+  >();
+  /** O-line roster rows with team + pos from player-status (for Survivor OL injuries). */
+  private olinePlayersByTeam = new Map<
+    string,
+    Array<{ playerName: string; position: string; status?: string }>
+  >();
   /** season → depth-chart extras (not on the ranked ADP board) */
   private depthBySeason = new Map<number, DepthRosterEntry[]>();
   /** `${season}::${normalizeName}` → usage (snap / air / YAC / shares) */
@@ -492,6 +502,8 @@ export class EnrichmentStore {
     this.olineRanksBySeason.clear();
     this.dstRankByTeam.clear();
     this.playerStatusByName.clear();
+    this.defensePlayersByTeam.clear();
+    this.olinePlayersByTeam.clear();
     this.depthBySeason.clear();
     this.usageByKey.clear();
     this.usageBySeason.clear();
@@ -829,12 +841,52 @@ export class EnrichmentStore {
         const headers = statusRows[0];
         const nameIdx = colIndex(headers, 'playername', 'name', 'player');
         const statusIdx = colIndex(headers, 'status', 'injurystatus');
+        const teamIdx = colIndex(headers, 'nflteam', 'team');
+        const posIdx = colIndex(headers, 'position', 'pos');
+        const starterIdx = colIndex(headers, 'starter');
         if (nameIdx < 0 || statusIdx < 0) continue;
+        const DEF_POS = new Set([
+          'DE',
+          'DT',
+          'NT',
+          'DL',
+          'EDGE',
+          'LB',
+          'ILB',
+          'MLB',
+          'OLB',
+          'CB',
+          'S',
+          'FS',
+          'SS',
+          'DB',
+          'NB',
+        ]);
+        const OL_POS = new Set(['OT', 'OG', 'G', 'C', 'OL', 'T']);
         for (const row of statusRows.slice(1)) {
           const playerName = row[nameIdx]?.replace(/^"+|"+$/g, '').trim();
           const status = row[statusIdx]?.trim();
           if (!playerName || !status) continue;
           this.playerStatusByName.set(normalizeName(playerName), status);
+          // Survivor D/OL notes only for ESPN depth-chart starters (starter=1).
+          const isStarter =
+            starterIdx < 0
+              ? false
+              : /^(1|true|yes|y)$/i.test((row[starterIdx] ?? '').trim());
+          if (!isStarter) continue;
+          const pos = posIdx >= 0 ? row[posIdx]?.trim().toUpperCase() : '';
+          const team = teamIdx >= 0 ? canonicalTeam(row[teamIdx]) : undefined;
+          if (!team || !pos) continue;
+          if (DEF_POS.has(pos)) {
+            const list = this.defensePlayersByTeam.get(team) ?? [];
+            list.push({ playerName, position: pos, status });
+            this.defensePlayersByTeam.set(team, list);
+          }
+          if (OL_POS.has(pos)) {
+            const list = this.olinePlayersByTeam.get(team) ?? [];
+            list.push({ playerName, position: pos, status });
+            this.olinePlayersByTeam.set(team, list);
+          }
         }
         continue;
       }
@@ -1118,6 +1170,24 @@ export class EnrichmentStore {
 
   getPlayerStatus(playerName: string): string | undefined {
     return this.playerStatusByName.get(normalizeName(playerName));
+  }
+
+  /** Defensive roster rows for Survivor injury overlay (from player-status team/pos). */
+  listTeamDefensePlayers(
+    nflTeam: string | undefined
+  ): Array<{ playerName: string; position: string; status?: string }> {
+    const team = canonicalTeam(nflTeam);
+    if (!team) return [];
+    return [...(this.defensePlayersByTeam.get(team) ?? [])];
+  }
+
+  /** O-line roster rows for Survivor injury overlay (from player-status team/pos). */
+  listTeamOlinePlayers(
+    nflTeam: string | undefined
+  ): Array<{ playerName: string; position: string; status?: string }> {
+    const team = canonicalTeam(nflTeam);
+    if (!team) return [];
+    return [...(this.olinePlayersByTeam.get(team) ?? [])];
   }
 
   getTeamQb(nflTeam: string | undefined): TeamQbEntry | undefined {

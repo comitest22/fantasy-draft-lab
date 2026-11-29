@@ -1,6 +1,7 @@
 /**
  * Major starter injuries + backup / rookie starts for survivor context overlay.
- * Uses ESPN injury status + YTD usage / fantasy points to spot QB (and key skill) holes.
+ * Uses ESPN injury status + YTD usage / fantasy points to spot QB (and key skill) holes,
+ * plus defensive + O-line OUT / IR / doubtful from roster-enriched player-status.
  */
 
 export type InjurySeverity = 'out' | 'doubtful';
@@ -24,11 +25,29 @@ export interface SkillPlayerSnap {
   careerGames?: number;
 }
 
+export interface DefensePlayerSnap {
+  playerName: string;
+  /** ESPN roster abbreviation (DE, CB, S, LB, …). */
+  position: string;
+  status?: string;
+}
+
+export interface OlinePlayerSnap {
+  playerName: string;
+  /** ESPN roster abbreviation (OT, G, C, …). */
+  position: string;
+  status?: string;
+}
+
 export interface StarterAvailabilityInput {
   team: string;
   opponent?: string;
   teamPlayers: SkillPlayerSnap[];
   oppPlayers: SkillPlayerSnap[];
+  teamDefense?: DefensePlayerSnap[];
+  oppDefense?: DefensePlayerSnap[];
+  teamOline?: OlinePlayerSnap[];
+  oppOline?: OlinePlayerSnap[];
 }
 
 const OUT_STATUSES = new Set([
@@ -50,10 +69,68 @@ const DOUBTFUL_STATUSES = new Set(['DOUBTFUL']);
 
 export function injurySeverity(status?: string): InjurySeverity | null {
   if (!status) return null;
-  const key = status.trim().toUpperCase().replace(/\s+/g, ' ');
+  let key = status.trim().toUpperCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (key === 'INJURED RESERVE' || key === 'INJURY RESERVE') key = 'INJURY_RESERVE';
   if (OUT_STATUSES.has(key) || key.startsWith('RESERVE/')) return 'out';
   if (DOUBTFUL_STATUSES.has(key)) return 'doubtful';
   return null;
+}
+
+const DEF_POS_LABEL: Record<string, string> = {
+  DE: 'EDGE',
+  EDGE: 'EDGE',
+  OLB: 'EDGE',
+  DT: 'DT',
+  NT: 'DT',
+  DL: 'DT',
+  CB: 'CB',
+  NB: 'CB',
+  DB: 'CB',
+  S: 'S',
+  FS: 'S',
+  SS: 'S',
+  LB: 'LB',
+  ILB: 'LB',
+  MLB: 'LB',
+};
+
+function defensePosLabel(position: string): string {
+  const key = position.trim().toUpperCase();
+  return DEF_POS_LABEL[key] ?? key;
+}
+
+function defenseHolePoints(position: string, sev: InjurySeverity): number {
+  const label = defensePosLabel(position);
+  const out = sev === 'out';
+  if (label === 'EDGE') return out ? 0.7 : 0.4;
+  if (label === 'CB') return out ? 0.65 : 0.35;
+  if (label === 'S') return out ? 0.5 : 0.3;
+  if (label === 'LB') return out ? 0.45 : 0.25;
+  if (label === 'DT') return out ? 0.4 : 0.25;
+  return out ? 0.35 : 0.2;
+}
+
+const OL_POS_LABEL: Record<string, string> = {
+  OT: 'OT',
+  T: 'OT',
+  OG: 'OG',
+  G: 'OG',
+  C: 'C',
+  OL: 'OL',
+};
+
+function olinePosLabel(position: string): string {
+  const key = position.trim().toUpperCase();
+  return OL_POS_LABEL[key] ?? key;
+}
+
+function olineHolePoints(position: string, sev: InjurySeverity): number {
+  const label = olinePosLabel(position);
+  const out = sev === 'out';
+  if (label === 'OT') return out ? 0.75 : 0.4;
+  if (label === 'C') return out ? 0.65 : 0.35;
+  if (label === 'OG') return out ? 0.55 : 0.3;
+  return out ? 0.5 : 0.3;
 }
 
 export function isUnavailable(status?: string): boolean {
@@ -179,6 +256,10 @@ export function starterAvailabilityFactors(input: StarterAvailabilityInput): Ava
   const factors: AvailabilityFactor[] = [];
   pushTeamHole(factors, input.teamPlayers, 'own');
   pushTeamHole(factors, input.oppPlayers, 'opp');
+  pushDefenseHoles(factors, input.teamDefense ?? [], 'own');
+  pushDefenseHoles(factors, input.oppDefense ?? [], 'opp');
+  pushOlineHoles(factors, input.teamOline ?? [], 'own');
+  pushOlineHoles(factors, input.oppOline ?? [], 'opp');
   return factors;
 }
 
@@ -246,6 +327,90 @@ function pushTeamHole(
       label: `${prefix}${pos}1 out (${lastName(est.playerName)})`,
       points: sign * pts,
       about,
+    });
+  }
+}
+
+/** Cap how many defensive injury notes we emit per side (avoid IR-dump spam). */
+const MAX_DEFENSE_HOLES = 3;
+
+function pushDefenseHoles(
+  factors: AvailabilityFactor[],
+  players: DefensePlayerSnap[],
+  side: 'own' | 'opp',
+): void {
+  const sign = side === 'own' ? -1 : 1;
+  const about: ContextAbout = side === 'own' ? 'self' : 'opp';
+  const prefix = side === 'own' ? '' : 'Opp ';
+
+  const holes = players
+    .map((p) => {
+      const sev = injurySeverity(p.status);
+      if (!sev) return null;
+      const labelPos = defensePosLabel(p.position);
+      if (!labelPos) return null;
+      return {
+        id: `${side}Def${labelPos}${normalizeToken(p.playerName)}`,
+        label: `${prefix}${labelPos} out (${lastName(p.playerName)})`,
+        points: sign * defenseHolePoints(p.position, sev),
+        about,
+        abs: defenseHolePoints(p.position, sev),
+      };
+    })
+    .filter((h): h is NonNullable<typeof h> => h != null)
+    .sort((a, b) => b.abs - a.abs)
+    .slice(0, MAX_DEFENSE_HOLES);
+
+  for (const hole of holes) {
+    factors.push({
+      id: hole.id,
+      label: hole.label,
+      points: hole.points,
+      about: hole.about,
+    });
+  }
+}
+
+function normalizeToken(name: string): string {
+  return name.replace(/[^a-zA-Z0-9]/g, '').slice(0, 12) || 'X';
+}
+
+/** Cap O-line injury notes per side (same spam guard as defense). */
+const MAX_OLINE_HOLES = 3;
+
+function pushOlineHoles(
+  factors: AvailabilityFactor[],
+  players: OlinePlayerSnap[],
+  side: 'own' | 'opp',
+): void {
+  const sign = side === 'own' ? -1 : 1;
+  const about: ContextAbout = side === 'own' ? 'self' : 'opp';
+  const prefix = side === 'own' ? '' : 'Opp ';
+
+  const holes = players
+    .map((p) => {
+      const sev = injurySeverity(p.status);
+      if (!sev) return null;
+      const labelPos = olinePosLabel(p.position);
+      if (!labelPos || !OL_POS_LABEL[p.position.trim().toUpperCase()]) return null;
+      return {
+        id: `${side}Ol${labelPos}${normalizeToken(p.playerName)}`,
+        label: `${prefix}${labelPos} out (${lastName(p.playerName)})`,
+        points: sign * olineHolePoints(p.position, sev),
+        about,
+        abs: olineHolePoints(p.position, sev),
+      };
+    })
+    .filter((h): h is NonNullable<typeof h> => h != null)
+    .sort((a, b) => b.abs - a.abs)
+    .slice(0, MAX_OLINE_HOLES);
+
+  for (const hole of holes) {
+    factors.push({
+      id: hole.id,
+      label: hole.label,
+      points: hole.points,
+      about: hole.about,
     });
   }
 }

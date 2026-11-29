@@ -24,6 +24,10 @@ import {
   type PgScheduleWeek,
 } from '../../server/src/analysis/pgFuture';
 import { week1SeedWinPct } from '../../server/src/analysis/pgWeek1Seed';
+import {
+  assertUniquePoolgeniusTeams,
+  dedupePoolgeniusTeams,
+} from '../../server/src/analysis/poolgeniusSnapshot';
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
@@ -409,9 +413,7 @@ export async function run(weekArg?: number): Promise<number> {
     throw new Error('PoolGenius Data Grid still gated after login');
   }
   const parsed = parseGrid(html);
-  if (parsed.teams.length < 30) {
-    throw new Error(`Expected 32 teams, parsed ${parsed.teams.length}`);
-  }
+  assertUniquePoolgeniusTeams(parsed.teams);
   const previous = await loadPrevious();
   const finals = await loadFinalScores();
   const schedule = await loadScheduleWeeks();
@@ -450,6 +452,8 @@ export async function run(weekArg?: number): Promise<number> {
     });
     return { ...team, future: futureFilled, weekBoards };
   });
+  // Final gate before overwrite — keeps the previous good file if merge went sideways.
+  assertUniquePoolgeniusTeams(teams);
   const lockedWeeks = new Set(
     teams.flatMap((team) => team.future.filter((cell) => cell.locked || cell.result).map((cell) => cell.week)),
   );
@@ -476,7 +480,8 @@ async function loadPrevious(): Promise<PrevPayload | undefined> {
   try {
     const raw = JSON.parse(await fs.readFile(OUT, 'utf8')) as PrevPayload;
     if (!Array.isArray(raw.teams)) return undefined;
-    return raw;
+    // Heal a previously committed duplicate file so merges do not keep both rows.
+    return { ...raw, teams: dedupePoolgeniusTeams(raw.teams) };
   } catch {
     return undefined;
   }
