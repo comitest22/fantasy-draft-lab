@@ -12,9 +12,17 @@ import type {
   SurvivorContextItem,
   SurvivorMode,
   SurvivorSeasonCell,
+  SurvivorTaleOfTheTape,
+  SurvivorTaleOfTheTapeWindowId,
   SurvivorWeekTeam,
 } from '../types';
 import { pctHeat } from '../utils/heatScale';
+
+const TAPE_WINDOW_OPTIONS: Array<{ id: SurvivorTaleOfTheTapeWindowId; label: string }> = [
+  { id: 'season', label: 'Season' },
+  { id: 'last3', label: 'Last 3 games' },
+  { id: 'last5', label: 'Last 5 games' },
+];
 
 const CHALK_TIP =
   'Chalk is driven by heavy favorites and high pool ownership — not always the smartest survivor play. A big favorite with a shaky or injured offense, or facing a must-win opponent that plays up, can still lose and take a huge cut of the pool with it.';
@@ -222,6 +230,7 @@ export default function SurvivorPage({ mode }: { mode: SurvivorMode }) {
                   <th>Rk</th>
                   <th>Team</th>
                   <th>Matchup</th>
+                  <th title="Tale of the Tape">Cmp</th>
                   <th>{invert ? 'Lose' : 'PG win'}</th>
                   <th title="Rest / travel / weather / injury overlay (±4 cap)">Ctx</th>
                   {showLines && <th>Mkt</th>}
@@ -234,7 +243,7 @@ export default function SurvivorPage({ mode }: { mode: SurvivorMode }) {
               </thead>
               <tbody>
                 {weekRows.map((row) => {
-                  const colSpan = showLines ? 11 : 7;
+                  const colSpan = showLines ? 12 : 8;
                   return (
                     <WeekRow
                       key={row.team}
@@ -432,6 +441,89 @@ function noteLabel(item: SurvivorContextItem, oppCode: string): string {
     : `${oppCode}: ${item.label}`;
 }
 
+function CompareIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path
+        fill="currentColor"
+        d="M3.5 2.5h3v11h-3zm6 0h3v11h-3zM2 4.5h1.2v7H2zm9.8 0H13v7h-1.2z"
+      />
+      <path
+        fill="currentColor"
+        d="M6.2 7.2h3.6v1.6H6.2z"
+        opacity="0.85"
+      />
+    </svg>
+  );
+}
+
+function TaleOfTheTapePanel({ tape }: { tape: SurvivorTaleOfTheTape }) {
+  const [windowId, setWindowId] = useState<SurvivorTaleOfTheTapeWindowId>('season');
+  const windows = tape.windows;
+  const active =
+    windows?.[windowId]?.available && windows[windowId].rows.length
+      ? windows[windowId]
+      : windows?.season?.available
+        ? windows.season
+        : {
+            available: true,
+            leftRecord: tape.left.record,
+            rightRecord: tape.right.record,
+            rows: tape.rows,
+          };
+  const leftRecord = active.leftRecord || tape.left.record;
+  const rightRecord = active.rightRecord || tape.right.record;
+
+  return (
+    <div className="surv-tape">
+      <div className="surv-tape-toolbar">
+        <label className="surv-tape-window">
+          <span className="surv-tape-window-label">Window</span>
+          <select
+            value={windows?.[windowId]?.available ? windowId : 'season'}
+            onChange={(e) => setWindowId(e.target.value as SurvivorTaleOfTheTapeWindowId)}
+            aria-label="Tale of the Tape window"
+          >
+            {TAPE_WINDOW_OPTIONS.map((opt) => (
+              <option
+                key={opt.id}
+                value={opt.id}
+                disabled={opt.id !== 'season' && !windows?.[opt.id]?.available}
+              >
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div className="surv-tape-head">
+        <div className="surv-tape-side is-left">
+          <strong>{tape.left.teamName}</strong>
+          <span>({leftRecord})</span>
+        </div>
+        <div className="surv-tape-title">Tale of the Tape</div>
+        <div className="surv-tape-side is-right">
+          <strong>{tape.right.teamName}</strong>
+          <span>({rightRecord})</span>
+        </div>
+      </div>
+      <div className="surv-tape-rows">
+        {active.rows.map((r) => (
+          <div key={r.key} className="surv-tape-row">
+            <span className={`surv-tape-val is-left${r.better === 'left' ? ' is-best' : ''}`}>
+              {r.left}
+            </span>
+            <span className="surv-tape-label">{r.label}</span>
+            <span className={`surv-tape-val is-right${r.better === 'right' ? ' is-best' : ''}`}>
+              {r.right}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function WeekRow({
   row,
   invert,
@@ -447,6 +539,7 @@ function WeekRow({
   used: boolean;
   onToggle: () => void;
 }) {
+  const [tapeOpen, setTapeOpen] = useState(false);
   const oppCode = row.opponent?.replace(/^@/, '') || 'Opp';
   const items = itemsFor(row).map((i) => ({ ...i, label: noteLabel(i, oppCode) }));
   const pros = items.filter((i) => i.points > 0);
@@ -454,6 +547,8 @@ function WeekRow({
   const slate = items.filter((i) => i.points === 0);
   const hasNotes = pros.length > 0 || cons.length > 0 || slate.length > 0;
   const adj = row.bye ? null : row.contextAdj;
+  const tape = row.taleOfTheTape;
+  const canCompare = Boolean(tape && !row.bye);
 
   return (
     <>
@@ -467,7 +562,27 @@ function WeekRow({
             {row.contrarian && !used ? ' · contrarian' : ''}
           </button>
         </td>
-        <td>{row.bye ? 'BYE' : row.matchupLabel || row.opponent}</td>
+        <td>
+          <span className="surv-matchup-cell">
+            {row.bye ? 'BYE' : row.matchupLabel || row.opponent}
+          </span>
+        </td>
+        <td className="surv-cmp-cell">
+          {canCompare ? (
+            <button
+              type="button"
+              className={`surv-cmp-btn${tapeOpen ? ' is-open' : ''}`}
+              aria-expanded={tapeOpen}
+              aria-label={`Tale of the Tape: ${row.team} vs ${oppCode}`}
+              title="Tale of the Tape"
+              onClick={() => setTapeOpen((v) => !v)}
+            >
+              <CompareIcon />
+            </button>
+          ) : (
+            '—'
+          )}
+        </td>
         <td>
           <span className="surv-chip" style={pctHeat(pctFor(row, invert))}>
             {row.bye ? '—' : `${pctFor(row, invert)}%`}
@@ -497,6 +612,13 @@ function WeekRow({
               <NoteCol title="Pros" items={[...pros, ...slate]} empty="—" />
               <NoteCol title="Cons" items={cons} empty="—" />
             </div>
+          </td>
+        </tr>
+      ) : null}
+      {tapeOpen && tape && !row.bye ? (
+        <tr className={`surv-tape-row-wrap${used ? ' is-used' : ''}`}>
+          <td colSpan={colSpan}>
+            <TaleOfTheTapePanel tape={tape} />
           </td>
         </tr>
       ) : null}

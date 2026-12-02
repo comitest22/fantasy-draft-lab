@@ -6,6 +6,7 @@ import { pctHeat } from '../utils/heatScale';
 import {
   buildEntryPaths,
   cellPct,
+  eliminatedAtWeek,
   formatSurviveProduct,
   bpaLocks,
   lockedWeekSet,
@@ -92,6 +93,7 @@ function isWeekLocked(entry: Entry, week: number): boolean {
 function entryBpaLocks(
   entries: Entry[],
   board: SurvivorBoard,
+  invert: boolean,
   preserveUnlockedChosen = false,
 ): Array<Array<string | null>> {
   return entries.map((entry) =>
@@ -102,6 +104,7 @@ function entryBpaLocks(
       board.currentWeek,
       entry.startWeek ?? 1,
       preserveUnlockedChosen,
+      invert,
     ),
   );
 }
@@ -110,6 +113,7 @@ function entryBpaLocks(
  * Refill leftover weeks into `chosen`.
  * `preserveUnlockedChosen` (auto-BPA) keeps manual picks when locks change / unlock;
  * toolbar Best Path Available passes false so unlocked leftovers rebuild around locks.
+ * Eliminated entries clear weeks after the killing result so they do not steal BPA sides.
  */
 function computeBpaEntries(
   entries: Entry[],
@@ -117,44 +121,97 @@ function computeBpaEntries(
   invert: boolean,
   preserveUnlockedChosen = false,
 ): Entry[] {
-  const locks = entryBpaLocks(entries, board, preserveUnlockedChosen);
+  const locks = entryBpaLocks(entries, board, invert, preserveUnlockedChosen);
   const { paths: nextPaths } = buildEntryPaths(board.seasonRows, invert, locks);
   return entries.map((entry, i) => {
     const start = entry.startWeek ?? 1;
+    const elimWeek = eliminatedAtWeek(entry.chosen, board.seasonRows, invert, start);
     const slots = nextPaths[i]?.slots ?? [];
     const lock = locks[i] ?? [];
     const chosen = slots.map((slot, week) => {
       if (week + 1 < start) return '';
+      if (elimWeek != null && week + 1 > elimWeek) return '';
       const locked = lock[week];
       if (locked === SKIP_WEEK_LOCK) return '';
       return locked ?? slot?.team ?? '';
     });
-    return { ...entry, chosen };
+    const lockedWeeks =
+      elimWeek == null
+        ? entry.lockedWeeks
+        : [...lockedWeekSet(entry.lockedWeeks)]
+            .filter((w) => w <= elimWeek)
+            .sort((a, b) => a - b);
+    return { ...entry, chosen, lockedWeeks };
   });
 }
 
 function chosenChanged(prev: Entry[], next: Entry[]): boolean {
   if (prev.length !== next.length) return true;
   return prev.some((entry, i) => {
-    const other = next[i]?.chosen ?? [];
-    if (entry.chosen.length !== other.length) return true;
-    return entry.chosen.some((team, w) => (team || '') !== (other[w] || ''));
+    const other = next[i];
+    if (!other) return true;
+    if (entry.chosen.length !== other.chosen.length) return true;
+    if (entry.chosen.some((team, w) => (team || '') !== (other.chosen[w] || ''))) return true;
+    const aLock = [...lockedWeekSet(entry.lockedWeeks)].sort((a, b) => a - b).join(',');
+    const bLock = [...lockedWeekSet(other.lockedWeeks)].sort((a, b) => a - b).join(',');
+    return aLock !== bLock;
   });
 }
 
-/** Identity for when auto-BPA should re-run (not every manual pick). */
-function bpaTriggerKey(mode: SurvivorMode, board: SurvivorBoard, entries: Entry[]): string {
-  return [
-    mode,
-    board.currentWeek,
-    board.pulledAt ?? board.lastUpdated ?? '',
-    entries
+type BpaTriggerParts = {
+  boardKey: string;
+  lockKey: string;
+  elimKey: string;
+};
+
+/** Split identity so lock-only changes can preserve picks while elim/board advances reoptimize. */
+function bpaTriggerParts(
+  mode: SurvivorMode,
+  board: SurvivorBoard,
+  entries: Entry[],
+  invert: boolean,
+): BpaTriggerParts {
+  return {
+    boardKey: `${mode}|${board.currentWeek}|${board.pulledAt ?? board.lastUpdated ?? ''}`,
+    lockKey: entries
       .map(
         (e) =>
           `${e.id}:${e.startWeek ?? 1}:${[...lockedWeekSet(e.lockedWeeks)].sort((a, b) => a - b).join(',')}`,
       )
       .join(';'),
-  ].join('|');
+    elimKey: entries
+      .map((e) => {
+        const elim = eliminatedAtWeek(e.chosen, board.seasonRows, invert, e.startWeek ?? 1);
+        return `${e.id}:${elim ?? ''}`;
+      })
+      .join(';'),
+  };
+}
+
+function bpaTriggerKey(
+  mode: SurvivorMode,
+  board: SurvivorBoard,
+  entries: Entry[],
+  invert: boolean,
+): string {
+  const parts = bpaTriggerParts(mode, board, entries, invert);
+  return `${parts.boardKey}|${parts.lockKey}|${parts.elimKey}`;
+}
+
+/** Preserve manual picks only when the trigger is a lock/unlock; reoptimize on elim / board / first load with a dead ticket. */
+function shouldPreserveUnlockedChosen(
+  prev: BpaTriggerParts | null,
+  next: BpaTriggerParts,
+  entries: Entry[],
+  board: SurvivorBoard,
+  invert: boolean,
+): boolean {
+  const anyElim = entries.some(
+    (e) => eliminatedAtWeek(e.chosen, board.seasonRows, invert, e.startWeek ?? 1) != null,
+  );
+  if (!prev) return !anyElim;
+  if (prev.boardKey !== next.boardKey || prev.elimKey !== next.elimKey) return false;
+  return true;
 }
 
 function LockIcon({ locked }: { locked: boolean }) {
@@ -462,8 +519,8 @@ export default function SurvivorPicksView({ board, invert, mode }: { board: Surv
 
   // Soft-lock unlocked chosen so survival % / path slots match the squares (not a silent BPA override).
   const bpaLocksByEntry = useMemo(
-    () => entryBpaLocks(entries, board, true),
-    [entries, board],
+    () => entryBpaLocks(entries, board, invert, true),
+    [entries, board, invert],
   );
   const { paths } = useMemo(
     () => buildEntryPaths(board.seasonRows, invert, bpaLocksByEntry),
@@ -487,13 +544,24 @@ export default function SurvivorPicksView({ board, invert, mode }: { board: Surv
   }
 
   const appliedBpaKey = useRef<string | null>(null);
+  const appliedBpaParts = useRef<BpaTriggerParts | null>(null);
   useEffect(() => {
     if (authenticated && !ready) return;
-    const key = bpaTriggerKey(mode, board, entries);
+    const parts = bpaTriggerParts(mode, board, entries, invert);
+    const key = `${parts.boardKey}|${parts.lockKey}|${parts.elimKey}`;
     if (appliedBpaKey.current === key) return;
+    const preserve = shouldPreserveUnlockedChosen(
+      appliedBpaParts.current,
+      parts,
+      entries,
+      board,
+      invert,
+    );
     appliedBpaKey.current = key;
-    // Preserve unlocked chosen so unlock / lock changes do not wipe a manual pick.
-    const next = computeBpaEntries(entries, board, invert, true);
+    appliedBpaParts.current = parts;
+    // Lock/unlock: keep unlocked picks. Elim / board advance / first load with a dead ticket:
+    // rebuild leftovers so alive entries get a real Best Path (not a stale CLE soft-lock).
+    const next = computeBpaEntries(entries, board, invert, preserve);
     if (chosenChanged(entries, next)) write(next);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- write/entries intentional on key only
   }, [authenticated, ready, mode, board, invert, entries]);
@@ -567,8 +635,11 @@ export default function SurvivorPicksView({ board, invert, mode }: { board: Surv
   }
 
   function applyBpa() {
-    appliedBpaKey.current = bpaTriggerKey(mode, board, entries);
-    write(computeBpaEntries(entries, board, invert, false));
+    const next = computeBpaEntries(entries, board, invert, false);
+    const parts = bpaTriggerParts(mode, board, next, invert);
+    appliedBpaKey.current = `${parts.boardKey}|${parts.lockKey}|${parts.elimKey}`;
+    appliedBpaParts.current = parts;
+    write(next);
   }
 
   return (
@@ -616,10 +687,20 @@ export default function SurvivorPicksView({ board, invert, mode }: { board: Surv
             {entries.map((entry, i) => {
               const path = paths[i];
               const startWeek = entry.startWeek ?? 1;
+              const elimWeek = eliminatedAtWeek(
+                entry.chosen,
+                board.seasonRows,
+                invert,
+                startWeek,
+              );
               const lockedSet = lockedWeekSet(entry.lockedWeeks);
               const used = new Set(
                 entry.chosen
-                  .map((team, idx) => (lockedSet.has(idx + 1) ? team : ''))
+                  .map((team, idx) => {
+                    const week = idx + 1;
+                    if (elimWeek != null && week > elimWeek) return '';
+                    return lockedSet.has(week) ? team : '';
+                  })
                   .filter(Boolean),
               );
               return (
@@ -639,7 +720,7 @@ export default function SurvivorPicksView({ board, invert, mode }: { board: Surv
                     </div>
                   </td>
                   {visibleWeeks.map((w) => {
-                    if (w < startWeek) {
+                    if (w < startWeek || (elimWeek != null && w > elimWeek)) {
                       return (
                         <td key={w}>
                           <div className="surv-pick-cell">

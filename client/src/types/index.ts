@@ -597,6 +597,30 @@ export interface SurvivorContextItem {
   about: 'self' | 'opp' | 'slate';
 }
 
+export interface SurvivorTaleOfTheTapeRow {
+  key: string;
+  label: string;
+  left: string;
+  right: string;
+  better: 'left' | 'right' | 'tie';
+}
+
+export type SurvivorTaleOfTheTapeWindowId = 'season' | 'last3' | 'last5';
+
+export interface SurvivorTaleOfTheTapeWindow {
+  available: boolean;
+  leftRecord: string;
+  rightRecord: string;
+  rows: SurvivorTaleOfTheTapeRow[];
+}
+
+export interface SurvivorTaleOfTheTape {
+  left: { team: string; teamName: string; record: string };
+  right: { team: string; teamName: string; record: string };
+  rows: SurvivorTaleOfTheTapeRow[];
+  windows?: Record<SurvivorTaleOfTheTapeWindowId, SurvivorTaleOfTheTapeWindow>;
+}
+
 export interface SurvivorWeekTeam {
   team: string;
   teamName: string;
@@ -621,6 +645,7 @@ export interface SurvivorWeekTeam {
   chalk?: boolean;
   contrarian?: boolean;
   reason: string;
+  taleOfTheTape?: SurvivorTaleOfTheTape | null;
 }
 
 export interface SurvivorSeasonCell {

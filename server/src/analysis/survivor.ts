@@ -44,6 +44,30 @@ export interface SurvivorContextItem {
   about: 'self' | 'opp' | 'slate';
 }
 
+export interface SurvivorTaleOfTheTapeRow {
+  key: string;
+  label: string;
+  left: string;
+  right: string;
+  better: 'left' | 'right' | 'tie';
+}
+
+export type SurvivorTaleOfTheTapeWindowId = 'season' | 'last3' | 'last5';
+
+export interface SurvivorTaleOfTheTapeWindow {
+  available: boolean;
+  leftRecord: string;
+  rightRecord: string;
+  rows: SurvivorTaleOfTheTapeRow[];
+}
+
+export interface SurvivorTaleOfTheTape {
+  left: { team: string; teamName: string; record: string };
+  right: { team: string; teamName: string; record: string };
+  rows: SurvivorTaleOfTheTapeRow[];
+  windows?: Record<SurvivorTaleOfTheTapeWindowId, SurvivorTaleOfTheTapeWindow>;
+}
+
 export interface SurvivorWeekTeam {
   team: string;
   teamName: string;
@@ -70,6 +94,8 @@ export interface SurvivorWeekTeam {
   /** Best leftover low-ownership side (not in top 3). */
   contrarian?: boolean;
   reason: string;
+  /** Season team-vs-team tape for List View expand (no Explosives). */
+  taleOfTheTape?: SurvivorTaleOfTheTape | null;
 }
 
 export interface SurvivorSeasonCell {
@@ -459,10 +485,21 @@ export async function buildSurvivorBoard(mode: SurvivorMode, week?: number): Pro
           ? `at ${cell.opp.slice(1)}`
           : `vs. ${cell.opp}`
         : '');
+    const opponent = snap?.opponent || cell.opp || team.opponent;
+    const oppCode = canonicalTeam(
+      String(opponent || '')
+        .replace(/^@/, '')
+        .replace(/^(vs\.?|at)\s+/i, '')
+        .trim(),
+    );
+    const taleOfTheTape =
+      bye || !oppCode
+        ? null
+        : enrichmentStore.compareTaleOfTheTape(team.team, oppCode, 2026) ?? null;
     return {
       team: team.team,
       teamName: team.teamName,
-      opponent: snap?.opponent || cell.opp || team.opponent,
+      opponent,
       home: snap?.home ?? !String(cell.opp ?? '').startsWith('@'),
       matchupLabel,
       pgWinPct: cell.winPct ?? snap?.pgWinPct ?? null,
@@ -481,6 +518,7 @@ export async function buildSurvivorBoard(mode: SurvivorMode, week?: number): Pro
       pickRank,
       recommended: pickRank != null && pickRank <= 3,
       reason: reason(mode, team, w, pickRank ?? 99, ctx.notes, currentWeek),
+      taleOfTheTape,
     };
   });
 
