@@ -6945,8 +6945,9 @@ C.J. Stroud,2026,QB,HOU,229.5,11
 Brock Purdy,2026,QB,SF,225.3,10
 Javonte Williams,2026,RB,DAL,224.7,12
 Bijan Robinson,2026,RB,ATL,224,11
+Patrick Mahomes,2026,QB,KC,222.7,12
 Amon-Ra St. Brown,2026,WR,DET,219.7,11
-Patrick Mahomes,2026,QB,KC,209.5,11
+Kenneth Walker III,2026,RB,KC,215.4,9
 Bucky Irving,2026,RB,TB,207.8,11
 James Cook,2026,RB,BUF,206.8,11
 Jonathan Taylor,2026,RB,IND,205.5,12
@@ -6957,7 +6958,6 @@ Kirk Cousins,2026,QB,MIN,204.2,12
 Jared Goff,2026,QB,DET,203.9,11
 Trevor Lawrence,2026,QB,JAX,203.1,11
 Christian Watson,2026,WR,GB,200.1,11
-Kenneth Walker III,2026,RB,KC,196.4,8
 D'Andre Swift,2026,RB,CHI,194.9,11
 Ashton Jeanty,2026,RB,LV,191.4,12
 Bryce Young,2026,QB,CAR,190.8,11
@@ -6965,15 +6965,15 @@ Derrick Henry,2026,RB,BAL,190,12
 Chris Olave,2026,WR,NO,186.5,11
 Tee Higgins,2026,WR,CIN,183.7,10
 George Pickens,2026,WR,DAL,183.3,11
+Kyren Williams,2026,RB,LA,183.3,12
 Tyler Shough,2026,QB,NO,183.1,11
 Drake Maye,2026,QB,NE,182.3,10
-Kyren Williams,2026,RB,LA,180.8,11
 Matthew Golden,2026,WR,GB,180.8,11
 Zay Flowers,2026,WR,BAL,177.3,11
+Matthew Stafford,2026,QB,LA,176.5,12
 Puka Nacua,2026,WR,LA,173.6,7
 Geno Smith,2026,QB,NYJ,169.4,12
 Malik Nabers,2026,WR,NYG,167.4,11
-Matthew Stafford,2026,QB,LA,166.3,11
 Cam Ward,2026,QB,TEN,166.2,11
 Tony Pollard,2026,RB,TEN,165.6,11
 Isaiah Likely,2026,TE,NYG,165,11
@@ -6982,6 +6982,7 @@ Jaylen Warren,2026,RB,PIT,160.4,11
 Jayden Daniels,2026,QB,WAS,160.3,9
 George Kittle,2026,TE,SF,159.6,11
 Rhamondre Stevenson,2026,RB,NE,157.2,11
+Blake Corum,2026,RB,LA,157,12
 Deshaun Watson,2026,QB,CLE,156.8,10
 Parker Washington,2026,WR,JAX,156.1,10
 Bhayshul Tuten,2026,RB,JAX,155.8,10
@@ -6992,14 +6993,13 @@ Brock Bowers,2026,TE,LV,149.8,8
 Aaron Rodgers,2026,QB,PIT,148.8,10
 Jameson Williams,2026,WR,DET,148,11
 Garrett Wilson,2026,WR,NYJ,147.6,11
+Travis Kelce,2026,TE,KC,147.2,12
 Luther Burden III,2026,WR,CHI,147.1,11
 Nico Collins,2026,WR,HOU,147,9
-Blake Corum,2026,RB,LA,144,11
+Emmett Johnson,2026,RB,KC,145.8,12
 Bo Nix,2026,QB,DEN,143.9,11
 Chase Brown,2026,RB,CIN,142.3,11
-Travis Kelce,2026,TE,KC,140.8,11
 Justin Jefferson,2026,WR,MIN,140.7,10
-Emmett Johnson,2026,RB,KC,139.8,11
 Stefon Diggs,2026,WR,WAS,132.7,10
 Harold Fannin Jr.,2026,TE,CLE,129.3,11
 Braelon Allen,2026,RB,NYJ,128.4,12
@@ -7012,6 +7012,7 @@ Aaron Jones,2026,RB,MIN,120.7,11
 Michael Wilson,2026,WR,ARI,120.7,9
 Justin Herbert,2026,QB,LAC,119.3,10
 Sam LaPorta,2026,TE,DET,119.3,11
+Josh Downs,2026,WR,KC,119.2,13
 Devaughn Vele,2026,WR,NO,119.2,11
 Mike Evans,2026,WR,SF,117.8,8
 Quinshon Judkins,2026,RB,CLE,116.8,10
@@ -7033,7 +7034,7 @@ Michael Mayer,2026,TE,LV,105.3,12
 Denzel Boston,2026,WR,CLE,105.3,10
 Malik Willis,2026,QB,MIA,105,8
 Ryan Flournoy,2026,WR,DAL,105,11
-Josh Downs,2026,WR,KC,102.6,12
+Rashee Rice,2026,WR,KC,103.8,9
 Keenan Allen,2026,WR,SF,102.3,11
 Emeka Egbuka,2026,WR,TB,102.2,9
 Davante Adams,2026,WR,LA,102,6
@@ -7050,7 +7051,6 @@ Tucker Kraft,2026,TE,GB,96.7,11
 Dalton Kincaid,2026,TE,BUF,96,10
 Brenton Strange,2026,TE,JAX,95.9,11
 Colston Loveland,2026,TE,CHI,94.7,11
-Rashee Rice,2026,WR,KC,94.6,8
 Dalton Schultz,2026,TE,HOU,93.2,11
 Hunter Henry,2026,TE,NE,93.1,11
 Malachi Fields,2026,WR,NYG,91.5,11
@@ -7060,6 +7060,7 @@ Daniel Jones,2026,QB,IND,90.8,11
 Breece Hall,2026,RB,NYJ,90.3,7
 Xavier Hutchinson,2026,WR,HOU,87.5,11
 Woody Marks,2026,RB,HOU,87.2,10
+Xavier Worthy,2026,WR,KC,87.1,12
 Jameis Winston,2026,QB,NYG,86,10
 Baker Mayfield,2026,QB,TB,84.9,8
 Germie Bernard,2026,WR,PIT,84.6,10
@@ -7076,7 +7077,6 @@ Jalen Hurts,2026,QB,PHI,80,5
 Kenny Gainwell,2026,RB,TB,79.8,11
 Lamar Jackson,2026,QB,BAL,79.1,5
 Samaje Perine,2026,RB,CIN,78.9,11
-Xavier Worthy,2026,WR,KC,78.6,11
 Kalif Raymond,2026,WR,CHI,78.1,11
 Ladd McConkey,2026,WR,LAC,78.1,8
 Adonai Mitchell,2026,WR,NYJ,77.9,8
@@ -7084,6 +7084,7 @@ J.J. McCarthy,2026,QB,NYG,77.9,7
 Rashod Bateman,2026,WR,BAL,77.3,12
 Tre Harris,2026,WR,LAC,77.3,10
 Keon Coleman,2026,WR,BUF,77.2,11
+Tyler Higbee,2026,TE,LA,77.1,11
 Kyle Monangai,2026,RB,CHI,77,6
 Jacory Croskey-Merritt,2026,RB,WAS,76.3,7
 Kayshon Boutte,2026,WR,HOU,74.9,10
@@ -7093,7 +7094,6 @@ Kyler Murray,2026,QB,MIN,73.6,6
 AJ Barner,2026,TE,SEA,73.3,11
 Saquon Barkley,2026,RB,PHI,72.9,9
 Jahan Dotson,2026,WR,ATL,72.6,10
-Tyler Higbee,2026,TE,LA,71.8,10
 Chris Godwin Jr.,2026,WR,TB,71.1,11
 Mack Hollins,2026,WR,NE,70.5,7
 Tommy Tremble,2026,TE,CAR,70,11
@@ -7116,6 +7116,7 @@ J.K. Dobbins,2026,RB,DEN,62.5,10
 Drew Lock,2026,QB,SEA,62.4,4
 Eli Raridon,2026,TE,NE,62,10
 Pat Bryant,2026,WR,DEN,61.9,7
+Konata Mumpfield,2026,WR,LA,61.5,11
 Kimani Vidal,2026,RB,LAC,61.5,10
 MarShawn Lloyd,2026,RB,GB,61.3,10
 Treylon Burks,2026,WR,WAS,59.8,9
@@ -7126,8 +7127,8 @@ Roman Wilson,2026,WR,PIT,56.8,7
 Ty Johnson,2026,RB,BUF,56.4,9
 Dohnte Meyers,2026,WR,CIN,56.3,11
 Chimere Dike,2026,WR,TEN,55.7,11
+Noah Gray,2026,TE,KC,55.5,12
 Kaelon Black,2026,RB,SF,55.4,11
-Konata Mumpfield,2026,WR,LA,55.2,10
 Tyler Huntley,2026,QB,BAL,54.7,5
 Jake Ferguson,2026,TE,DAL,54.6,8
 Jordan Addison,2026,WR,MIN,53.9,7
@@ -7141,7 +7142,6 @@ Quentin Johnston,2026,WR,LAC,52.6,10
 Kendrick Bourne,2026,WR,ARI,52.3,7
 Gunnar Helm,2026,TE,TEN,52.2,10
 Keaton Mitchell,2026,RB,LAC,52.1,10
-Noah Gray,2026,TE,KC,51.4,11
 Tez Johnson,2026,WR,TB,51.4,11
 Laquon Treadwell,2026,WR,IND,51.1,12
 Jordan Mason,2026,RB,MIN,51,7
@@ -7152,6 +7152,7 @@ Joe Milton III,2026,QB,PHI,50.2,3
 Brian Thomas Jr.,2026,WR,JAX,50.1,10
 Seth McGowan,2026,RB,IND,48.2,11
 Jordan Watkins,2026,WR,SF,48.2,6
+Colby Parkinson,2026,TE,LA,47.5,10
 Mike Washington Jr.,2026,RB,LV,47.4,12
 Jadarian Price,2026,RB,SEA,47.3,7
 Tank Dell,2026,WR,HOU,47.2,5
@@ -7171,7 +7172,6 @@ Cody White,2026,WR,LV,42.4,9
 Elijah Higgins,2026,TE,ARI,41.6,10
 Isaac TeSlaa,2026,WR,DET,41.5,10
 John Metchie III,2026,WR,CAR,41.2,10
-Colby Parkinson,2026,TE,LA,40.6,9
 Myles Price,2026,WR,MIN,40.1,11
 Savion Williams,2026,WR,GB,40.1,6
 KaVontae Turpin,2026,WR,DAL,39,9
@@ -7184,6 +7184,7 @@ Josh Cuevas,2026,TE,BAL,37.9,9
 Sione Vaki,2026,RB,DET,37.5,11
 Corey Kiner,2026,RB,NE,37.3,11
 George Holani,2026,RB,SEA,36.5,9
+Cyrus Allen,2026,WR,KC,36.4,10
 Chris Bell,2026,WR,MIA,36.4,10
 Jalen Nailor,2026,WR,LV,35.7,9
 Darnell Mooney,2026,WR,NYG,35.5,11
@@ -7194,7 +7195,6 @@ Devontez Walker,2026,WR,BAL,34.6,7
 Marcus Mariota,2026,QB,WAS,34.2,4
 TreVeyon Henderson,2026,RB,NE,33.8,6
 Dawson Knox,2026,TE,BUF,33.7,11
-Cyrus Allen,2026,WR,KC,32.9,9
 Jordyn Tyson,2026,WR,NO,32.8,4
 Kevin Coleman Jr.,2026,WR,MIA,32.5,10
 Nate Adkins,2026,TE,DEN,31.9,8
@@ -7232,6 +7232,7 @@ Zavion Thomas,2026,WR,CHI,24.1,10
 Tommy DeVito,2026,QB,NE,24,4
 Carson Wentz,2026,QB,MIN,23.9,4
 A.J. Brown,2026,WR,NE,23.8,4
+Tutu Atwell,2026,WR,LA,23.1,7
 Bryce Lance,2026,WR,NO,22.8,10
 Shedeur Sanders,2026,QB,CLE,22.8,4
 Raheim Sanders,2026,RB,CLE,22.7,6
@@ -7244,7 +7245,6 @@ Jalen Royals,2026,WR,KC,21.8,11
 Sam Roush,2026,TE,CHI,21.6,8
 Anthony Gould,2026,WR,IND,21.3,9
 Brycen Tremayne,2026,WR,CAR,21.2,11
-Tutu Atwell,2026,WR,LA,21,6
 Troy Franklin,2026,WR,DEN,20.6,10
 Jalen Tolbert,2026,WR,MIA,20.6,6
 Chris Brooks,2026,RB,GB,20.3,6
@@ -7286,11 +7286,11 @@ KeAndre Lambert-Smith,2026,WR,LAC,15.6,4
 Jonnu Smith,2026,TE,GB,15.4,4
 Chris Moore,2026,WR,BAL,15.3,4
 Tylan Wallace,2026,WR,CLE,15.2,6
-Andrew Armstrong,2026,WR,KC,14.9,7
+Andrew Armstrong,2026,WR,KC,14.9,8
+Xavier Smith,2026,WR,LA,14.8,6
 Blake Whiteheart,2026,TE,CLE,14.8,8
 CJ Donaldson,2026,RB,NO,14.8,7
 Ray Davis,2026,RB,BUF,14.7,10
-Xavier Smith,2026,WR,LA,14.5,5
 Salvon Ahmed,2026,RB,CHI,14.5,3
 Elijah Moore,2026,WR,PHI,14.4,4
 Lan Larison,2026,RB,NE,14,5
@@ -7340,6 +7340,7 @@ DJ Uiagalelei,2026,QB,LAC,8.7,2
 Connor Heyward,2026,RB,LV,8.6,11
 Charlie Jones,2026,WR,NYG,8.6,6
 Tim Patrick,2026,WR,NYJ,8.6,4
+Max Klare,2026,TE,LA,8.6,1
 Xavier Legette,2026,WR,CAR,8.4,3
 Reggie Virgil,2026,WR,ARI,8.4,3
 Anthony Tyus III,2026,RB,CAR,8.3,8
@@ -7347,7 +7348,7 @@ Eli Stowers,2026,TE,PHI,8.3,3
 Nick Muse,2026,TE,ATL,8.2,7
 Jelani Woods,2026,TE,NYJ,7.9,6
 Brandon Smith,2026,WR,PIT,7.9,3
-Jake Briningstool,2026,TE,KC,7.8,8
+Jake Briningstool,2026,TE,KC,7.8,9
 Tyler Conklin,2026,TE,DET,7.8,5
 John Bates,2026,TE,WAS,7.7,7
 Hayden Rucci,2026,TE,LAC,7.7,4
@@ -7401,7 +7402,7 @@ Quez Watkins,2026,WR,IND,3.6,2
 Jackson Hawes,2026,TE,BUF,3.5,6
 Jordan Whittington,2026,WR,LA,3.2,6
 Brevin Jordan,2026,TE,HOU,3.2,5
-CJ Daniels,2026,WR,LA,3.2,1
+CJ Daniels,2026,WR,LA,3.2,2
 Jaydn Ott,2026,RB,KC,3.1,4
 Reggie Gilliam,2026,RB,NE,3,2
 Cody Schrader,2026,RB,DEN,3,4
@@ -7538,13 +7539,13 @@ Seydou Traore,2026,TE,MIA,0,6
 Irvin Charles,2026,WR,SEA,0,5
 Blake Grupe,2026,K,LA,0,1
 Coleman Owen,2026,WR,GB,0,4
-Brandon McManus,2026,K,LA,0,5
+Brandon McManus,2026,K,LA,0,6
 Zane Gonzalez,2026,K,MIA,0,4
 David Sills,2026,WR,TB,0,2
 Kenny Yeboah,2026,TE,ARI,0,1
 Scott Matlock,2026,RB,LAC,0,2
 David Martin-Robinson,2026,TE,TEN,0,1
-Joshua Karty,2026,K,LA,0,4
+Joshua Karty,2026,K,LA,0,5
 Grant Calcaterra,2026,TE,PHI,0,1
 Jake Moody,2026,K,ATL,0,3
 Charlie Smyth,2026,K,NO,0,4
@@ -7552,13 +7553,14 @@ Jabari Small,2026,RB,DET,0,1
 Jordan Hudson,2026,WR,DAL,0,1
 Jalen Reagor,2026,WR,MIA,0,1
 Zaire Mitchell-Paden,2026,TE,CLE,0,2
-Brennan Presley,2026,WR,LA,0,1
+Brennan Presley,2026,WR,LA,0,2
 Jacob De Jesus,2026,WR,KC,0,1
 Tyrell Shavers,2026,WR,BUF,0,2
 Carter Runyon,2026,TE,LV,0,1
 Austin Trammell,2026,WR,JAX,0,1
 Spencer Rattler,2026,QB,NO,0,1
 Gage Larvadain,2026,WR,BAL,0,1
+Justin Tucker,2026,K,KC,0,1
 Tyrod Taylor,2026,QB,GB,-0.1,2
 Nick Mullens,2026,QB,JAX,-0.3,1
 Behren Morton,2026,QB,NE,-0.3,1
