@@ -1,9 +1,10 @@
 name: Weekly enrichment
 
+# Triggered externally (Tue + Fri ~15:00 UTC via cron-job.org -> GitHub API
+# workflow_dispatch). GitHub's built-in schedule was removed after the
+# Dec 1 2026 scheduled run was silently dropped (no run record created).
+# See docs/sot/weekly-refresh.md for the pinger setup + PAT it needs.
 on:
-  schedule:
-    - cron: '0 15 * * 2'
-    - cron: '0 15 * * 5'
   workflow_dispatch:
 
 permissions:

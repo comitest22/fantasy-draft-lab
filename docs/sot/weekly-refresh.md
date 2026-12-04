@@ -1,7 +1,7 @@
 ---
 title: Weekly enrichment refresh
 source: BLITZ app internals
-date: 2026-09-18
+date: 2026-12-01
 confidence: high
 kind: app
 tags: [app, enrichment, weekly, automation]
@@ -17,7 +17,9 @@ A job refreshes committed files under `data/enrichment/` so SOS, survivor, TD st
 ## How it runs
 
 - Local: `npm run enrichment:weekly` (`scripts/enrichment/weekly.ts`)
-- GitHub: `.github/workflows/weekly-enrichment.yml` — cron `0 15 * * 2` (Tuesday 11:00 ET during DST) and `0 15 * * 5` (Friday 11:00 ET after TNF), plus **Run workflow**. Commits `data/enrichment/**` if anything changed. Render deploys from git (`DATA_DIR=/opt/render/project/src/data`).
+- GitHub: `.github/workflows/weekly-enrichment.yml` — **external pinger only** (no built-in `schedule:`). The workflow exposes `workflow_dispatch` only; an external cron (cron-job.org) POSTs to the GitHub API at **Tuesday + Friday ~15:00 UTC** (11:00 ET during DST / 07:00 PT — same times as the old `0 15 * * 2` / `0 15 * * 5` crons) to start it. Commits `data/enrichment/**` if anything changed. Render deploys from git (`DATA_DIR=/opt/render/project/src/data`).
+- External pinger setup (one-time): create a fine-grained PAT for `comitest22/fantasy-draft-lab` with **Actions: read + write** (repo scope), then create two cron-job.org jobs — **Tue 15:00 UTC** and **Fri 15:00 UTC** — that `POST https://api.github.com/repos/comitest22/fantasy-draft-lab/actions/workflows/weekly-enrichment.yml/dispatches` with header `Authorization: Bearer <PAT>`, `Accept: application/vnd.github+json`, and body `{"ref":"main"}` (HTTP 204 = accepted; verify under Actions → Weekly enrichment). Manual fallback is unchanged: Actions → **Run workflow** on `main` or `npm run enrichment:weekly` locally.
+- Why not a second GitHub cron? Both entries share GitHub's best-effort scheduled-workflows service, so they'd drop/delay together (the Dec 1 schedule produced no run record at all). An external scheduler is a different failure domain; it also avoids paying for two Actions runs on Tuesdays when both crons fire.
 - Secrets on the repo: `POOLGENIUS_USERNAME`, `POOLGENIUS_PASSWORD`, plus `ESPN_S2` / `ESPN_SWID` (and optional `ESPN_LEAGUE_ID`) for weekly OPRK + week scoring — same as local `.env`. Do not commit credentials.
 
 Order inside the orchestrator:
