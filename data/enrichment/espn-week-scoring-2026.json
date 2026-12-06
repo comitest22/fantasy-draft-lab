@@ -3,23 +3,23 @@
   "scoringPeriodId": 13,
   "leagueId": 1735901,
   "teamId": 6,
-  "fetchedAt": "2026-12-04T22:14:28.924Z",
+  "fetchedAt": "2026-12-06T06:45:02.460Z",
   "players": [
     {
       "espnId": -16025,
-      "projectedPoints": 6.9,
+      "projectedPoints": 6.8,
       "lastWeekPoints": 16,
-      "percentOwned": 71.9
+      "percentOwned": 72.3
     },
     {
       "espnId": -16007,
       "projectedPoints": 7.6,
       "lastWeekPoints": 8,
-      "percentOwned": 93.1
+      "percentOwned": 93.5
     },
     {
       "espnId": 3046439,
-      "projectedPoints": 7.5,
+      "projectedPoints": 6.9,
       "lastWeekPoints": 8.8,
       "percentOwned": 47.8
     },
@@ -27,7 +27,7 @@
       "espnId": 3126486,
       "projectedPoints": 0,
       "lastWeekPoints": 16.9,
-      "percentOwned": 83.8
+      "percentOwned": 83.2
     },
     {
       "espnId": 4241389,
@@ -39,19 +39,19 @@
       "espnId": 4361741,
       "projectedPoints": 20.4,
       "lastWeekPoints": 0,
-      "percentOwned": 98.4
+      "percentOwned": 98.5
     },
     {
       "espnId": 4426385,
-      "projectedPoints": 15.8,
+      "projectedPoints": 16.1,
       "lastWeekPoints": 10,
-      "percentOwned": 86.6
+      "percentOwned": 87.4
     },
     {
       "espnId": 4427366,
       "projectedPoints": 0,
       "lastWeekPoints": 2.3,
-      "percentOwned": 94.4
+      "percentOwned": 94.3
     },
     {
       "espnId": 4567104,
@@ -67,25 +67,25 @@
     },
     {
       "espnId": 4688380,
-      "projectedPoints": 15.9,
+      "projectedPoints": 14.9,
       "lastWeekPoints": 24.4,
-      "percentOwned": 40.1
+      "percentOwned": 40.6
     },
     {
       "espnId": 4711533,
       "projectedPoints": 13.5,
       "lastWeekPoints": 18.3,
-      "percentOwned": 89
+      "percentOwned": 89.1
     },
     {
       "espnId": 4870795,
       "projectedPoints": 7.9,
       "lastWeekPoints": 16.1,
-      "percentOwned": 47.1
+      "percentOwned": 47.5
     },
     {
       "espnId": 4871023,
-      "projectedPoints": 13.3,
+      "projectedPoints": 12.8,
       "lastWeekPoints": 22.1,
       "percentOwned": 88
     }
