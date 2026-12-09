@@ -47,7 +47,7 @@ Abram Smith,ACTIVE
 Abu Daramy-Swaray,ACTIVE
 Aca'Cedric Ware,ACTIVE
 Ace Eley,ACTIVE
-Adam Butler,OUT
+Adam Butler,QUESTIONABLE
 Adam Choice,ACTIVE
 Adam Gotsis,ACTIVE
 Adam Humphries,ACTIVE
@@ -204,7 +204,7 @@ Amechi Uzodinma,ACTIVE
 Ameer Abdullah,ACTIVE
 Ameer Speed,ACTIVE
 Amen Ogbongbemiga,ACTIVE
-Amik Robertson,OUT
+Amik Robertson,QUESTIONABLE
 Amon-Ra St. Brown,ACTIVE
 Anders Carlson,ACTIVE
 Anderson Castle,ACTIVE
@@ -243,7 +243,7 @@ Andrew Parker Jr.,ACTIVE
 Andrew Peasley,ACTIVE
 Andrew Sendejo,ACTIVE
 Andrew Soroh,ACTIVE
-Andrew Van Ginkel,ACTIVE
+Andrew Van Ginkel,OUT
 Andrew Vollert,ACTIVE
 Andrew Whitaker,ACTIVE
 Andrew Wingard,INJURY_RESERVE
@@ -309,7 +309,7 @@ Antoine Bethea,ACTIVE
 Antoine Brooks Jr.,ACTIVE
 Antoine Green,ACTIVE
 Antoine Wesley,ACTIVE
-Antoine Winfield Jr.,OUT
+Antoine Winfield Jr.,QUESTIONABLE
 Antonio Brown,ACTIVE
 Antonio Callaway,ACTIVE
 Antonio Gibson,ACTIVE
@@ -372,7 +372,7 @@ Austin Edwards,ACTIVE
 Austin Ekeler,ACTIVE
 Austin Faoliu,ACTIVE
 Austin Fort,ACTIVE
-Austin Hooper,ACTIVE
+Austin Hooper,QUESTIONABLE
 Austin Johnson,ACTIVE
 Austin Jones,ACTIVE
 Austin Keys,ACTIVE
@@ -423,7 +423,7 @@ Bam Knight,OUT
 Bam Martin-Scott,ACTIVE
 Bangally Kamara,ACTIVE
 Barika Kpeenu,ACTIVE
-Barion Brown,ACTIVE
+Barion Brown,DOUBTFUL
 Barkevious Mingo,ACTIVE
 Baron Browning,ACTIVE
 Barrett Carter,ACTIVE
@@ -437,7 +437,7 @@ Beanie Bishop Jr.,INJURY_RESERVE
 Beau Allen,ACTIVE
 Beau Brade,ACTIVE
 Beau Brinkley,ACTIVE
-Beaux Collins,ACTIVE
+Beaux Collins,QUESTIONABLE
 Behren Morton,ACTIVE
 Bejour Wilson,ACTIVE
 Ben Banogu,ACTIVE
@@ -481,7 +481,7 @@ Benson Mayowa,ACTIVE
 Benton Whitley,ACTIVE
 Bernard Gooden,ACTIVE
 Bernhard Seikovits,ACTIVE
-Bhayshul Tuten,OUT
+Bhayshul Tuten,QUESTIONABLE
 Big Kat Bryant,ACTIVE
 Bijan Robinson,ACTIVE
 Bilal Nichols,QUESTIONABLE
@@ -489,7 +489,7 @@ Bilal Powell,ACTIVE
 Bilhal Kone,INJURY_RESERVE
 Bill Murray,INJURY_RESERVE
 Bill Norton,ACTIVE
-Billy Bowman Jr.,OUT
+Billy Bowman Jr.,QUESTIONABLE
 Billy Brown,ACTIVE
 Billy Kilmer,ACTIVE
 Billy Price,ACTIVE
@@ -507,7 +507,7 @@ Blaine Gabbert,ACTIVE
 Blair Walsh,ACTIVE
 Blake Bell,ACTIVE
 Blake Bortles,ACTIVE
-Blake Cashman,OUT
+Blake Cashman,QUESTIONABLE
 Blake Corum,ACTIVE
 Blake Cotton,QUESTIONABLE
 Blake Countess,ACTIVE
@@ -536,7 +536,7 @@ Bobby Holly,ACTIVE
 Bobby Jamison-Travis,ACTIVE
 Bobby Massie,ACTIVE
 Bobby McCain,ACTIVE
-Bobby Okereke,QUESTIONABLE
+Bobby Okereke,ACTIVE
 Bobby Price,ACTIVE
 Bobby Wagner,ACTIVE
 Boogie Basham,ACTIVE
@@ -554,7 +554,7 @@ Braden Smith,ACTIVE
 Bradlee Anae,ACTIVE
 Bradley Chubb,ACTIVE
 Bradley McDougald,ACTIVE
-Bradley Pinion,OUT
+Bradley Pinion,INJURY_RESERVE
 Bradley Roby,ACTIVE
 Bradley Sowell,ACTIVE
 Brady Boyd,ACTIVE
@@ -572,7 +572,7 @@ Branden Jackson,ACTIVE
 Brandin Bryant,ACTIVE
 Brandin Cooks,ACTIVE
 Brandin Dandridge,ACTIVE
-Brandin Echols,OUT
+Brandin Echols,QUESTIONABLE
 Brandon Aiyuk,ACTIVE
 Brandon Allen,ACTIVE
 Brandon Aubrey,ACTIVE
@@ -647,7 +647,7 @@ Brent Austin,ACTIVE
 Brent Qvale,ACTIVE
 Brent Urban,ACTIVE
 Brenton Cox Jr.,ACTIVE
-Brenton Strange,OUT
+Brenton Strange,QUESTIONABLE
 Breon Borders,ACTIVE
 Breshad Perriman,ACTIVE
 Brett Gabbert,ACTIVE
@@ -663,7 +663,7 @@ Brevin Jordan,ACTIVE
 Brevyn Spann-Ford,ACTIVE
 Brian Allen,ACTIVE
 Brian Asamoah II,ACTIVE
-Brian Branch,QUESTIONABLE
+Brian Branch,ACTIVE
 Brian Burns,INJURY_RESERVE
 Brian Cobbs,ACTIVE
 Brian Cole,ACTIVE
@@ -687,7 +687,7 @@ British Brooks,INJURY_RESERVE
 Brittain Brown,INJURY_RESERVE
 Britton Colquitt,ACTIVE
 Broc Rutter,ACTIVE
-Brock Bowers,OUT
+Brock Bowers,QUESTIONABLE
 Brock Lampe,ACTIVE
 Brock Martin,ACTIVE
 Brock Miller,ACTIVE
@@ -785,7 +785,7 @@ C.J. Ravenell,ACTIVE
 C.J. Saunders,ACTIVE
 C.J. Stroud,ACTIVE
 C.J. Uzomah,ACTIVE
-C.J. West,ACTIVE
+C.J. West,OUT
 Cade Brewer,ACTIVE
 Cade Denhoff,ACTIVE
 Cade Johnson,ACTIVE
@@ -822,7 +822,7 @@ Caleb Sampson,ACTIVE
 Caleb Sanders,ACTIVE
 Caleb Scott,ACTIVE
 Caleb Shudak,ACTIVE
-Caleb Williams,ACTIVE
+Caleb Williams,QUESTIONABLE
 Caleb Wilson,ACTIVE
 Calen Bullock,ACTIVE
 Calijah Kancey,ACTIVE
@@ -858,7 +858,7 @@ Cam Rice,ACTIVE
 Cam Riley,ACTIVE
 Cam Robinson,ACTIVE
 Cam Sims,ACTIVE
-Cam Skattebo,OUT
+Cam Skattebo,QUESTIONABLE
 Cam Smith,ACTIVE
 Cam Sutton,ACTIVE
 Cam Taylor-Britt,ACTIVE
@@ -888,7 +888,7 @@ Cameron Ross,ACTIVE
 Cameron Sample,ACTIVE
 Cameron Scarlett,ACTIVE
 Cameron Sutton,ACTIVE
-Cameron Thomas,QUESTIONABLE
+Cameron Thomas,ACTIVE
 Cameron Tom,ACTIVE
 Cameron Young,ACTIVE
 Camerun Peoples,ACTIVE
@@ -910,16 +910,16 @@ Carlos Davis,ACTIVE
 Carlos Dunlap,ACTIVE
 Carlos Washington Jr.,ACTIVE
 Carlos Watkins,ACTIVE
-Carlton Davis III,OUT
+Carlton Davis III,QUESTIONABLE
 Carlton Johnson,ACTIVE
-Carnell Tate,QUESTIONABLE
+Carnell Tate,ACTIVE
 Carrington Valentine,ACTIVE
 Carsen Ryan,ACTIVE
 Carson Beck,OUT
 Carson Bruener,ACTIVE
 Carson Meier,ACTIVE
-Carson Schwesinger,ACTIVE
-Carson Steele,QUESTIONABLE
+Carson Schwesinger,INJURY_RESERVE
+Carson Steele,ACTIVE
 Carson Strong,ACTIVE
 Carson Taylor,ACTIVE
 Carson Tinker,ACTIVE
@@ -956,7 +956,7 @@ Cedrick Lang,ACTIVE
 Cedrick Lattimore,ACTIVE
 Cedrick Wilson,ACTIVE
 Cedrick Wilson Jr.,QUESTIONABLE
-CeeDee Lamb,ACTIVE
+CeeDee Lamb,QUESTIONABLE
 Cephus Johnson III,ACTIVE
 Ceyair Wright,ACTIVE
 Chad Beebe,ACTIVE
@@ -1006,7 +1006,7 @@ Charlie Taumoepeau,ACTIVE
 Charlie Thomas III,ACTIVE
 Charlie Woerner,ACTIVE
 Charone Peake,ACTIVE
-Charvarius Ward,OUT
+Charvarius Ward,QUESTIONABLE
 Chase Allen,ACTIVE
 Chase Brown,ACTIVE
 Chase Claypool,ACTIVE
@@ -1112,8 +1112,8 @@ Christen Miller,INJURY_RESERVE
 Christian Albright,ACTIVE
 Christian Allen,ACTIVE
 Christian Angulo,ACTIVE
-Christian Barmore,OUT
-Christian Benford,QUESTIONABLE
+Christian Barmore,QUESTIONABLE
+Christian Benford,ACTIVE
 Christian Blake,ACTIVE
 Christian Braswell,ACTIVE
 Christian Covington,ACTIVE
@@ -1141,7 +1141,7 @@ Christian Sims,ACTIVE
 Christian Trahan,ACTIVE
 Christian Uphoff,ACTIVE
 Christian Wade,ACTIVE
-Christian Watson,QUESTIONABLE
+Christian Watson,ACTIVE
 Christian Wilkins,QUESTIONABLE
 Christian Williams,ACTIVE
 Christian Young,ACTIVE
@@ -1162,7 +1162,7 @@ CJ Allen,ACTIVE
 CJ Brewer,ACTIVE
 CJ Daniels,ACTIVE
 CJ Dippre,ACTIVE
-CJ Donaldson,ACTIVE
+CJ Donaldson,QUESTIONABLE
 CJ Marable,ACTIVE
 CJ Nunnally IV,ACTIVE
 CJ Okoye,ACTIVE
@@ -1249,7 +1249,7 @@ Colson Yankoff,ACTIVE
 Colston Loveland,OUT
 Colt McCoy,ACTIVE
 Colton Dowell,ACTIVE
-Colton Hood,ACTIVE
+Colton Hood,QUESTIONABLE
 Colton Jumper,ACTIVE
 Connor Bazelak,ACTIVE
 Connor Cook,ACTIVE
@@ -1369,7 +1369,7 @@ Daeshon Hall,ACTIVE
 Daewood Davis,ACTIVE
 Dai'Jean Dixon,ACTIVE
 Daijahn Anthony,ACTIVE
-Daiyan Henley,OUT
+Daiyan Henley,QUESTIONABLE
 Dak Prescott,ACTIVE
 Dakota Allen,ACTIVE
 Dakota Dozier,ACTIVE
@@ -1377,7 +1377,7 @@ Dalen Cambre,ACTIVE
 Dalevon Campbell,INJURY_RESERVE
 Dallas Daniels,ACTIVE
 Dallas Gant,ACTIVE
-Dallas Goedert,OUT
+Dallas Goedert,QUESTIONABLE
 Dallas Turner,ACTIVE
 Dallen Bentley,ACTIVE
 Dallin Holker,ACTIVE
@@ -1459,7 +1459,7 @@ Daniel Thomas,ACTIVE
 Daniel Whelan,ACTIVE
 Daniel Williams,ACTIVE
 Daniel Wise,ACTIVE
-Danielle Hunter,OUT
+Danielle Hunter,QUESTIONABLE
 Danny Amendola,ACTIVE
 Danny Davis,ACTIVE
 Danny Etling,ACTIVE
@@ -1522,7 +1522,7 @@ Darrell Baker Jr.,ACTIVE
 Darrell Daniels,ACTIVE
 Darrell Henderson Jr.,ACTIVE
 Darrell Jackson Jr.,ACTIVE
-Darrell Luter Jr.,OUT
+Darrell Luter Jr.,QUESTIONABLE
 Darrell Stewart Jr.,ACTIVE
 Darrell Taylor,ACTIVE
 Darren Evans,ACTIVE
@@ -1536,7 +1536,7 @@ Darrion Daniels,ACTIVE
 Darrius Shepherd,ACTIVE
 Darron Lee,ACTIVE
 Darryl Johnson,ACTIVE
-Darryl Peterson III,OUT
+Darryl Peterson III,ACTIVE
 Darryl Roberts,ACTIVE
 Darrynton Evans,ACTIVE
 Darvin Kidsy,ACTIVE
@@ -1576,10 +1576,10 @@ David Mayo,ACTIVE
 David Moa,ACTIVE
 David Montgomery,ACTIVE
 David Moore,ACTIVE
-David Njoku,QUESTIONABLE
+David Njoku,ACTIVE
 David Ojabo,ACTIVE
 David Olajiga,ACTIVE
-David Onyemata,INJURY_RESERVE
+David Onyemata,ACTIVE
 David Parry,ACTIVE
 David Perales,ACTIVE
 David Reese,ACTIVE
@@ -1670,9 +1670,9 @@ Dee Ford,ACTIVE
 Dee Virgin,ACTIVE
 Dee Williams,ACTIVE
 Dee Winters,ACTIVE
-Deebo Samuel Sr.,OUT
+Deebo Samuel Sr.,QUESTIONABLE
 DeeJay Dallas,ACTIVE
-DeForest Buckner,QUESTIONABLE
+DeForest Buckner,ACTIVE
 Deion Burks,ACTIVE
 Deion Hankins,ACTIVE
 Deion Jennings,ACTIVE
@@ -1689,13 +1689,13 @@ Delonte Hood,ACTIVE
 Delrick Abrams,ACTIVE
 Demani Richardson,ACTIVE
 Demar Dotson,ACTIVE
-DeMarcco Hellams,QUESTIONABLE
+DeMarcco Hellams,ACTIVE
 Demarcus Christmas,ACTIVE
 DeMarcus Lawrence,ACTIVE
 Demarcus Robinson,ACTIVE
 DeMarcus Walker,ACTIVE
 Demario Davis,ACTIVE
-DeMario Douglas,ACTIVE
+DeMario Douglas,QUESTIONABLE
 DeMarkus Acy,ACTIVE
 DeMarquis Gates,ACTIVE
 DeMarvin Leal,ACTIVE
@@ -1706,7 +1706,7 @@ Demetric Felton,ACTIVE
 Demetris Robertson,ACTIVE
 Demetrius Flannigan-Fowles,QUESTIONABLE
 Demetrius Harris,ACTIVE
-Demetrius Knight Jr.,OUT
+Demetrius Knight Jr.,QUESTIONABLE
 Demetrius Taylor,ACTIVE
 DeMichael Harris,ACTIVE
 Demond Claiborne,INJURY_RESERVE
@@ -1717,7 +1717,7 @@ Denico Autry,ACTIVE
 Dennis Gardeck,ACTIVE
 Dennis Houston,INJURY_RESERVE
 Dennis Kelly,ACTIVE
-Denzel Boston,QUESTIONABLE
+Denzel Boston,ACTIVE
 Denzel Burke,ACTIVE
 Denzel Daxon,ACTIVE
 Denzel Mims,ACTIVE
@@ -1735,11 +1735,11 @@ Deone Walker,ACTIVE
 Deontae Lawson,ACTIVE
 Deontai Williams,ACTIVE
 Deontay Burnett,ACTIVE
-Deonte Banks,QUESTIONABLE
+Deonte Banks,ACTIVE
 Deonte Harty,ACTIVE
 Deontez Alexander,ACTIVE
 Dequan Jackson,ACTIVE
-Derek Barnett,OUT
+Derek Barnett,QUESTIONABLE
 Derek Carrier,ACTIVE
 Derek Parish,ACTIVE
 Derek Rivers,ACTIVE
@@ -1751,7 +1751,7 @@ Derek Wright,ACTIVE
 Derick Hall,ACTIVE
 Derick Roberson,ACTIVE
 Derion Kendrick,ACTIVE
-Derius Davis,OUT
+Derius Davis,QUESTIONABLE
 Derrek Pitts,ACTIVE
 Derrek Thomas,ACTIVE
 Derrek Tuszka,ACTIVE
@@ -1783,7 +1783,7 @@ DeShon Elliott,INJURY_RESERVE
 DeShon Singleton,ACTIVE
 DeShon Williams,ACTIVE
 DeShone Kizer,ACTIVE
-Desjuan Johnson,OUT
+Desjuan Johnson,ACTIVE
 Deslin Alexandre,ACTIVE
 Desmond Evans,ACTIVE
 Desmond Igbinosun,ACTIVE
@@ -1841,7 +1841,7 @@ Devon Williams,ACTIVE
 Devon Witherspoon,ACTIVE
 Devonnsha Maxwell,ACTIVE
 Devonta Freeman,ACTIVE
-DeVonta Smith,QUESTIONABLE
+DeVonta Smith,ACTIVE
 Devontae Booker,ACTIVE
 DeVonte Dedmon,ACTIVE
 Devonte O'Malley,ACTIVE
@@ -1903,7 +1903,7 @@ DJ Thomas-Jones,ACTIVE
 DJ Turner,QUESTIONABLE
 DJ Turner II,ACTIVE
 DJ Uiagalelei,ACTIVE
-DJ Wonnum,QUESTIONABLE
+DJ Wonnum,ACTIVE
 DK Kaufman,ACTIVE
 DK Metcalf,ACTIVE
 Dohnte Meyers,ACTIVE
@@ -2088,7 +2088,7 @@ Efton Chism III,ACTIVE
 EJ Horton Jr.,ACTIVE
 EJ Smith,ACTIVE
 Ekow Boye-Doe,ACTIVE
-Eku Leota,QUESTIONABLE
+Eku Leota,OUT
 Elandon Roberts,ACTIVE
 Eli Ankou,ACTIVE
 Eli Apple,ACTIVE
@@ -2108,7 +2108,7 @@ Elic Ayomanor,ACTIVE
 Elijah Arroyo,INJURY_RESERVE
 Elijah Benton,ACTIVE
 Elijah Campbell,ACTIVE
-Elijah Chatman,QUESTIONABLE
+Elijah Chatman,ACTIVE
 Elijah Collins,ACTIVE
 Elijah Cooks,ACTIVE
 Elijah Culp,ACTIVE
@@ -2162,7 +2162,7 @@ Emmanuel Smith,ACTIVE
 Emmett Johnson,ACTIVE
 Emory Jones,ACTIVE
 Eni Falayi,ACTIVE
-Ennis Rakestraw Jr.,OUT
+Ennis Rakestraw Jr.,QUESTIONABLE
 Eno Benjamin,ACTIVE
 Ephesians Prysock,ACTIVE
 Equanimeous St. Brown,ACTIVE
@@ -2209,7 +2209,7 @@ Ethan Bonner,ACTIVE
 Ethan Burke,ACTIVE
 Ethan Conner,ACTIVE
 Ethan Downs,INJURY_RESERVE
-Ethan Evans,QUESTIONABLE
+Ethan Evans,INJURY_RESERVE
 Ethan Fernea,ACTIVE
 Ethan Garbers,ACTIVE
 Ethan Hurkett,ACTIVE
@@ -2240,7 +2240,7 @@ Fadil Diggs,ACTIVE
 Faion Hicks,ACTIVE
 Farrod Green,ACTIVE
 Fatorma Mulbah,ACTIVE
-Feleipe Franks,QUESTIONABLE
+Feleipe Franks,ACTIVE
 Felix Anudike-Uzomah,ACTIVE
 Felix Harper,ACTIVE
 Felton Davis III,ACTIVE
@@ -2298,7 +2298,7 @@ Garrett Griffin,ACTIVE
 Garrett Groshek,ACTIVE
 Garrett Marino,ACTIVE
 Garrett Nelson,ACTIVE
-Garrett Nussmeier,OUT
+Garrett Nussmeier,ACTIVE
 Garrett Taylor,ACTIVE
 Garrett Walston,ACTIVE
 Garrett Williams,ACTIVE
@@ -2385,7 +2385,7 @@ Greg Mancz,ACTIVE
 Greg Newsome II,INJURY_RESERVE
 Greg Roberts,ACTIVE
 Greg Robinson,ACTIVE
-Greg Rousseau,ACTIVE
+Greg Rousseau,QUESTIONABLE
 Greg Senat,ACTIVE
 Greg Stroman Jr.,ACTIVE
 Greg Van Roten,ACTIVE
@@ -2416,7 +2416,7 @@ Harold Landry III,OUT
 Harold Perkins,ACTIVE
 Harold Perkins Jr.,ACTIVE
 Harrison Bryant,ACTIVE
-Harrison Butker,OUT
+Harrison Butker,ACTIVE
 Harrison Hand,ACTIVE
 Harrison Mevis,ACTIVE
 Harrison Phillips,ACTIVE
@@ -2478,7 +2478,7 @@ Ibraheim Campbell,ACTIVE
 Ife Adeyi,ACTIVE
 Ifeadi Odenigbo,ACTIVE
 Ifeatu Melifonwu,ACTIVE
-Ihmir Smith-Marsette,QUESTIONABLE
+Ihmir Smith-Marsette,ACTIVE
 Ike Boettger,ACTIVE
 Ike Brown,ACTIVE
 Ikenna Enechukwu,ACTIVE
@@ -2531,7 +2531,7 @@ Isaiah Oliver,ACTIVE
 Isaiah Pola-Mao,ACTIVE
 Isaiah Pryor,ACTIVE
 Isaiah Raikes,ACTIVE
-Isaiah Rodgers,OUT
+Isaiah Rodgers,QUESTIONABLE
 Isaiah Simmons,INJURY_RESERVE
 Isaiah Smith,ACTIVE
 Isaiah Spiller,ACTIVE
@@ -2633,7 +2633,7 @@ Jack Plummer,ACTIVE
 Jack Podlesny,ACTIVE
 Jack Pyburn,ACTIVE
 Jack Sanborn,ACTIVE
-Jack Sawyer,OUT
+Jack Sawyer,QUESTIONABLE
 Jack Sorenson,ACTIVE
 Jack Stoll,ACTIVE
 Jack Stonehouse,ACTIVE
@@ -2704,7 +2704,7 @@ Jaelen Gill,ACTIVE
 Jaelon Darden,ACTIVE
 Jah Joyner,ACTIVE
 Jahad Thomas,ACTIVE
-Jahan Dotson,OUT
+Jahan Dotson,QUESTIONABLE
 Jahdae Barron,ACTIVE
 Jahdae Walker,ACTIVE
 Jaheim Bell,ACTIVE
@@ -2714,7 +2714,7 @@ Jahlani Tavai,ACTIVE
 Jahleel Addae,ACTIVE
 Jahmal Banks,ACTIVE
 Jahmeer Carter,ACTIVE
-Jahmyr Gibbs,ACTIVE
+Jahmyr Gibbs,QUESTIONABLE
 Jahquez Robinson,INJURY_RESERVE
 Jahvaree Ritzie,ACTIVE
 Jai'Onte' McMillan,ACTIVE
@@ -2744,7 +2744,7 @@ Jake Funk,ACTIVE
 Jake Gervase,ACTIVE
 Jake Golday,ACTIVE
 Jake Haener,ACTIVE
-Jake Hansen,OUT
+Jake Hansen,QUESTIONABLE
 Jake Hausmann,ACTIVE
 Jake Herslow,ACTIVE
 Jake Hummel,INJURY_RESERVE
@@ -2790,8 +2790,8 @@ Jalen Julius,ACTIVE
 Jalen Kimber,ACTIVE
 Jalen Logan-Redding,ACTIVE
 Jalen McCleskey,ACTIVE
-Jalen McLeod,ACTIVE
-Jalen McMillan,QUESTIONABLE
+Jalen McLeod,QUESTIONABLE
+Jalen McMillan,ACTIVE
 Jalen McMurray,ACTIVE
 Jalen Mills,ACTIVE
 Jalen Milroe,ACTIVE
@@ -2931,7 +2931,7 @@ Jared Scott,ACTIVE
 Jared Smart,ACTIVE
 Jared Veldheer,ACTIVE
 Jared Verse,ACTIVE
-Jared Wayne,OUT
+Jared Wayne,QUESTIONABLE
 Jared Wiley,INJURY_RESERVE
 Jaren Hall,ACTIVE
 Jaren Kanak,INJURY_RESERVE
@@ -2942,7 +2942,7 @@ Jarod Washington,ACTIVE
 Jaron Brown,ACTIVE
 Jarquez Hunter,ACTIVE
 Jarrad Davis,ACTIVE
-Jarran Reed,OUT
+Jarran Reed,QUESTIONABLE
 Jarren Williams,ACTIVE
 Jarrett Guarantano,ACTIVE
 Jarrett Stidham,ACTIVE
@@ -2986,7 +2986,7 @@ Javien Elliott,ACTIVE
 Javin White,ACTIVE
 Javin Wright,ACTIVE
 Javon Baker,ACTIVE
-Javon Bullard,QUESTIONABLE
+Javon Bullard,ACTIVE
 Javon Hagan,ACTIVE
 Javon Hargrave,INJURY_RESERVE
 Javon Kinlaw,INJURY_RESERVE
@@ -2996,7 +2996,7 @@ Javon Solomon,ACTIVE
 Javon Wims,ACTIVE
 JaVonta Payton,ACTIVE
 Javontae Jean-Baptiste,INJURY_RESERVE
-Javonte Williams,ACTIVE
+Javonte Williams,QUESTIONABLE
 Javorius Allen,ACTIVE
 Jawhar Jordan,OUT
 Jaxon Janke,ACTIVE
@@ -3012,7 +3012,7 @@ Jay Ward,ACTIVE
 Jay-Tee Tiuli,ACTIVE
 Jay'viar Suggs,ACTIVE
 Jaycee Horn,INJURY_RESERVE
-Jayden Daniels,ACTIVE
+Jayden Daniels,QUESTIONABLE
 Jayden Higgins,INJURY_RESERVE
 Jayden Loving,ACTIVE
 Jayden Peevy,ACTIVE
@@ -3046,7 +3046,7 @@ Jaylin Noel,INJURY_RESERVE
 Jaylin Simpson,ACTIVE
 Jaylin Smith,ACTIVE
 Jaylin Williams,ACTIVE
-Jaylinn Hawkins,OUT
+Jaylinn Hawkins,QUESTIONABLE
 Jaylon Allen,ACTIVE
 Jaylon Carlies,INJURY_RESERVE
 Jaylon Guilbeau,ACTIVE
@@ -3110,7 +3110,7 @@ Jeremiah McClendon,ACTIVE
 Jeremiah Moon,ACTIVE
 Jeremiah Owusu-Koramoah,OUT
 Jeremiah Pharms Jr.,ACTIVE
-Jeremiah Trotter Jr.,ACTIVE
+Jeremiah Trotter Jr.,QUESTIONABLE
 Jeremiah Valoaga,ACTIVE
 Jeremiah Walker,ACTIVE
 Jeremiah Webb,QUESTIONABLE
@@ -3156,7 +3156,7 @@ Jerron Cage,ACTIVE
 Jerry Hughes,ACTIVE
 Jerry Jacobs,ACTIVE
 Jerry Jeudy,ACTIVE
-Jerry Tillery,OUT
+Jerry Tillery,QUESTIONABLE
 Jerry Wilson,QUESTIONABLE
 Jeshaun Jones,ACTIVE
 Jesper Horsted,ACTIVE
@@ -3191,7 +3191,7 @@ JJ Howland,ACTIVE
 JJ Jansen,ACTIVE
 JJ Laap,ACTIVE
 JJ Molson,ACTIVE
-JJ Pegues,OUT
+JJ Pegues,QUESTIONABLE
 JJ Roberts,ACTIVE
 JK Scott,ACTIVE
 JL Skinner,ACTIVE
@@ -3199,7 +3199,7 @@ Joaquin Davis,ACTIVE
 Jody Fortson,ACTIVE
 Joe Andreessen,ACTIVE
 Joe Bachie,ACTIVE
-Joe Burrow,QUESTIONABLE
+Joe Burrow,ACTIVE
 Joe Cardona,ACTIVE
 Joe Dahl,ACTIVE
 Joe Doyle,ACTIVE
@@ -3212,7 +3212,7 @@ Joe Haeg,ACTIVE
 Joe Jackson,ACTIVE
 Joe Jones,ACTIVE
 Joe Milton III,ACTIVE
-Joe Mixon,QUESTIONABLE
+Joe Mixon,ACTIVE
 Joe Ostman,ACTIVE
 Joe Royer,OUT
 Joe Schobert,ACTIVE
@@ -3332,7 +3332,7 @@ Jonathan Garvin,QUESTIONABLE
 Jonathan Greenard,ACTIVE
 Jonathan Harris,ACTIVE
 Jonathan Hilliman,ACTIVE
-Jonathan Jones,OUT
+Jonathan Jones,QUESTIONABLE
 Jonathan Kim,ACTIVE
 Jonathan Kongbo,ACTIVE
 Jonathan Ledbetter,ACTIVE
@@ -3346,11 +3346,11 @@ Jonathan Williams,ACTIVE
 Jonathan Wynn,ACTIVE
 Jonathon Brooks,ACTIVE
 Jonathon Cooper,ACTIVE
-Jonnu Smith,QUESTIONABLE
+Jonnu Smith,ACTIVE
 Jonotthan Harrison,ACTIVE
 Jontre Kirklin,ACTIVE
 Jontrey Hunter,ACTIVE
-Jordan Addison,QUESTIONABLE
+Jordan Addison,ACTIVE
 Jordan Akins,ACTIVE
 Jordan Battle,ACTIVE
 Jordan Berry,ACTIVE
@@ -3451,7 +3451,7 @@ Josh Avery,ACTIVE
 Josh Babicz,ACTIVE
 Josh Bellamy,ACTIVE
 Josh Black,ACTIVE
-Josh Blackwell,ACTIVE
+Josh Blackwell,QUESTIONABLE
 Josh Brown,ACTIVE
 Josh Butler,ACTIVE
 Josh Bynes,ACTIVE
@@ -3468,12 +3468,12 @@ Josh Gordon,ACTIVE
 Josh Hammond,ACTIVE
 Josh Harris,ACTIVE
 Josh Harvey-Clemons,ACTIVE
-Josh Hayes,INJURY_RESERVE
+Josh Hayes,ACTIVE
 Josh Hines-Allen,ACTIVE
 Josh Hokit,ACTIVE
 Josh Imatorbhebhe,ACTIVE
 Josh Jackson,ACTIVE
-Josh Jacobs,QUESTIONABLE
+Josh Jacobs,ACTIVE
 Josh Jobe,ACTIVE
 Josh Johnson,ACTIVE
 Josh Jones,ACTIVE
@@ -3593,7 +3593,7 @@ Justin Hall,ACTIVE
 Justin Hamilton,ACTIVE
 Justin Hardee Sr.,QUESTIONABLE
 Justin Hardy,ACTIVE
-Justin Herbert,QUESTIONABLE
+Justin Herbert,ACTIVE
 Justin Hilliard,ACTIVE
 Justin Hollins,QUESTIONABLE
 Justin Houston,ACTIVE
@@ -3721,7 +3721,7 @@ Kawann Short,ACTIVE
 Kay'Ron Lynch-Adams,ACTIVE
 Kayden McDonald,ACTIVE
 Kaylon Geiger,ACTIVE
-Kayshon Boutte,OUT
+Kayshon Boutte,QUESTIONABLE
 Kaytron Allen,ACTIVE
 Kayvon Thibodeaux,ACTIVE
 Kayvon Webster,ACTIVE
@@ -3758,7 +3758,7 @@ Keion White,ACTIVE
 Keionta Davis,ACTIVE
 Keionte Scott,ACTIVE
 Keir Thomas II,QUESTIONABLE
-Keisean Nixon,QUESTIONABLE
+Keisean Nixon,ACTIVE
 Keishawn Bierria,ACTIVE
 Keith Abney,ACTIVE
 Keith Abney II,ACTIVE
@@ -3932,7 +3932,7 @@ Khordae Sydnor,ACTIVE
 Khristian Boyd,ACTIVE
 Khyiris Tonga,ACTIVE
 Kiko Mauigoa,INJURY_RESERVE
-Kimani Vidal,OUT
+Kimani Vidal,DOUBTFUL
 Kindle Vildor,ACTIVE
 Kingsley Enagbare,ACTIVE
 Kingsley Jonathan,INJURY_RESERVE
@@ -4032,7 +4032,7 @@ Kylin Hill,ACTIVE
 Kyon Barrs,ACTIVE
 Kyonte Hamilton,ACTIVE
 Kyre Duplessis,ACTIVE
-Kyren Williams,ACTIVE
+Kyren Williams,QUESTIONABLE
 Kyrese Rowan,ACTIVE
 Kyric McGowan,ACTIVE
 Kyron Brown,ACTIVE
@@ -4100,7 +4100,7 @@ Lardarius Webb,ACTIVE
 Lardarius Webb Jr.,ACTIVE
 Laremy Tunsil,INJURY_RESERVE
 LaRoy Reynolds,ACTIVE
-Larrell Murchison,OUT
+Larrell Murchison,ACTIVE
 Larry Brooks,ACTIVE
 Larry Fitzgerald,ACTIVE
 Larry Ogunjobi,ACTIVE
@@ -4199,17 +4199,17 @@ Lou Hedley,ACTIVE
 Louis Hansen,ACTIVE
 Louis Moore,ACTIVE
 Louis Rees-Zammit,ACTIVE
-LT Overton,OUT
+LT Overton,INJURY_RESERVE
 Lucas Havrisik,ACTIVE
 Lucas Krull,ACTIVE
-Lucas Patrick,QUESTIONABLE
+Lucas Patrick,ACTIVE
 Lucas Scott,ACTIVE
 Lucky Jackson,ACTIVE
 Luiji Vilain,ACTIVE
 Luis Perez,ACTIVE
 Lujuan Winningham,ACTIVE
 Lukas Denis,ACTIVE
-Lukas Van Ness,QUESTIONABLE
+Lukas Van Ness,ACTIVE
 Luke Altmyer,ACTIVE
 Luke Benson,ACTIVE
 Luke Deal,QUESTIONABLE
@@ -4220,7 +4220,7 @@ Luke Gifford,ACTIVE
 Luke Grimm,ACTIVE
 Luke Lachey,ACTIVE
 Luke Masterson,ACTIVE
-Luke McCaffrey,OUT
+Luke McCaffrey,QUESTIONABLE
 Luke Musgrave,OUT
 Luke Rhodes,ACTIVE
 Luke Schoonmaker,ACTIVE
@@ -4239,7 +4239,7 @@ Maalik Hall,ACTIVE
 Maason Smith,ACTIVE
 Mac Dalena,ACTIVE
 Mac Hippenhammer,ACTIVE
-Mac Jones,QUESTIONABLE
+Mac Jones,ACTIVE
 Mac McCain III,ACTIVE
 Mac McWilliams,ACTIVE
 Mack Hollins,ACTIVE
@@ -4256,9 +4256,9 @@ Makai Polk,ACTIVE
 Makari Paige,ACTIVE
 Makinton Dorleant,ACTIVE
 Malachi Carter,ACTIVE
-Malachi Corley,OUT
+Malachi Corley,QUESTIONABLE
 Malachi Fields,ACTIVE
-Malachi Lawrence,INJURY_RESERVE
+Malachi Lawrence,ACTIVE
 Malachi Moore,ACTIVE
 Malakai Williams,ACTIVE
 Malaki Starks,ACTIVE
@@ -4296,8 +4296,8 @@ Malik Knowles,ACTIVE
 Malik McClain,ACTIVE
 Malik McDowell,ACTIVE
 Malik Muhammad II,ACTIVE
-Malik Mustapha,ACTIVE
-Malik Nabers,QUESTIONABLE
+Malik Mustapha,INJURY_RESERVE
+Malik Nabers,ACTIVE
 Malik Reed,ACTIVE
 Malik Rutherford,ACTIVE
 Malik Spencer,ACTIVE
@@ -4331,7 +4331,7 @@ Marcus Banks,ACTIVE
 Marcus Baugh,ACTIVE
 Marcus Cannon,ACTIVE
 Marcus Davenport,ACTIVE
-Marcus Epps,OUT
+Marcus Epps,QUESTIONABLE
 Marcus Gilchrist,ACTIVE
 Marcus Green,ACTIVE
 Marcus Harris,ACTIVE
@@ -4427,7 +4427,7 @@ Martrell Spaight,ACTIVE
 Marvell Tell III,ACTIVE
 Marvelle Ross,ACTIVE
 Marvin Hall,ACTIVE
-Marvin Harrison Jr.,QUESTIONABLE
+Marvin Harrison Jr.,ACTIVE
 Marvin Jones,ACTIVE
 Marvin Jones Jr.,ACTIVE
 Marvin Mims Jr.,ACTIVE
@@ -4457,7 +4457,7 @@ Matt Bosher,ACTIVE
 Matt Colburn,ACTIVE
 Matt Cole,ACTIVE
 Matt Corral,ACTIVE
-Matt Dickerson,ACTIVE
+Matt Dickerson,INJURY_RESERVE
 Matt Feiler,ACTIVE
 Matt Flanagan,ACTIVE
 Matt Gay,ACTIVE
@@ -4490,7 +4490,7 @@ Matt Wile,ACTIVE
 Matthew Adams,ACTIVE
 Matthew Butler,ACTIVE
 Matthew Caldwell,INJURY_RESERVE
-Matthew Golden,QUESTIONABLE
+Matthew Golden,ACTIVE
 Matthew Hayball,ACTIVE
 Matthew Henry,ACTIVE
 Matthew Jackson,ACTIVE
@@ -4515,7 +4515,7 @@ Max Garcia,ACTIVE
 Max Hurleman,ACTIVE
 Max Klare,ACTIVE
 Max Llewellyn,ACTIVE
-Max Melton,QUESTIONABLE
+Max Melton,OUT
 Max Richardson,ACTIVE
 Max Tomczak,ACTIVE
 Max Tooley,ACTIVE
@@ -4584,9 +4584,9 @@ Michael Liedtke,ACTIVE
 Michael Mayer,ACTIVE
 Michael Ojemudia,ACTIVE
 Michael Palardy,ACTIVE
-Michael Penix Jr.,QUESTIONABLE
+Michael Penix Jr.,OUT
 Michael Pinckney,ACTIVE
-Michael Pittman Jr.,QUESTIONABLE
+Michael Pittman Jr.,ACTIVE
 Michael Pratt,ACTIVE
 Michael Roberts,ACTIVE
 Michael Schofield III,ACTIVE
@@ -4613,7 +4613,7 @@ Mike Daniels,ACTIVE
 Mike Danna,ACTIVE
 Mike Davis,ACTIVE
 Mike Edwards,ACTIVE
-Mike Evans,QUESTIONABLE
+Mike Evans,ACTIVE
 Mike Ford Jr.,ACTIVE
 Mike Gesicki,ACTIVE
 Mike Glennon,ACTIVE
@@ -4700,7 +4700,7 @@ Moose Muhammad III,ACTIVE
 Morgan Burnett,ACTIVE
 Morgan Cox,ACTIVE
 Morgan Fox,ACTIVE
-Morgan Moses,ACTIVE
+Morgan Moses,QUESTIONABLE
 Morice Norris,QUESTIONABLE
 Moro Ojomo,ACTIVE
 Morrell Osling III,ACTIVE
@@ -4874,13 +4874,13 @@ Nik Constantinou,ACTIVE
 Nik Needham,ACTIVE
 Nikhai Hill-Green,ACTIVE
 Nikko Reed,ACTIVE
-Nikko Remigio,OUT
+Nikko Remigio,QUESTIONABLE
 Niko Lalos,ACTIVE
 Nikola Kalinic,INJURY_RESERVE
 Nikolas Constantinou,ACTIVE
 Niles King,ACTIVE
 Niles Scott,ACTIVE
-Nnamdi Madubuike,OUT
+Nnamdi Madubuike,QUESTIONABLE
 Noah Avinger,ACTIVE
 Noah Brown,ACTIVE
 Noah Cain,ACTIVE
@@ -4927,22 +4927,22 @@ Olamide Zaccheaus,ACTIVE
 Olive Sagapolu,ACTIVE
 Oliver Martin,ACTIVE
 Olivier Vernon,ACTIVE
-Ollie Gordon II,ACTIVE
+Ollie Gordon II,QUESTIONABLE
 Olsen Pierre,ACTIVE
 Oluwafemi Oladejo,ACTIVE
 Oluwole Betiku Jr.,ACTIVE
 Omar Bayless,ACTIVE
 Omar Brown,QUESTIONABLE
 Omar Cooper,ACTIVE
-Omar Cooper Jr.,OUT
-Omar Speights,ACTIVE
+Omar Cooper Jr.,QUESTIONABLE
+Omar Speights,DOUBTFUL
 Omari Cobb,ACTIVE
 Omari Evans,ACTIVE
 Omari Kelly,ACTIVE
 Omari Thomas,ACTIVE
 Omarion Hampton,ACTIVE
 Omarius Bryant,ACTIVE
-Omarr Norman-Lott,OUT
+Omarr Norman-Lott,QUESTIONABLE
 Ontaria Wilson,ACTIVE
 Oren Burks,INJURY_RESERVE
 Orion Stewart,ACTIVE
@@ -4958,7 +4958,7 @@ Osirus Mitchell,ACTIVE
 Otaro Alaka,ACTIVE
 Otis Anderson,ACTIVE
 Otis Reese IV,ACTIVE
-Otito Ogbonnia,ACTIVE
+Otito Ogbonnia,QUESTIONABLE
 Ovie Oghoufo,ACTIVE
 Owen Carney,ACTIVE
 Owen Pappoe,ACTIVE
@@ -4976,7 +4976,7 @@ Parker Hughes,INJURY_RESERVE
 Parker Petersen,ACTIVE
 Parker Robertson,ACTIVE
 Parker Romo,ACTIVE
-Parker Washington,OUT
+Parker Washington,QUESTIONABLE
 Parker White,ACTIVE
 Parnell Motley,ACTIVE
 Parris Campbell,ACTIVE
@@ -4985,7 +4985,7 @@ Paschal Ekeji,ACTIVE
 Pat Bryant,ACTIVE
 Pat Conroy,ACTIVE
 Pat Elflein,ACTIVE
-Pat Freiermuth,QUESTIONABLE
+Pat Freiermuth,ACTIVE
 Pat O'Connor,ACTIVE
 Pat O'Donnell,ACTIVE
 Pat Surtain II,ACTIVE
@@ -4999,7 +4999,7 @@ Patrick Jones II,ACTIVE
 Patrick Laird,ACTIVE
 Patrick Mahomes,ACTIVE
 Patrick McMorris,ACTIVE
-Patrick Mekari,QUESTIONABLE
+Patrick Mekari,ACTIVE
 Patrick Murtagh,ACTIVE
 Patrick O'Connell,ACTIVE
 Patrick Omameh,ACTIVE
@@ -5034,7 +5034,7 @@ Pete Werner,ACTIVE
 Peter Kalambayi,ACTIVE
 Peter LeBlanc,ACTIVE
 Peter Manuma,ACTIVE
-Peter Woods,OUT
+Peter Woods,QUESTIONABLE
 Peyton Barber,ACTIVE
 Peyton Hendershot,ACTIVE
 Phalen Sanford,ACTIVE
@@ -5203,7 +5203,7 @@ Reggie Brown,ACTIVE
 Reggie Davis,ACTIVE
 Reggie Floyd,ACTIVE
 Reggie Gilbert,ACTIVE
-Reggie Gilliam,ACTIVE
+Reggie Gilliam,QUESTIONABLE
 Reggie Ragland,ACTIVE
 Reggie Roberson Jr.,ACTIVE
 Reggie Robinson II,ACTIVE
@@ -5240,7 +5240,7 @@ Ricky Person Jr.,ACTIVE
 Ricky Seals-Jones,ACTIVE
 Ricky White III,ACTIVE
 Rico Bussey,ACTIVE
-Rico Dowdle,ACTIVE
+Rico Dowdle,QUESTIONABLE
 Rico Gafford,ACTIVE
 Rico Payton,INJURY_RESERVE
 Rigoberto Sanchez,ACTIVE
@@ -5256,12 +5256,12 @@ Riley Reiff,ACTIVE
 Riley Ridley,ACTIVE
 Riley Sharp,ACTIVE
 Riley Wilson,ACTIVE
-Riq Woolen,ACTIVE
+Riq Woolen,QUESTIONABLE
 Rivaldo Fairweather,ACTIVE
 River Cracraft,ACTIVE
 RJ Delancy III,ACTIVE
-RJ Harvey,QUESTIONABLE
-RJ Maryland,QUESTIONABLE
+RJ Harvey,ACTIVE
+RJ Maryland,ACTIVE
 RJ McIntosh,ACTIVE
 RJ Mickens,ACTIVE
 Ro Torrence,ACTIVE
@@ -5313,7 +5313,7 @@ Rodney Anderson,ACTIVE
 Rodney Clemons,ACTIVE
 Rodney Hudson,ACTIVE
 Rodney Mathews,ACTIVE
-Rodney McGraw,ACTIVE
+Rodney McGraw,INJURY_RESERVE
 Rodney Randle Jr.,ACTIVE
 Rodney Shelley,INJURY_RESERVE
 Rodney Smith,ACTIVE
@@ -5331,7 +5331,7 @@ Roman Wilson,ACTIVE
 Rome Odunze,ACTIVE
 Romello Brinson,ACTIVE
 Romello Height,ACTIVE
-Romeo Doubs,QUESTIONABLE
+Romeo Doubs,ACTIVE
 Romeo Finley,ACTIVE
 Romeo McKnight,ACTIVE
 Romeo Okwara,ACTIVE
@@ -5507,12 +5507,12 @@ Seth Dawkins,ACTIVE
 Seth DeValve,ACTIVE
 Seth Green,ACTIVE
 Seth Henigan,ACTIVE
-Seth McGowan,OUT
+Seth McGowan,QUESTIONABLE
 Seth Roberts,ACTIVE
 Seth Vernon,ACTIVE
 Seth Williams,ACTIVE
 Sewo Olonilua,ACTIVE
-Seydou Traore,ACTIVE
+Seydou Traore,INJURY_RESERVE
 Seyi Ajirotutu,ACTIVE
 Shabari Davis,ACTIVE
 Shad Banks Jr.,QUESTIONABLE
@@ -5683,7 +5683,7 @@ Storm Norton,OUT
 Sunny Anderson,ACTIVE
 Swayze Bozeman,ACTIVE
 Sy Barnett,ACTIVE
-Sydney Brown,ACTIVE
+Sydney Brown,QUESTIONABLE
 Sylvester Williams,ACTIVE
 T.D. Moultry,ACTIVE
 T.J. Bollers,ACTIVE
@@ -5733,7 +5733,7 @@ Tamon Lynum,ACTIVE
 Tamorrion Terry,ACTIVE
 Tank Bigsby,INJURY_RESERVE
 Tank Booker,ACTIVE
-Tank Dell,QUESTIONABLE
+Tank Dell,ACTIVE
 Tanner Arkin,ACTIVE
 Tanner Brown,ACTIVE
 Tanner Conner,ACTIVE
@@ -5751,11 +5751,11 @@ Tanner Muse,ACTIVE
 Tanner Taula,ACTIVE
 Tanner Vallejo,ACTIVE
 Tanner Wall,ACTIVE
-Tanoh Kpassagnon,QUESTIONABLE
+Tanoh Kpassagnon,ACTIVE
 Tanzel Smart,ACTIVE
 Taquan Mizzell,ACTIVE
 Tarell Basham,ACTIVE
-Tarheeb Still,QUESTIONABLE
+Tarheeb Still,ACTIVE
 Tarik Black,ACTIVE
 Tariq Carpenter,ACTIVE
 Tariq Castro-Fields,QUESTIONABLE
@@ -5775,7 +5775,7 @@ Tavante Beckett,ACTIVE
 Tavaris Barnes,ACTIVE
 Taven Bryan,ACTIVE
 Tavien Feaster,ACTIVE
-Tavierre Thomas,OUT
+Tavierre Thomas,QUESTIONABLE
 Tavin Harville,ACTIVE
 Tavius Robinson,INJURY_RESERVE
 Tavon Austin,ACTIVE
@@ -5829,7 +5829,7 @@ Terrace Marshall Jr.,ACTIVE
 Terrance Ferguson,INJURY_RESERVE
 Terrance Lang,ACTIVE
 Terrance Smith,ACTIVE
-Terrel Bernard,ACTIVE
+Terrel Bernard,QUESTIONABLE
 Terrell Bonds,ACTIVE
 Terrell Burgess,QUESTIONABLE
 Terrell Bynum,ACTIVE
@@ -5939,7 +5939,7 @@ Tommy Townsend,INJURY_RESERVE
 Tommy Tremble,ACTIVE
 Tommylee Lewis,ACTIVE
 Tomon Fox,ACTIVE
-Tonka Hemingway,OUT
+Tonka Hemingway,QUESTIONABLE
 Tony Adams,ACTIVE
 Tony Bergstrom,ACTIVE
 Tony Brooks-James,ACTIVE
@@ -5952,7 +5952,7 @@ Tony McRae,ACTIVE
 Tony Poljan,ACTIVE
 Tony Pollard,ACTIVE
 Toriano Clinton,ACTIVE
-Toriano Pride Jr.,ACTIVE
+Toriano Pride Jr.,QUESTIONABLE
 Torry McTyer,ACTIVE
 Tory Carter,ACTIVE
 Tory Horton,ACTIVE
@@ -6015,7 +6015,7 @@ Tre Walker,ACTIVE
 Tre Watson,ACTIVE
 Tre Webb,ACTIVE
 Tre' Crawford,ACTIVE
-Tre' Harris,QUESTIONABLE
+Tre' Harris,ACTIVE
 Tre' McKitty,ACTIVE
 Tre'Davious White,ACTIVE
 Tre'Mon Morris-Brash,ACTIVE
@@ -6121,7 +6121,7 @@ Troy Warner,ACTIVE
 Troymaine Pope,ACTIVE
 Tru Edwards,ACTIVE
 Trumaine Johnson,ACTIVE
-Truman Jones,ACTIVE
+Truman Jones,QUESTIONABLE
 Trysten Hill,ACTIVE
 Tua Tagovailoa,ACTIVE
 Tuasivi Nomura,ACTIVE
@@ -6148,7 +6148,7 @@ Ty Pezza,ACTIVE
 Ty Robinson,ACTIVE
 Ty Scott,ACTIVE
 Ty Shelby,ACTIVE
-Ty Simpson,OUT
+Ty Simpson,ACTIVE
 Ty Summers,QUESTIONABLE
 Ty Zentner,ACTIVE
 Ty'Ron Hopper,ACTIVE
@@ -6248,7 +6248,7 @@ Tyrique Stevenson Sr.,ACTIVE
 Tyrod Taylor,ACTIVE
 Tyron Billy-Johnson,ACTIVE
 Tyron Herring,QUESTIONABLE
-Tyrone Broden,QUESTIONABLE
+Tyrone Broden,ACTIVE
 Tyrone Crawford,ACTIVE
 Tyrone Tracy Jr.,INJURY_RESERVE
 Tyrus Wheat,ACTIVE
@@ -6350,7 +6350,7 @@ Will Kacmarek,ACTIVE
 Will Lee,ACTIVE
 Will Lee III,ACTIVE
 Will Levis,ACTIVE
-Will Mallory,OUT
+Will Mallory,QUESTIONABLE
 Will McDonald IV,ACTIVE
 Will Parks,ACTIVE
 Will Pauling,ACTIVE
@@ -6456,7 +6456,7 @@ Zach VanValkenburg,ACTIVE
 Zach Von Rosenberg,ACTIVE
 Zach Wilson,ACTIVE
 Zach Wood,ACTIVE
-Zachariah Branch,QUESTIONABLE
+Zachariah Branch,ACTIVE
 Zachary Carter,ACTIVE
 Zachary Orr,OUT
 Zack Annexstad,ACTIVE
@@ -6465,7 +6465,7 @@ Zack Kuntz,ACTIVE
 Zack Moss,QUESTIONABLE
 Zah Frazier,ACTIVE
 Zaire Barnes,ACTIVE
-Zaire Franklin,QUESTIONABLE
+Zaire Franklin,ACTIVE
 Zaire Mitchell-Paden,ACTIVE
 Zak DeOssie,ACTIVE
 Zakee Wheatley,ACTIVE
@@ -6478,13 +6478,13 @@ Zane Durant,INJURY_RESERVE
 Zane Gonzalez,ACTIVE
 Zane Lewis,ACTIVE
 ZaQuandre White,ACTIVE
-Zaven Collins,QUESTIONABLE
+Zaven Collins,ACTIVE
 Zavier Scott,INJURY_RESERVE
 Zavion Thomas,ACTIVE
 Zay Flowers,ACTIVE
 Zay Jones,ACTIVE
 Zay Malone,ACTIVE
-Zayne Anderson,QUESTIONABLE
+Zayne Anderson,ACTIVE
 Zeandae Johnson,ACTIVE
 Zech McPhearson,QUESTIONABLE
 Zeek Biggers,INJURY_RESERVE
