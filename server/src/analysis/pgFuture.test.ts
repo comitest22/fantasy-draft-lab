@@ -1,6 +1,20 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { alignFutureToSchedule, lockCompletedFuture, normalizePgFutureCell } from './pgFuture';
+import {
+  alignFutureToSchedule,
+  lockCompletedFuture,
+  normalizeOppKey,
+  normalizePgFutureCell,
+} from './pgFuture';
+
+describe('normalizeOppKey', () => {
+  it('equates JAC and JAX so schedule align matches PoolGenius', () => {
+    assert.equal(normalizeOppKey('JAC'), 'JAX');
+    assert.equal(normalizeOppKey('@JAC'), 'JAX');
+    assert.equal(normalizeOppKey('JAX'), 'JAX');
+    assert.equal(normalizeOppKey('W @JAC'), 'JAX');
+  });
+});
 
 describe('normalizePgFutureCell', () => {
   it('keeps upcoming percent cells', () => {
@@ -115,5 +129,13 @@ describe('alignFutureToSchedule', () => {
     assert.equal(aligned[3]?.result, null);
     assert.equal(aligned[4]?.opp, 'SF');
     assert.equal(aligned[4]?.winPct, 64);
+  });
+
+  it('matches JAC from PoolGenius to JAX on the schedule', () => {
+    const future = [normalizePgFutureCell({ week: 10, winPct: 19, opp: 'JAC' })];
+    const schedule = [{ week: 10, opp: 'JAX', bye: false }];
+    const aligned = alignFutureToSchedule(future, schedule);
+    assert.equal(aligned[9]?.opp, 'JAX');
+    assert.equal(aligned[9]?.winPct, 19);
   });
 });

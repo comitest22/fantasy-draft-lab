@@ -194,6 +194,77 @@ function myTeamIcon(size = 28) {
   );
 }
 
+/** Header Profile trigger (account flyout). */
+export function profileIcon(size = 28) {
+  return (
+    <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true">
+      <circle
+        cx="16"
+        cy="11"
+        r="5"
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth="2"
+      />
+      <path
+        d="M7 26c1.8-5 5-7.5 9-7.5S23.2 21 25 26"
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/** Profile flyout Log out row. */
+export function logoutIcon(size = 28) {
+  return (
+    <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true">
+      <path
+        d="M14 7H9.5A2.5 2.5 0 0 0 7 9.5v13A2.5 2.5 0 0 0 9.5 25H14"
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M13 16h12m0 0-4-4m4 4-4 4"
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/** Profile flyout Log in row (mirror of logout). */
+export function loginIcon(size = 28) {
+  return (
+    <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true">
+      <path
+        d="M14 7H9.5A2.5 2.5 0 0 0 7 9.5v13A2.5 2.5 0 0 0 9.5 25H14"
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M25 16H13m0 0 4-4m-4 4 4 4"
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function homeIcon(size = 28) {
   return (
     <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true">

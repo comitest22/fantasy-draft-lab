@@ -212,7 +212,9 @@ function parseRoster(team: EspnTeamEntry): MyTeamPlayer[] {
 export async function fetchEspnLeague(
   leagueId: number,
   season: number,
-  auth: EspnAuth
+  auth: EspnAuth,
+  /** When set, return that scoring period’s roster/lineup (historical or future). */
+  scoringPeriodId?: number
 ): Promise<EspnLeaguePayload> {
   const espnS2 = auth.espnS2.trim();
   const swid = normalizeSwid(auth.swid);
@@ -223,7 +225,13 @@ export async function fetchEspnLeague(
     );
   }
 
-  const url = `${ESPN_LEAGUE_BASE}/${season}/segments/0/leagues/${leagueId}?view=mTeam&view=mRoster`;
+  const period =
+    scoringPeriodId != null && Number.isFinite(scoringPeriodId)
+      ? `&scoringPeriodId=${Math.round(scoringPeriodId)}`
+      : '';
+  const url =
+    `${ESPN_LEAGUE_BASE}/${season}/segments/0/leagues/${leagueId}` +
+    `?view=mTeam&view=mRoster${period}`;
   const res = await fetch(url, {
     headers: {
       Cookie: `espn_s2=${espnS2}; SWID=${swid}`,

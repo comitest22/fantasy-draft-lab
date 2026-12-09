@@ -96,13 +96,25 @@ export type PgScheduleWeek = {
   score?: string | null;
 };
 
+/** PoolGenius / schedule abbr quirks (match enrichment TEAM_ALIASES). */
+const OPP_ALIASES: Record<string, string> = {
+  JAC: 'JAX',
+  WSH: 'WAS',
+  WAS: 'WAS',
+  LAR: 'LA',
+  STL: 'LA',
+  SD: 'LAC',
+  OAK: 'LV',
+};
+
 /** Opponent key for matching PoolGenius cells to the NFL schedule (ignores @ and (N)). */
 export function normalizeOppKey(opp: string): string {
-  return stripResultOpp(opp)
+  const key = stripResultOpp(opp)
     .replace(/\(N\)/gi, '')
     .replace(/^@/, '')
     .replace(/\s+/g, '')
     .toUpperCase();
+  return OPP_ALIASES[key] ?? key;
 }
 
 /**

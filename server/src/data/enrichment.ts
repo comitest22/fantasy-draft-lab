@@ -106,6 +106,50 @@ export interface OffenseRankEntry {
   overall: number;
 }
 
+/** ESPN byteam broadcast-style team tape (Survivor List View). No Explosives. */
+export interface TaleOfTheTapeTeam {
+  team: string;
+  teamName: string;
+  record: string;
+  games?: number;
+  totalOffenseRank: number;
+  totalDefenseRank: number;
+  rushOffenseRank: number;
+  rushDefenseRank: number;
+  passOffenseRank: number;
+  passDefenseRank: number;
+  pointsScored: number;
+  pointsAllowed: number;
+  turnoverMargin: number;
+}
+
+export type TaleOfTheTapeWindowId = 'season' | 'last3' | 'last5';
+
+export type TaleOfTheTapeBetter = 'left' | 'right' | 'tie';
+
+export interface TaleOfTheTapeRow {
+  key: string;
+  label: string;
+  left: string;
+  right: string;
+  better: TaleOfTheTapeBetter;
+}
+
+export interface TaleOfTheTapeWindowCompare {
+  available: boolean;
+  leftRecord: string;
+  rightRecord: string;
+  rows: TaleOfTheTapeRow[];
+}
+
+export interface TaleOfTheTapeCompare {
+  left: { team: string; teamName: string; record: string };
+  right: { team: string; teamName: string; record: string };
+  /** Default season rows (same as windows.season.rows). */
+  rows: TaleOfTheTapeRow[];
+  windows: Record<TaleOfTheTapeWindowId, TaleOfTheTapeWindowCompare>;
+}
+
 export type GameStatus = 'SCHEDULED' | 'IN_PROGRESS' | 'FINAL';
 
 export interface ScheduleGame {
@@ -125,6 +169,41 @@ export interface SeasonState {
   completedWeeks: number;
   currentWeek: number;
   asOf?: string;
+}
+
+/** Same rules as `fetch-sos-schedule` seasonStateFromGames — home non-bye slate. */
+export function seasonStateFromSchedule(
+  scheduleByTeam: Map<string, ScheduleGame[]>,
+  maxWeek = 18
+): { completedWeeks: number; currentWeek: number } {
+  const byWeek = new Map<number, ScheduleGame[]>();
+  for (const games of scheduleByTeam.values()) {
+    for (const game of games) {
+      if (game.bye || game.home !== true) continue;
+      const list = byWeek.get(game.week) ?? [];
+      list.push(game);
+      byWeek.set(game.week, list);
+    }
+  }
+  let completedWeeks = 0;
+  let currentWeek = 1;
+  for (let week = 1; week <= maxWeek; week++) {
+    const homeGames = byWeek.get(week) ?? [];
+    if (homeGames.length === 0) continue;
+    const allFinal = homeGames.every((g) => g.status === 'FINAL');
+    const anyStarted = homeGames.some((g) => g.status === 'FINAL' || g.status === 'IN_PROGRESS');
+    if (allFinal) {
+      completedWeeks = week;
+      currentWeek = Math.min(maxWeek, week + 1);
+    } else if (anyStarted) {
+      currentWeek = week;
+      break;
+    } else {
+      currentWeek = week;
+      break;
+    }
+  }
+  return { completedWeeks, currentWeek };
 }
 
 export interface DefStats {
@@ -355,10 +434,25 @@ export class EnrichmentStore {
   private offenseStatsBySeason = new Map<number, Map<string, BlendOffStats>>();
   private defenseRanksBySeason = new Map<number, Map<string, DefenseRankEntry>>();
   private offenseRanksBySeason = new Map<number, Map<string, OffenseRankEntry>>();
+  /** Through-week tale-of-the-tape stats by season + window (Survivor compare). */
+  private taleOfTheTapeBySeason = new Map<
+    number,
+    Map<TaleOfTheTapeWindowId, Map<string, TaleOfTheTapeTeam>>
+  >();
   /** Through-week O-line ranks from PBP sack rate (1 = lowest sack rate). */
   private olineRanksBySeason = new Map<number, Map<string, number>>();
   private dstRankByTeam = new Map<string, number>();
   private playerStatusByName = new Map<string, string>();
+  /** Defensive roster rows with team + pos from player-status (for Survivor D injuries). */
+  private defensePlayersByTeam = new Map<
+    string,
+    Array<{ playerName: string; position: string; status?: string }>
+  >();
+  /** O-line roster rows with team + pos from player-status (for Survivor OL injuries). */
+  private olinePlayersByTeam = new Map<
+    string,
+    Array<{ playerName: string; position: string; status?: string }>
+  >();
   /** season → depth-chart extras (not on the ranked ADP board) */
   private depthBySeason = new Map<number, DepthRosterEntry[]>();
   /** `${season}::${normalizeName}` → usage (snap / air / YAC / shares) */
@@ -407,9 +501,11 @@ export class EnrichmentStore {
     const files = [
       'adp.csv',
       'season-state.json',
+      'nfl-schedule-2026.csv',
       'fantasy-points.csv',
       'poolgenius-survivor-2026.json',
       'game-context-2026.json',
+      'tale-of-the-tape-2026.json',
       'consensus-sos-2026.csv',
       'td-player.csv',
       'td-defense-by-pos.csv',
@@ -453,9 +549,12 @@ export class EnrichmentStore {
     this.offenseStatsBySeason.clear();
     this.defenseRanksBySeason.clear();
     this.offenseRanksBySeason.clear();
+    this.taleOfTheTapeBySeason.clear();
     this.olineRanksBySeason.clear();
     this.dstRankByTeam.clear();
     this.playerStatusByName.clear();
+    this.defensePlayersByTeam.clear();
+    this.olinePlayersByTeam.clear();
     this.depthBySeason.clear();
     this.usageByKey.clear();
     this.usageBySeason.clear();
@@ -793,12 +892,52 @@ export class EnrichmentStore {
         const headers = statusRows[0];
         const nameIdx = colIndex(headers, 'playername', 'name', 'player');
         const statusIdx = colIndex(headers, 'status', 'injurystatus');
+        const teamIdx = colIndex(headers, 'nflteam', 'team');
+        const posIdx = colIndex(headers, 'position', 'pos');
+        const starterIdx = colIndex(headers, 'starter');
         if (nameIdx < 0 || statusIdx < 0) continue;
+        const DEF_POS = new Set([
+          'DE',
+          'DT',
+          'NT',
+          'DL',
+          'EDGE',
+          'LB',
+          'ILB',
+          'MLB',
+          'OLB',
+          'CB',
+          'S',
+          'FS',
+          'SS',
+          'DB',
+          'NB',
+        ]);
+        const OL_POS = new Set(['OT', 'OG', 'G', 'C', 'OL', 'T']);
         for (const row of statusRows.slice(1)) {
           const playerName = row[nameIdx]?.replace(/^"+|"+$/g, '').trim();
           const status = row[statusIdx]?.trim();
           if (!playerName || !status) continue;
           this.playerStatusByName.set(normalizeName(playerName), status);
+          // Survivor D/OL notes only for ESPN depth-chart starters (starter=1).
+          const isStarter =
+            starterIdx < 0
+              ? false
+              : /^(1|true|yes|y)$/i.test((row[starterIdx] ?? '').trim());
+          if (!isStarter) continue;
+          const pos = posIdx >= 0 ? row[posIdx]?.trim().toUpperCase() : '';
+          const team = teamIdx >= 0 ? canonicalTeam(row[teamIdx]) : undefined;
+          if (!team || !pos) continue;
+          if (DEF_POS.has(pos)) {
+            const list = this.defensePlayersByTeam.get(team) ?? [];
+            list.push({ playerName, position: pos, status });
+            this.defensePlayersByTeam.set(team, list);
+          }
+          if (OL_POS.has(pos)) {
+            const list = this.olinePlayersByTeam.get(team) ?? [];
+            list.push({ playerName, position: pos, status });
+            this.olinePlayersByTeam.set(team, list);
+          }
         }
         continue;
       }
@@ -948,6 +1087,9 @@ export class EnrichmentStore {
     }
 
     await this.loadSeasonState(dir);
+    // Schedule FINAL flags are the live clock — don't stay stuck on a stale season-state.json.
+    await this.syncSeasonStateFromSchedule(dir);
+    await this.loadTaleOfTheTape(dir);
     await this.loadConsensusLayer(dir);
     await this.loadTdMatchups(dir);
 
@@ -1080,6 +1222,24 @@ export class EnrichmentStore {
 
   getPlayerStatus(playerName: string): string | undefined {
     return this.playerStatusByName.get(normalizeName(playerName));
+  }
+
+  /** Defensive roster rows for Survivor injury overlay (from player-status team/pos). */
+  listTeamDefensePlayers(
+    nflTeam: string | undefined
+  ): Array<{ playerName: string; position: string; status?: string }> {
+    const team = canonicalTeam(nflTeam);
+    if (!team) return [];
+    return [...(this.defensePlayersByTeam.get(team) ?? [])];
+  }
+
+  /** O-line roster rows for Survivor injury overlay (from player-status team/pos). */
+  listTeamOlinePlayers(
+    nflTeam: string | undefined
+  ): Array<{ playerName: string; position: string; status?: string }> {
+    const team = canonicalTeam(nflTeam);
+    if (!team) return [];
+    return [...(this.olinePlayersByTeam.get(team) ?? [])];
   }
 
   getTeamQb(nflTeam: string | undefined): TeamQbEntry | undefined {
@@ -1771,6 +1931,226 @@ export class EnrichmentStore {
       }
     } catch {
       this.seasonState = undefined;
+    }
+  }
+
+  private async loadTaleOfTheTape(dir: string): Promise<void> {
+    const files = await fs.readdir(dir).catch(() => [] as string[]);
+    for (const file of files) {
+      const match = /^tale-of-the-tape-(\d{4})\.json$/i.exec(file);
+      if (!match) continue;
+      const season = Number(match[1]);
+      try {
+        const raw = await fs.readFile(path.join(dir, file), 'utf-8');
+        const parsed = JSON.parse(raw) as {
+          teams?: Record<string, TaleOfTheTapeTeam>;
+          windows?: Partial<Record<TaleOfTheTapeWindowId, Record<string, TaleOfTheTapeTeam>>>;
+        };
+        const windowMaps = new Map<TaleOfTheTapeWindowId, Map<string, TaleOfTheTapeTeam>>();
+        const loadWindow = (id: TaleOfTheTapeWindowId, teams?: Record<string, TaleOfTheTapeTeam>) => {
+          const byTeam = new Map<string, TaleOfTheTapeTeam>();
+          for (const [abbr, row] of Object.entries(teams ?? {})) {
+            const team = canonicalTeam(abbr) ?? canonicalTeam(row.team);
+            if (!team || !row) continue;
+            byTeam.set(team, { ...row, team });
+          }
+          if (byTeam.size >= 16) windowMaps.set(id, byTeam);
+        };
+        loadWindow('season', parsed.windows?.season ?? parsed.teams);
+        loadWindow('last3', parsed.windows?.last3);
+        loadWindow('last5', parsed.windows?.last5);
+        if (windowMaps.has('season')) this.taleOfTheTapeBySeason.set(season, windowMaps);
+      } catch {
+        // missing / corrupt is fine
+      }
+    }
+  }
+
+  getTaleOfTheTapeTeam(
+    nflTeam: string | undefined,
+    season?: number,
+    window: TaleOfTheTapeWindowId = 'season'
+  ): TaleOfTheTapeTeam | undefined {
+    const team = canonicalTeam(nflTeam);
+    if (!team) return undefined;
+    const year = season ?? this.seasonState?.season ?? 2026;
+    const windows =
+      this.taleOfTheTapeBySeason.get(year) ??
+      [...this.taleOfTheTapeBySeason.keys()]
+        .sort((a, b) => b - a)
+        .map((y) => this.taleOfTheTapeBySeason.get(y))
+        .find(Boolean);
+    return windows?.get(window)?.get(team);
+  }
+
+  private buildTaleRows(left: TaleOfTheTapeTeam, right: TaleOfTheTapeTeam): TaleOfTheTapeRow[] {
+    const ord = (n: number) => {
+      const v = Math.abs(Math.round(n)) % 100;
+      const abs = Math.round(n);
+      if (v >= 11 && v <= 13) return `${abs}TH`;
+      switch (v % 10) {
+        case 1:
+          return `${abs}ST`;
+        case 2:
+          return `${abs}ND`;
+        case 3:
+          return `${abs}RD`;
+        default:
+          return `${abs}TH`;
+      }
+    };
+    const margin = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+    const pts = (n: number) => (Number.isInteger(n) ? n.toFixed(1) : String(n));
+    const betterRank = (a: number, b: number): TaleOfTheTapeBetter =>
+      a === b ? 'tie' : a < b ? 'left' : 'right';
+    const betterHigh = (a: number, b: number): TaleOfTheTapeBetter =>
+      a === b ? 'tie' : a > b ? 'left' : 'right';
+    const betterLow = (a: number, b: number): TaleOfTheTapeBetter =>
+      a === b ? 'tie' : a < b ? 'left' : 'right';
+
+    return [
+      {
+        key: 'totalOffense',
+        label: 'Total Offense',
+        left: ord(left.totalOffenseRank),
+        right: ord(right.totalOffenseRank),
+        better: betterRank(left.totalOffenseRank, right.totalOffenseRank),
+      },
+      {
+        key: 'totalDefense',
+        label: 'Total Defense',
+        left: ord(left.totalDefenseRank),
+        right: ord(right.totalDefenseRank),
+        better: betterRank(left.totalDefenseRank, right.totalDefenseRank),
+      },
+      {
+        key: 'rushOffense',
+        label: 'Rush Offense',
+        left: ord(left.rushOffenseRank),
+        right: ord(right.rushOffenseRank),
+        better: betterRank(left.rushOffenseRank, right.rushOffenseRank),
+      },
+      {
+        key: 'rushDefense',
+        label: 'Rush Defense',
+        left: ord(left.rushDefenseRank),
+        right: ord(right.rushDefenseRank),
+        better: betterRank(left.rushDefenseRank, right.rushDefenseRank),
+      },
+      {
+        key: 'passOffense',
+        label: 'Pass Offense',
+        left: ord(left.passOffenseRank),
+        right: ord(right.passOffenseRank),
+        better: betterRank(left.passOffenseRank, right.passOffenseRank),
+      },
+      {
+        key: 'passDefense',
+        label: 'Pass Defense',
+        left: ord(left.passDefenseRank),
+        right: ord(right.passDefenseRank),
+        better: betterRank(left.passDefenseRank, right.passDefenseRank),
+      },
+      {
+        key: 'pointsScored',
+        label: 'Points Scored',
+        left: pts(left.pointsScored),
+        right: pts(right.pointsScored),
+        better: betterHigh(left.pointsScored, right.pointsScored),
+      },
+      {
+        key: 'pointsAllowed',
+        label: 'Points Allowed',
+        left: pts(left.pointsAllowed),
+        right: pts(right.pointsAllowed),
+        better: betterLow(left.pointsAllowed, right.pointsAllowed),
+      },
+      {
+        key: 'turnoverMargin',
+        label: 'Turnover Margin',
+        left: margin(left.turnoverMargin),
+        right: margin(right.turnoverMargin),
+        better: betterHigh(left.turnoverMargin, right.turnoverMargin),
+      },
+    ];
+  }
+
+  compareTaleOfTheTape(
+    leftTeam: string | undefined,
+    rightTeam: string | undefined,
+    season?: number
+  ): TaleOfTheTapeCompare | undefined {
+    const left = this.getTaleOfTheTapeTeam(leftTeam, season, 'season');
+    const right = this.getTaleOfTheTapeTeam(rightTeam, season, 'season');
+    if (!left || !right) return undefined;
+
+    const emptyWindow = (): TaleOfTheTapeWindowCompare => ({
+      available: false,
+      leftRecord: left.record,
+      rightRecord: right.record,
+      rows: [],
+    });
+
+    const windows = {
+      season: {
+        available: true,
+        leftRecord: left.record,
+        rightRecord: right.record,
+        rows: this.buildTaleRows(left, right),
+      },
+      last3: emptyWindow(),
+      last5: emptyWindow(),
+    } satisfies Record<TaleOfTheTapeWindowId, TaleOfTheTapeWindowCompare>;
+
+    for (const id of ['last3', 'last5'] as const) {
+      const leftWin = this.getTaleOfTheTapeTeam(leftTeam, season, id);
+      const rightWin = this.getTaleOfTheTapeTeam(rightTeam, season, id);
+      if (!leftWin || !rightWin) continue;
+      windows[id] = {
+        available: true,
+        leftRecord: leftWin.record,
+        rightRecord: rightWin.record,
+        rows: this.buildTaleRows(leftWin, rightWin),
+      };
+    }
+
+    return {
+      left: { team: left.team, teamName: left.teamName, record: left.record },
+      right: { team: right.team, teamName: right.teamName, record: right.record },
+      rows: windows.season.rows,
+      windows,
+    };
+  }
+
+  /** Prefer schedule-derived week when the committed season-state lags behind finals. */
+  private async syncSeasonStateFromSchedule(dir: string): Promise<void> {
+    if (this.scheduleByTeam.size === 0) return;
+    const maxWeek = Math.max(18, this.scheduleWeeks || 18);
+    const derived = seasonStateFromSchedule(this.scheduleByTeam, maxWeek);
+    const prev = this.seasonState;
+    const season =
+      prev?.season ?? this.latestRankingSeason() ?? new Date().getFullYear();
+    if (
+      prev &&
+      prev.completedWeeks === derived.completedWeeks &&
+      prev.currentWeek === derived.currentWeek
+    ) {
+      return;
+    }
+    this.seasonState = {
+      season,
+      completedWeeks: derived.completedWeeks,
+      currentWeek: derived.currentWeek,
+      asOf: new Date().toISOString(),
+    };
+    try {
+      await fs.writeFile(
+        path.join(dir, 'season-state.json'),
+        `${JSON.stringify(this.seasonState, null, 2)}\n`,
+        'utf-8'
+      );
+    } catch {
+      // Read-only deploy FS is fine — in-memory week still advances for this process.
     }
   }
 

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import PageLoading from '../components/PageLoading';
 import PageTabs from '../components/PageTabs';
 import PageTitle from '../components/PageTitle';
+import { useUserPrefs } from '../hooks/useUserPrefs';
 import { tdStreakIcon } from '../nav/homeFlyoutIcons';
 import { getTdStreakBoard } from '../services/api';
 import type { TdCandidate, TdStreakBoard, TdWeekPick } from '../types';
@@ -62,14 +63,34 @@ function gameId(player: TdCandidate | null | undefined): string | null {
 }
 
 export default function TdStreakPage() {
+  const { prefs, ready, authenticated, patchPrefs } = useUserPrefs();
   const [board, setBoard] = useState<TdStreakBoard | null>(null);
   const [view, setView] = useState('path');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [store, setStore] = useState<Store>(loadStore);
+  const [localStore, setLocalStore] = useState<Store>(loadStore);
   const [swap, setSwap] = useState<{ week: number; slot: Slot; label: string } | null>(null);
   const [swapName, setSwapName] = useState('');
   const [, setParams] = useSearchParams();
+
+  const store: Store =
+    authenticated && ready
+      ? {
+          used: prefs.tdStreak.used,
+          altUsed: prefs.tdStreak.altUsed,
+          slots: prefs.tdStreak.slots,
+          locked: prefs.tdStreak.locked,
+        }
+      : localStore;
+
+  function persistStore(next: Store) {
+    if (authenticated) {
+      patchPrefs({ tdStreak: next });
+    } else {
+      setLocalStore(next);
+      saveStore(next);
+    }
+  }
 
   function openPlayerBio(name: string) {
     setParams(
@@ -115,15 +136,13 @@ export default function TdStreakPage() {
   }, [board]);
 
   function toggle(list: 'used' | 'altUsed', name: string) {
-    setStore((prev) => {
-      const cur = prev[list];
-      const next = {
-        ...prev,
-        [list]: cur.includes(name) ? cur.filter((n) => n !== name) : [...cur, name],
-      };
-      saveStore(next);
-      return next;
-    });
+    const prev = store;
+    const cur = prev[list];
+    const next = {
+      ...prev,
+      [list]: cur.includes(name) ? cur.filter((n) => n !== name) : [...cur, name],
+    };
+    persistStore(next);
   }
 
   const completedUsed = useMemo(
@@ -178,71 +197,65 @@ export default function TdStreakPage() {
   }, [swap]);
 
   function toggleLock(week: number, slot: Slot, player: TdCandidate) {
-    setStore((prev) => {
-      const key = slotKey(week, slot);
-      const slots = { ...prev.slots };
-      const used = new Set(prev.used);
-      const locked = new Set(prev.locked);
-      if (locked.has(key)) {
-        locked.delete(key);
-        delete slots[key];
-        if (slot !== 'alternate') used.delete(player.playerName);
-      } else {
-        slots[key] = player.playerName;
-        locked.add(key);
-        if (slot !== 'alternate') {
-          stealPrimarySlots(slots, key, player.playerName);
-          used.add(player.playerName);
-        }
-        for (const other of [...locked]) {
-          if (!slots[other]) locked.delete(other);
-        }
+    const prev = store;
+    const key = slotKey(week, slot);
+    const slots = { ...prev.slots };
+    const used = new Set(prev.used);
+    const locked = new Set(prev.locked);
+    if (locked.has(key)) {
+      locked.delete(key);
+      delete slots[key];
+      if (slot !== 'alternate') used.delete(player.playerName);
+    } else {
+      slots[key] = player.playerName;
+      locked.add(key);
+      if (slot !== 'alternate') {
+        stealPrimarySlots(slots, key, player.playerName);
+        used.add(player.playerName);
       }
-      const next = { ...prev, used: [...used], slots, locked: [...locked] };
-      saveStore(next);
-      return next;
-    });
+      for (const other of [...locked]) {
+        if (!slots[other]) locked.delete(other);
+      }
+    }
+    persistStore({ ...prev, used: [...used], slots, locked: [...locked] });
   }
 
   function setSlot(week: number, slot: Slot, playerName: string) {
-    setStore((prev) => {
-      const key = slotKey(week, slot);
-      const weekRow = resolved.find((r) => r.row.week === week);
-      const prevName =
-        prev.slots[key] ??
-        (slot === 'primary'
-          ? weekRow?.primary?.playerName
-          : slot === 'primary2'
-            ? weekRow?.primary2?.playerName
-            : weekRow?.alternate?.playerName);
-      const slots = { ...prev.slots, [key]: playerName };
-      if (slot !== 'alternate') {
-        stealPrimarySlots(slots, key, playerName);
-        const altKey = slotKey(week, 'alternate');
-        const altName = prev.slots[altKey] ?? weekRow?.alternate?.playerName;
-        if (altName && playerName === altName) {
-          if (prevName && prevName !== playerName) slots[altKey] = prevName;
-          else delete slots[altKey];
-        }
+    const prev = store;
+    const key = slotKey(week, slot);
+    const weekRow = resolved.find((r) => r.row.week === week);
+    const prevName =
+      prev.slots[key] ??
+      (slot === 'primary'
+        ? weekRow?.primary?.playerName
+        : slot === 'primary2'
+          ? weekRow?.primary2?.playerName
+          : weekRow?.alternate?.playerName);
+    const slots = { ...prev.slots, [key]: playerName };
+    if (slot !== 'alternate') {
+      stealPrimarySlots(slots, key, playerName);
+      const altKey = slotKey(week, 'alternate');
+      const altName = prev.slots[altKey] ?? weekRow?.alternate?.playerName;
+      if (altName && playerName === altName) {
+        if (prevName && prevName !== playerName) slots[altKey] = prevName;
+        else delete slots[altKey];
       }
-      const destLocked = prev.locked.includes(key);
-      const locked = prev.locked.filter((k) => k === key || Boolean(slots[k]));
-      let used = prev.used;
-      if (slot !== 'alternate') {
-        if (destLocked) {
-          if (prevName) used = used.filter((n) => n !== prevName);
-          if (!used.includes(playerName)) used = [...used, playerName];
-        } else {
-          const stillLocked = locked.some(
-            (k) => (k.endsWith(':primary') || k.endsWith(':primary2')) && slots[k] === playerName,
-          );
-          if (!stillLocked) used = used.filter((n) => n !== playerName);
-        }
+    }
+    const destLocked = prev.locked.includes(key);
+    const locked = prev.locked.filter((k) => k === key || Boolean(slots[k]));
+    let used = prev.used;
+    if (slot !== 'alternate') {
+      if (destLocked) {
+        if (prevName) used = used.filter((n) => n !== prevName);
+        if (!used.includes(playerName)) used = [...used, playerName];
+      } else {
+        const stillLocked = locked.some(
+          (k) => (k.endsWith(':primary') || k.endsWith(':primary2')) && slots[k] === playerName,
+        );
+        if (!stillLocked) used = used.filter((n) => n !== playerName);
       }
-      const next = { ...prev, slots, locked, used };
-      saveStore(next);
-      return next;
-    });
+    }
+    persistStore({ ...prev, slots, locked, used });
   }
 
   function refresh(week: number, slot: Slot) {
@@ -267,25 +280,22 @@ export default function TdStreakPage() {
 
   function applyBpa() {
     if (!board) return;
-    setStore((prev) => {
-      const keepKey = (key: string) => {
-        const [weekStr, slot] = key.split(':');
-        const week = Number(weekStr);
-        if (prev.locked.includes(key)) return true;
-        const row = board.path.find((r) => r.week === week);
-        return Boolean(row && weekIsFinal(row) && (slot === 'primary' || slot === 'primary2'));
-      };
-      const dropped = new Set(
-        Object.entries(prev.slots)
-          .filter(([key, name]) => name && /:(primary|primary2)$/.test(key) && !keepKey(key))
-          .map(([, name]) => name),
-      );
-      const slots = Object.fromEntries(Object.entries(prev.slots).filter(([key]) => keepKey(key)));
-      const used = [...new Set([...prev.used.filter((name) => !dropped.has(name))])];
-      const next = { ...prev, slots, used };
-      saveStore(next);
-      return next;
-    });
+    const prev = store;
+    const keepKey = (key: string) => {
+      const [weekStr, slot] = key.split(':');
+      const week = Number(weekStr);
+      if (prev.locked.includes(key)) return true;
+      const row = board.path.find((r) => r.week === week);
+      return Boolean(row && weekIsFinal(row) && (slot === 'primary' || slot === 'primary2'));
+    };
+    const dropped = new Set(
+      Object.entries(prev.slots)
+        .filter(([key, name]) => name && /:(primary|primary2)$/.test(key) && !keepKey(key))
+        .map(([, name]) => name),
+    );
+    const slots = Object.fromEntries(Object.entries(prev.slots).filter(([key]) => keepKey(key)));
+    const used = [...new Set([...prev.used.filter((name) => !dropped.has(name))])];
+    persistStore({ ...prev, slots, used });
   }
 
   if (loading) return <PageLoading label="Charting the streak…" />;

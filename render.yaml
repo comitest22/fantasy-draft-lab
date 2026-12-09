@@ -13,3 +13,15 @@ services:
         value: "22"
       - key: DATA_DIR
         value: /opt/render/project/src/data
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ESPN_S2
+        sync: false
+      - key: ESPN_SWID
+        sync: false
+      - key: POOLGENIUS_USERNAME
+        sync: false
+      - key: POOLGENIUS_PASSWORD
+        sync: false

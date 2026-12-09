@@ -131,6 +131,34 @@ function SosWeekCell({
 
 /** Hold the stacked (non-gated) loading panel briefly so first paint isn’t a flash. */
 const ROSTER_LOG_MIN_LOAD_MS = 1000;
+/** Match `.roster-bio` `@media (max-height: 820px)` — keep modal above the strip without outer scroll. */
+const ROSTER_SHORT_BIO_MQ = '(max-height: 820px)';
+const ROSTER_SHORT_PREVIEW_ROWS = 3;
+
+function useRosterShortBioViewport(): boolean {
+  const [short, setShort] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia(ROSTER_SHORT_BIO_MQ).matches : false,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(ROSTER_SHORT_BIO_MQ);
+    const sync = () => setShort(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+  return short;
+}
+
+/** Collapsed preview is weeks 1..N ascending — expand when current week sits past that window. */
+function rosterLogDefaultExpanded(
+  rosterCompact: boolean,
+  currentWeek: number | null | undefined,
+  previewRows: number,
+): boolean {
+  if (!rosterCompact) return true;
+  const week = currentWeek == null || !Number.isFinite(currentWeek) ? 1 : currentWeek;
+  return week > previewRows;
+}
 
 export default function PlayerGameLog({
   name,
@@ -145,6 +173,8 @@ export default function PlayerGameLog({
 }) {
   const gate = useBioPlayerLoad();
   const gated = gate != null;
+  const shortBio = useRosterShortBioViewport();
+  const rosterCompact = layout === 'roster' && shortBio;
   const [season, setSeason] = useState<number | undefined>(undefined);
   const [seasons, setSeasons] = useState<number[]>([]);
   const [logOwn, setLogOwn] = useState<GameLog | null>(null);
@@ -164,6 +194,8 @@ export default function PlayerGameLog({
   const focusWeekRowRef = useRef<HTMLTableRowElement>(null);
   /** Only auto-scroll to currentWeek+1 once per player/season open. */
   const didFocusWeekRef = useRef(false);
+  /** Apply compact expand-default once per player/season/viewport key (don’t fight manual toggle). */
+  const expandDefaultKeyRef = useRef<string | null>(null);
 
   /** Gate owns the default-season fetch; season dropdown still loads locally. */
   const gatedDefault = gated && season === undefined;
@@ -180,6 +212,7 @@ export default function PlayerGameLog({
     setWeekFrom(1);
     setWeekTo(18);
     setExpanded(true);
+    expandDefaultKeyRef.current = null;
     savedWeekRange.current = { from: 1, to: 18 };
     didFocusWeekRef.current = false;
     if (gated) {
@@ -214,7 +247,8 @@ export default function PlayerGameLog({
     setLoadingOwn(true);
     setErrorOwn(null);
     setLogOwn(null);
-    setExpanded(true);
+    expandDefaultKeyRef.current = null;
+    didFocusWeekRef.current = false;
 
     function reveal(run: () => void) {
       const wait = Math.max(0, minHoldMs - (Date.now() - started));
@@ -271,7 +305,7 @@ export default function PlayerGameLog({
     () => (log ? columnsForMode(log.columns, mode) : []),
     [log, mode]
   );
-  const preview = log?.previewRows ?? 8;
+  const preview = rosterCompact ? ROSTER_SHORT_PREVIEW_ROWS : (log?.previewRows ?? 8);
   const rows = log ? (expanded ? log.rows : log.rows.slice(0, preview)) : [];
   const canToggle = (log?.rows.length ?? 0) > preview;
   // Prefer ESPN OPRK (same numbers as My Team lineup strip) when present.
@@ -290,6 +324,17 @@ export default function PlayerGameLog({
     log.season === yearOptions[0] &&
     (season == null || season === log.season);
   const focusWeek = isLiveSeasonLog ? Math.min(weekMax, currentWeek + 1) : null;
+
+  useEffect(() => {
+    if (!log || loading) return;
+    const key = `${name}:${season ?? log.season ?? 'default'}:${rosterCompact ? 'short' : 'tall'}`;
+    if (expandDefaultKeyRef.current === key) return;
+    expandDefaultKeyRef.current = key;
+    const next = rosterLogDefaultExpanded(rosterCompact, currentWeek, preview);
+    setExpanded(next);
+    // Re-run focus scroll when we open expanded so current week lands in view.
+    if (next) didFocusWeekRef.current = false;
+  }, [log, loading, name, season, rosterCompact, currentWeek, preview]);
 
   useLayoutEffect(() => {
     if (loading || !focusWeek || didFocusWeekRef.current) return;
@@ -396,7 +441,7 @@ export default function PlayerGameLog({
   const canApply = !showRemaining && rangePending;
   const roster = layout === 'roster';
   /** Roster loading: enough rows to fill the log panel like a typical expanded slate. */
-  const skeletonRowCount = roster ? 8 : 4;
+  const skeletonRowCount = rosterCompact ? ROSTER_SHORT_PREVIEW_ROWS : roster ? 8 : 4;
   const hasSos = Boolean(slate && slate.weeks.length > 0);
   /** Skeleton SOS only when we have nothing to show yet (first open). */
   const showSosLoading = roster && loading && !hasSos;

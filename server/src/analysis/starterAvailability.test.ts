@@ -175,4 +175,41 @@ describe('starterAvailability', () => {
     assert.ok(notes.some((n) => /RB1 out \(McCaffrey\)/i.test(n)));
     assert.ok(adj < 0);
   });
+
+  it('flags defensive OUT / IR on own and opp sides', () => {
+    const { notes, factors, adj } = availabilityAdjustment({
+      team: 'PIT',
+      teamPlayers: [dak],
+      oppPlayers: [],
+      teamDefense: [
+        { playerName: 'T.J. Watt', position: 'OLB', status: 'OUT' },
+        { playerName: 'Alex Highsmith', position: 'LB', status: 'DOUBTFUL' },
+      ],
+      oppDefense: [{ playerName: 'Sauce Gardner', position: 'CB', status: 'INJURY_RESERVE' }],
+    });
+    assert.ok(notes.some((n) => /EDGE out \(Watt\)/i.test(n)), JSON.stringify(notes));
+    assert.ok(notes.some((n) => /Opp CB out \(Gardner\)/i.test(n)), JSON.stringify(notes));
+    assert.ok(factors.some((f) => f.about === 'self' && f.points < 0));
+    assert.ok(factors.some((f) => f.about === 'opp' && f.points > 0));
+    assert.ok(adj !== 0);
+  });
+
+  it('treats Injured Reserve wording as out', () => {
+    assert.equal(injurySeverity('Injured Reserve'), 'out');
+    assert.equal(injurySeverity('INJURY_RESERVE'), 'out');
+  });
+
+  it('flags O-line OUT / IR on own and opp sides', () => {
+    const { notes, factors } = availabilityAdjustment({
+      team: 'SEA',
+      teamPlayers: [dak],
+      oppPlayers: [],
+      teamOline: [{ playerName: 'Abraham Lucas', position: 'OT', status: 'OUT' }],
+      oppOline: [{ playerName: 'Coleman Shelton', position: 'C', status: 'OUT' }],
+    });
+    assert.ok(notes.some((n) => /OT out \(Lucas\)/i.test(n)), JSON.stringify(notes));
+    assert.ok(notes.some((n) => /Opp C out \(Shelton\)/i.test(n)), JSON.stringify(notes));
+    assert.ok(factors.some((f) => /OlOT/i.test(f.id) && f.points < 0));
+    assert.ok(factors.some((f) => /OlC/i.test(f.id) && f.points > 0));
+  });
 });

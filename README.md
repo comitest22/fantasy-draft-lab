@@ -21,12 +21,13 @@ npm install --prefix client
 
 # Copy env
 cp .env.example .env
+# Set MONGODB_URI + JWT_SECRET (local Mongo or Atlas)
 
 # Run dev (client :5173, server :3001)
 npm run dev
 ```
 
-Open http://localhost:5173
+Open http://localhost:5173 — create an account at `/login`, then optionally seed disk data with `npm run migrate:seed-user -- you@example.com`.
 
 ## Importing drafts
 
@@ -71,15 +72,35 @@ playerName,season,position,nflTeam,fantasyPoints,gamesPlayed
 playerName,season,position,adp,expectedPoints
 ```
 
+## Accounts
+
+Draft history, My Team, league config, ESPN cookies, and survivor/TD/cheat-sheet picks are **per account** in MongoDB. Enrichment boards and SOT research stay shared on disk.
+
+1. Set `MONGODB_URI` + `JWT_SECRET` in `.env` (see `.env.example`)
+2. Sign up at `/login`
+3. Seed your existing disk data once:
+
+```bash
+npm run migrate:seed-user -- --email you@example.com
+```
+
+Details: [`docs/sot/accounts-and-deploy.md`](docs/sot/accounts-and-deploy.md)
+
 ## Deployment
 
-- **Frontend:** Vercel (see `vercel.json`)
-- **Backend:** Render or similar Node host
-- Set `DATA_DIR` on the server to persist draft JSON, or commit `data/drafts/` to the repo
+Same split as Get Lost:
+
+| Piece | Service | Config |
+|-------|---------|--------|
+| Frontend | Vercel | [`vercel.json`](vercel.json) — `/api/*` rewrite → Render |
+| API | Render | [`render.yaml`](render.yaml) |
+| User DB | MongoDB Atlas | `MONGODB_URI` on Render |
+
+Set on Render: `MONGODB_URI`, `JWT_SECRET`, `DATA_DIR` (enrichment files), optional ESPN/PoolGenius secrets.
 
 ## League config
 
-Edit `data/league-config.json`:
+Per-account in Mongo after login (seeded from `data/league-config.json` via migrate). Shape:
 
 ```json
 {

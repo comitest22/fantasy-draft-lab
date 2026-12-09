@@ -745,7 +745,10 @@ export interface MyTeamFile {
 }
 
 export interface MyTeamRosterView extends Omit<MyTeamFile, 'players'> {
+  /** Live NFL week from season-state. */
   currentWeek: number;
+  /** Lineup week being shown (Opp / Proj / Score / slots); defaults to currentWeek. */
+  viewWeek: number;
   completedWeeks: number;
   players: MyTeamRosterPlayer[];
 }

@@ -44,6 +44,39 @@ function isPlayed(cell: SurvivorSeasonCell | undefined): boolean {
   return cell?.result === 'W' || cell?.result === 'L';
 }
 
+/** True when that W/L kills the ticket (L in winner pools, W in loser pools). */
+export function isKillingResult(
+  result: 'W' | 'L' | null | undefined,
+  invert: boolean,
+): boolean {
+  if (result === 'W') return invert;
+  if (result === 'L') return !invert;
+  return false;
+}
+
+/**
+ * Earliest chosen week whose final result eliminates the entry.
+ * Later weeks should be cleared so dead tickets do not consume BPA inventory.
+ */
+export function eliminatedAtWeek(
+  chosen: string[],
+  rows: SurvivorSeasonRow[],
+  invert: boolean,
+  startWeek = 1,
+): number | null {
+  const byTeam = new Map(rows.map((row) => [row.team, row]));
+  const start = Math.max(1, startWeek);
+  let elim: number | null = null;
+  for (let week = start; week <= Math.max(chosen.length, start); week++) {
+    const team = chosen[week - 1];
+    if (!team) continue;
+    const cell = cellOf(byTeam.get(team), week);
+    if (!isKillingResult(cell?.result, invert)) continue;
+    elim = elim == null ? week : Math.min(elim, week);
+  }
+  return elim;
+}
+
 function slotFrom(
   row: SurvivorSeasonRow,
   week: number,
@@ -148,6 +181,13 @@ export function bpaLocks(
   rows: SurvivorSeasonRow[],
   currentWeek = 0,
   startWeek = 1,
+  /**
+   * When true, keep every non-empty `chosen` week as a soft lock (auto-BPA / unlock).
+   * When false (toolbar Best Path Available), only sparse locks + finished weeks stick
+   * so unlocked leftovers can be refilled.
+   */
+  preserveUnlockedChosen = false,
+  invert = false,
 ): Array<string | null> {
   const weekCount = weekCountOf(rows);
   const start = Math.max(1, startWeek);
@@ -160,8 +200,19 @@ export function bpaLocks(
     }
     const team = chosen[week - 1] ?? '';
     if (!team) continue;
-    if (locked.has(week) || (currentWeek > 0 && week < currentWeek && week >= start)) {
+    if (
+      preserveUnlockedChosen ||
+      locked.has(week) ||
+      (currentWeek > 0 && week < currentWeek && week >= start)
+    ) {
       locks[week - 1] = team;
+    }
+  }
+  // Dead ticket: keep the killing week, skip everything after so BPA cannot hoard sides.
+  const elimWeek = eliminatedAtWeek(chosen, rows, invert, start);
+  if (elimWeek != null) {
+    for (let week = elimWeek + 1; week <= weekCount; week++) {
+      locks[week - 1] = SKIP_WEEK_LOCK;
     }
   }
   return locks;
@@ -408,6 +459,19 @@ function fillJoint(rows: SurvivorSeasonRow[], invert: boolean, locksPerTicket: A
   });
 
   const weeks = playableWeeks(rows, invert, weekCount);
+  const needyAtStart = tickets
+    .map((_, i) => i)
+    .filter((i) => emptyWeeks(tickets[i], weeks).length > 0);
+
+  // One live ticket left (others eliminated / fully locked): use max-product assignment,
+  // not greedy cell picking — otherwise week-18 can keep a 70% dog while an 83% side sits unused.
+  if (needyAtStart.length === 1) {
+    const i = needyAtStart[0];
+    const path = optimizePath(rows, invert, null, locksPerTicket[i] ?? []);
+    return tickets.map((ticket, idx) =>
+      idx === i ? path : { slots: ticket.slots, survive: product(ticket.slots) },
+    );
+  }
 
   for (let guard = 0; guard < 8000; guard++) {
     const needy = tickets.map((_, i) => i).filter((i) => emptyWeeks(tickets[i], weeks).length > 0);

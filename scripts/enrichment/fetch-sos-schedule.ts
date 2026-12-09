@@ -278,6 +278,454 @@ async function writeSeasonStats(season: number, stats: { defense: DefStats[]; of
   await fs.writeFile(path.join(OUT_DIR, `offense-ranks-${season}.csv`), `${offenseRanksCsv(stats.offense)}\n`, 'utf-8');
 }
 
+type ByteamCatMeta = { name?: string; names?: string[] };
+type ByteamRow = {
+  team?: { abbreviation?: string; displayName?: string; location?: string; name?: string };
+  categories?: Array<{ name?: string; splitId?: string; values?: number[] }>;
+};
+
+function byteamStat(
+  row: ByteamRow,
+  meta: ByteamCatMeta[],
+  catName: string,
+  splitId: string,
+  statName: string
+): number | undefined {
+  const names = meta.find((c) => c.name === catName)?.names ?? [];
+  const idx = names.indexOf(statName);
+  if (idx < 0) return undefined;
+  const values = row.categories?.find((c) => c.name === catName && c.splitId === splitId)?.values;
+  const v = values?.[idx];
+  return v != null && Number.isFinite(v) ? v : undefined;
+}
+
+export type TaleOfTheTapeWindowId = 'season' | 'last3' | 'last5';
+
+export type TaleOfTheTapeTeam = {
+  team: string;
+  teamName: string;
+  record: string;
+  games?: number;
+  totalOffenseRank: number;
+  totalDefenseRank: number;
+  rushOffenseRank: number;
+  rushDefenseRank: number;
+  passOffenseRank: number;
+  passDefenseRank: number;
+  pointsScored: number;
+  pointsAllowed: number;
+  turnoverMargin: number;
+};
+
+type TapeRaw = {
+  team: string;
+  teamName: string;
+  record: string;
+  games: number;
+  totalOff: number;
+  totalDef: number;
+  rushOff: number;
+  rushDef: number;
+  passOff: number;
+  passDef: number;
+  pointsScored: number;
+  pointsAllowed: number;
+  turnoverMargin: number;
+};
+
+type GameBoxRow = {
+  week: number;
+  eventId: string;
+  team: string;
+  pointsFor: number;
+  pointsAgainst: number;
+  totalYards: number;
+  rushYards: number;
+  passYards: number;
+  giveaways: number;
+  takeaways: number;
+  won: boolean;
+  tied: boolean;
+};
+
+function round1(n: number): number {
+  return Math.round(n * 10) / 10;
+}
+
+function rankTapeTeams(raw: TapeRaw[]): Record<string, TaleOfTheTapeTeam> {
+  const totalOffenseRank = rankDesc(raw.map((r) => ({ team: r.team, value: r.totalOff })));
+  const totalDefenseRank = rankAsc(raw.map((r) => ({ team: r.team, value: r.totalDef })));
+  const rushOffenseRank = rankDesc(raw.map((r) => ({ team: r.team, value: r.rushOff })));
+  const rushDefenseRank = rankAsc(raw.map((r) => ({ team: r.team, value: r.rushDef })));
+  const passOffenseRank = rankDesc(raw.map((r) => ({ team: r.team, value: r.passOff })));
+  const passDefenseRank = rankAsc(raw.map((r) => ({ team: r.team, value: r.passDef })));
+  const teams: Record<string, TaleOfTheTapeTeam> = {};
+  for (const r of raw) {
+    teams[r.team] = {
+      team: r.team,
+      teamName: r.teamName,
+      record: r.record,
+      games: r.games,
+      totalOffenseRank: totalOffenseRank.get(r.team) ?? 16,
+      totalDefenseRank: totalDefenseRank.get(r.team) ?? 16,
+      rushOffenseRank: rushOffenseRank.get(r.team) ?? 16,
+      rushDefenseRank: rushDefenseRank.get(r.team) ?? 16,
+      passOffenseRank: passOffenseRank.get(r.team) ?? 16,
+      passDefenseRank: passDefenseRank.get(r.team) ?? 16,
+      pointsScored: r.pointsScored,
+      pointsAllowed: r.pointsAllowed,
+      turnoverMargin: r.turnoverMargin,
+    };
+  }
+  return teams;
+}
+
+function boxStat(
+  stats: Array<{ name?: string; value?: number | string; displayValue?: string }> | undefined,
+  name: string
+): number | undefined {
+  const s = stats?.find((row) => row.name === name);
+  if (!s) return undefined;
+  if (typeof s.value === 'number' && Number.isFinite(s.value)) return s.value;
+  const fromDisplay = Number.parseFloat(String(s.displayValue ?? '').replace(/[^0-9.-]/g, ''));
+  return Number.isFinite(fromDisplay) ? fromDisplay : undefined;
+}
+
+async function mapPool<T, R>(items: T[], concurrency: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+  const out: R[] = new Array(items.length);
+  let next = 0;
+  async function worker(): Promise<void> {
+    while (next < items.length) {
+      const i = next++;
+      out[i] = await fn(items[i]);
+    }
+  }
+  const n = Math.max(1, Math.min(concurrency, items.length || 1));
+  await Promise.all(Array.from({ length: n }, () => worker()));
+  return out;
+}
+
+async function fetchFinalEventIds(season: number): Promise<Array<{ week: number; eventId: string }>> {
+  const out: Array<{ week: number; eventId: string }> = [];
+  for (let week = 1; week <= WEEKS; week++) {
+    const data = (await getJson(
+      `https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${week}&dates=${season}`
+    )) as {
+      events?: Array<{
+        id?: string | number;
+        competitions?: Array<{ status?: { type?: { completed?: boolean; name?: string } } }>;
+        status?: { type?: { completed?: boolean; name?: string } };
+      }>;
+    };
+    for (const event of data.events ?? []) {
+      const status = gameStatus(
+        event.competitions?.[0]?.status?.type?.name ?? event.status?.type?.name,
+        event.competitions?.[0]?.status?.type?.completed ?? event.status?.type?.completed
+      );
+      if (status !== 'FINAL' || event.id == null) continue;
+      out.push({ week, eventId: String(event.id) });
+    }
+  }
+  return out;
+}
+
+async function fetchGameBoxRows(
+  season: number
+): Promise<{ byTeam: Map<string, GameBoxRow[]>; byEvent: Map<string, GameBoxRow[]>; errors: number }> {
+  const events = await fetchFinalEventIds(season);
+  let errors = 0;
+  const rows = await mapPool(events, 6, async ({ week, eventId }) => {
+    try {
+      const summary = (await getJson(
+        `https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=${eventId}`
+      )) as {
+        boxscore?: {
+          teams?: Array<{
+            team?: { abbreviation?: string };
+            statistics?: Array<{ name?: string; value?: number | string; displayValue?: string }>;
+          }>;
+        };
+        header?: {
+          competitions?: Array<{
+            competitors?: Array<{
+              team?: { abbreviation?: string };
+              score?: string;
+              winner?: boolean;
+              homeAway?: string;
+            }>;
+          }>;
+        };
+      };
+      const comps = summary.header?.competitions?.[0]?.competitors ?? [];
+      if (comps.length < 2) return [] as GameBoxRow[];
+      const boxTeams = summary.boxscore?.teams ?? [];
+      const out: GameBoxRow[] = [];
+      for (const me of comps) {
+        const abbr = me.team?.abbreviation;
+        if (!abbr) continue;
+        const team = canon(abbr);
+        const opp = comps.find((c) => c.team?.abbreviation && canon(c.team.abbreviation) !== team);
+        if (!opp?.team?.abbreviation) continue;
+        const myBox = boxTeams.find((t) => t.team?.abbreviation && canon(t.team.abbreviation) === team);
+        const oppBox = boxTeams.find(
+          (t) => t.team?.abbreviation && canon(t.team.abbreviation) === canon(opp.team!.abbreviation!)
+        );
+        const pf = Number(me.score);
+        const pa = Number(opp.score);
+        if (!Number.isFinite(pf) || !Number.isFinite(pa)) continue;
+        const totalYards = boxStat(myBox?.statistics, 'totalYards');
+        const rushYards = boxStat(myBox?.statistics, 'rushingYards');
+        const passYards = boxStat(myBox?.statistics, 'netPassingYards');
+        const giveaways = boxStat(myBox?.statistics, 'turnovers');
+        const takeaways = boxStat(oppBox?.statistics, 'turnovers');
+        if (
+          totalYards == null ||
+          rushYards == null ||
+          passYards == null ||
+          giveaways == null ||
+          takeaways == null
+        ) {
+          continue;
+        }
+        out.push({
+          week,
+          eventId,
+          team,
+          pointsFor: pf,
+          pointsAgainst: pa,
+          totalYards,
+          rushYards,
+          passYards,
+          giveaways,
+          takeaways,
+          won: Boolean(me.winner) || pf > pa,
+          tied: pf === pa,
+        });
+      }
+      return out;
+    } catch {
+      errors += 1;
+      return [] as GameBoxRow[];
+    }
+  });
+
+  const byTeam = new Map<string, GameBoxRow[]>();
+  const byEvent = new Map<string, GameBoxRow[]>();
+  for (const batch of rows) {
+    for (const row of batch) {
+      const list = byTeam.get(row.team) ?? [];
+      list.push(row);
+      byTeam.set(row.team, list);
+      const eventList = byEvent.get(row.eventId) ?? [];
+      eventList.push(row);
+      byEvent.set(row.eventId, eventList);
+    }
+  }
+  for (const list of byTeam.values()) {
+    list.sort((a, b) => a.week - b.week || a.eventId.localeCompare(b.eventId));
+  }
+  return { byTeam, byEvent, errors };
+}
+
+function windowFromGames(
+  byTeam: Map<string, GameBoxRow[]>,
+  byEvent: Map<string, GameBoxRow[]>,
+  nameByTeam: Map<string, string>,
+  lastN: number
+): Record<string, TaleOfTheTapeTeam> {
+  const raw: TapeRaw[] = [];
+  for (const [team, games] of byTeam) {
+    if (games.length === 0) continue;
+    const slice = games.slice(-lastN);
+    const n = slice.length;
+    if (n === 0) continue;
+    let wins = 0;
+    let losses = 0;
+    let ties = 0;
+    let totalOff = 0;
+    let totalDef = 0;
+    let rushOff = 0;
+    let rushDef = 0;
+    let passOff = 0;
+    let passDef = 0;
+    let pointsScored = 0;
+    let pointsAllowed = 0;
+    let turnoverMargin = 0;
+    let defOk = 0;
+    for (const g of slice) {
+      const opp = (byEvent.get(g.eventId) ?? []).find((o) => o.team !== team);
+      if (!opp) continue;
+      totalOff += g.totalYards;
+      rushOff += g.rushYards;
+      passOff += g.passYards;
+      totalDef += opp.totalYards;
+      rushDef += opp.rushYards;
+      passDef += opp.passYards;
+      pointsScored += g.pointsFor;
+      pointsAllowed += g.pointsAgainst;
+      turnoverMargin += g.takeaways - g.giveaways;
+      defOk += 1;
+      if (g.tied) ties += 1;
+      else if (g.won) wins += 1;
+      else losses += 1;
+    }
+    if (defOk !== n) continue;
+    raw.push({
+      team,
+      teamName: nameByTeam.get(team) || team,
+      record: ties > 0 ? `${wins}-${losses}-${ties}` : `${wins}-${losses}`,
+      games: n,
+      totalOff: totalOff / n,
+      totalDef: totalDef / n,
+      rushOff: rushOff / n,
+      rushDef: rushDef / n,
+      passOff: passOff / n,
+      passDef: passDef / n,
+      pointsScored: round1(pointsScored / n),
+      pointsAllowed: round1(pointsAllowed / n),
+      turnoverMargin: Math.round(turnoverMargin),
+    });
+  }
+  return raw.length >= 16 ? rankTapeTeams(raw) : {};
+}
+
+/** Broadcast-style team comparison stats (no Explosives) from ESPN byteam + recent boxscores. */
+async function writeTaleOfTheTape(season: number): Promise<number> {
+  const standings = (await getJson(
+    `https://site.api.espn.com/apis/v2/sports/football/nfl/standings?season=${season}`
+  )) as {
+    children?: Array<{
+      standings?: {
+        entries?: Array<{
+          team?: { abbreviation?: string; displayName?: string };
+          stats?: Array<{ name?: string; value?: number; displayValue?: string }>;
+        }>;
+      };
+    }>;
+  };
+  const recordByTeam = new Map<string, string>();
+  const nameByTeam = new Map<string, string>();
+  for (const conf of standings.children ?? []) {
+    for (const entry of conf.standings?.entries ?? []) {
+      const abbr = entry.team?.abbreviation;
+      if (!abbr) continue;
+      const key = canon(abbr);
+      if (entry.team?.displayName) nameByTeam.set(key, entry.team.displayName);
+      const wins = entry.stats?.find((s) => s.name === 'wins')?.value;
+      const losses = entry.stats?.find((s) => s.name === 'losses')?.value;
+      const ties = entry.stats?.find((s) => s.name === 'ties')?.value ?? 0;
+      if (wins != null && losses != null) {
+        recordByTeam.set(key, ties > 0 ? `${wins}-${losses}-${ties}` : `${wins}-${losses}`);
+      }
+    }
+  }
+
+  const byteam = (await getJson(
+    `https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/statistics/byteam?region=us&lang=en&contentorigin=espn&limit=32&season=${season}&seasontype=2`
+  )) as { categories?: ByteamCatMeta[]; teams?: ByteamRow[] };
+  const meta = byteam.categories ?? [];
+  const seasonRaw: TapeRaw[] = [];
+
+  for (const row of byteam.teams ?? []) {
+    const abbr = row.team?.abbreviation;
+    if (!abbr) continue;
+    const team = canon(abbr);
+    const totalOff = byteamStat(row, meta, 'passing', '0', 'totalYards');
+    const totalDef = byteamStat(row, meta, 'passing', '900', 'totalYards');
+    const rushOff =
+      byteamStat(row, meta, 'rushing', '0', 'rushingYardsPerGame') ??
+      byteamStat(row, meta, 'rushing', '0', 'rushingYards');
+    const rushDef =
+      byteamStat(row, meta, 'rushing', '900', 'rushingYardsPerGame') ??
+      byteamStat(row, meta, 'rushing', '900', 'rushingYards');
+    const passOff =
+      byteamStat(row, meta, 'passing', '0', 'netPassingYardsPerGame') ??
+      byteamStat(row, meta, 'passing', '0', 'netPassingYards');
+    // Prefer net pass yards allowed (index of netPassingYards) over inflated gross.
+    const passDef =
+      byteamStat(row, meta, 'passing', '900', 'netPassingYards') ??
+      byteamStat(row, meta, 'passing', '900', 'netPassingYardsPerGame');
+    const pointsScored = byteamStat(row, meta, 'passing', '0', 'totalPointsPerGame');
+    const pointsAllowed = byteamStat(row, meta, 'passing', '900', 'totalPointsPerGame');
+    const turnoverMargin = byteamStat(row, meta, 'miscellaneous', '0', 'turnOverDifferential');
+    if (
+      totalOff == null ||
+      totalDef == null ||
+      rushOff == null ||
+      rushDef == null ||
+      passOff == null ||
+      passDef == null ||
+      pointsScored == null ||
+      pointsAllowed == null ||
+      turnoverMargin == null
+    ) {
+      continue;
+    }
+    const teamName =
+      nameByTeam.get(team) ||
+      row.team?.displayName ||
+      [row.team?.location, row.team?.name].filter(Boolean).join(' ') ||
+      team;
+    seasonRaw.push({
+      team,
+      teamName,
+      record: recordByTeam.get(team) || '—',
+      games: 0,
+      totalOff,
+      totalDef,
+      rushOff,
+      rushDef,
+      passOff,
+      passDef,
+      pointsScored: round1(pointsScored),
+      pointsAllowed: round1(pointsAllowed),
+      turnoverMargin: Math.round(turnoverMargin),
+    });
+  }
+
+  if (seasonRaw.length < 16) {
+    console.warn(`  tale-of-the-tape ${season}: only ${seasonRaw.length} teams — skipped`);
+    return 0;
+  }
+
+  const teams = rankTapeTeams(seasonRaw);
+  for (const [team, row] of Object.entries(teams)) {
+    if (!nameByTeam.has(team) && row.teamName) nameByTeam.set(team, row.teamName);
+  }
+
+  let last3: Record<string, TaleOfTheTapeTeam> = {};
+  let last5: Record<string, TaleOfTheTapeTeam> = {};
+  try {
+    const { byTeam, byEvent, errors } = await fetchGameBoxRows(season);
+    last3 = windowFromGames(byTeam, byEvent, nameByTeam, 3);
+    last5 = windowFromGames(byTeam, byEvent, nameByTeam, 5);
+    if (errors) console.warn(`  tale-of-the-tape boxscore misses: ${errors}`);
+    console.log(
+      `  tale-of-the-tape windows: season=${Object.keys(teams).length} last3=${Object.keys(last3).length} last5=${Object.keys(last5).length}`
+    );
+  } catch (err) {
+    console.warn(`  tale-of-the-tape recent windows unavailable: ${(err as Error).message}`);
+  }
+
+  const payload = {
+    season,
+    asOf: new Date().toISOString(),
+    source: 'espn-byteam+standings+boxscores',
+    teams,
+    windows: {
+      season: teams,
+      last3,
+      last5,
+    } satisfies Record<TaleOfTheTapeWindowId, Record<string, TaleOfTheTapeTeam>>,
+  };
+  await fs.writeFile(
+    path.join(OUT_DIR, `tale-of-the-tape-${season}.json`),
+    `${JSON.stringify(payload, null, 2)}\n`,
+    'utf-8'
+  );
+  return Object.keys(teams).length;
+}
+
 export async function run(season = SEASON): Promise<{ completedWeeks: number; currentWeek: number }> {
   const priorSeason = season - 1;
   const [games, priorStats, currentStats] = await Promise.all([
@@ -323,6 +771,13 @@ export async function run(season = SEASON): Promise<{ completedWeeks: number; cu
     await writeSeasonStats(season, currentStats);
   }
 
+  let tapeCount = 0;
+  try {
+    tapeCount = await writeTaleOfTheTape(season);
+  } catch (err) {
+    console.warn(`  tale-of-the-tape ${season} unavailable: ${(err as Error).message}`);
+  }
+
   const { completedWeeks, currentWeek } = seasonStateFromGames(rows);
   const state = {
     season,
@@ -333,7 +788,8 @@ export async function run(season = SEASON): Promise<{ completedWeeks: number; cu
   await fs.writeFile(path.join(OUT_DIR, 'season-state.json'), `${JSON.stringify(state, null, 2)}\n`, 'utf-8');
   console.log(
     `Wrote ${rows.length} schedule rows, prior ${priorSeason} D/O stats (${priorStats.defense.length}), ` +
-      `${season} through-week D/O stats (${currentStats.defense.length}). ` +
+      `${season} through-week D/O stats (${currentStats.defense.length}), ` +
+      `tale-of-the-tape ${tapeCount} teams. ` +
       `completedWeeks=${completedWeeks} currentWeek=${currentWeek}`
   );
   return { completedWeeks, currentWeek };

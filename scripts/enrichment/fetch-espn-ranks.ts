@@ -579,11 +579,44 @@ export async function run(seasonArg?: number): Promise<void> {
     'utf-8'
   );
 
-  const statusRows = [...statuses.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  // Preserve nflTeam/position/starter from fetch-player-status (D/OL injury overlay).
+  const priorMeta = new Map<
+    string,
+    { nflTeam?: string; position?: string; starter?: string }
+  >();
   const statusPath = path.join(RANK_DIR, '..', `player-status-${season}.csv`);
+  try {
+    const prior = await fs.readFile(statusPath, 'utf-8');
+    const lines = prior.trim().split(/\r?\n/);
+    const hdr = (lines[0] ?? '').split(',').map((h) => h.trim().toLowerCase());
+    const ni = hdr.indexOf('playername');
+    const ti = hdr.indexOf('nflteam');
+    const pi = hdr.indexOf('position');
+    const si = hdr.indexOf('starter');
+    if (ni >= 0) {
+      for (const line of lines.slice(1)) {
+        const cols = line.split(',');
+        const name = (cols[ni] ?? '').replace(/^"|"$/g, '').trim();
+        if (!name) continue;
+        priorMeta.set(name, {
+          nflTeam: ti >= 0 ? (cols[ti] ?? '').replace(/^"|"$/g, '').trim() || undefined : undefined,
+          position: pi >= 0 ? (cols[pi] ?? '').replace(/^"|"$/g, '').trim() || undefined : undefined,
+          starter: si >= 0 ? (cols[si] ?? '').replace(/^"|"$/g, '').trim() || undefined : undefined,
+        });
+      }
+    }
+  } catch {
+    /* first write */
+  }
+  const statusRows = [...statuses.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   await fs.writeFile(
     statusPath,
-    `playerName,status\n${statusRows.map(([name, status]) => `${csvEscape(name)},${csvEscape(status)}`).join('\n')}\n`,
+    `playerName,status,nflTeam,position,starter\n${statusRows
+      .map(([name, status]) => {
+        const meta = priorMeta.get(name);
+        return `${csvEscape(name)},${csvEscape(status)},${csvEscape(meta?.nflTeam)},${csvEscape(meta?.position)},${csvEscape(meta?.starter)}`;
+      })
+      .join('\n')}\n`,
     'utf-8'
   );
 

@@ -18,6 +18,7 @@ import {
   resultFromScores,
 } from './pgFuture';
 import { week1SeedWinPct } from './pgWeek1Seed';
+import { dedupePoolgeniusTeams } from './poolgeniusSnapshot';
 import { availabilityAdjustment } from './starterAvailability';
 
 export type SurvivorMode = 'win' | 'lose';
@@ -41,6 +42,30 @@ export interface SurvivorContextItem {
   points: number;
   /** Which side of the matchup the note is about. */
   about: 'self' | 'opp' | 'slate';
+}
+
+export interface SurvivorTaleOfTheTapeRow {
+  key: string;
+  label: string;
+  left: string;
+  right: string;
+  better: 'left' | 'right' | 'tie';
+}
+
+export type SurvivorTaleOfTheTapeWindowId = 'season' | 'last3' | 'last5';
+
+export interface SurvivorTaleOfTheTapeWindow {
+  available: boolean;
+  leftRecord: string;
+  rightRecord: string;
+  rows: SurvivorTaleOfTheTapeRow[];
+}
+
+export interface SurvivorTaleOfTheTape {
+  left: { team: string; teamName: string; record: string };
+  right: { team: string; teamName: string; record: string };
+  rows: SurvivorTaleOfTheTapeRow[];
+  windows?: Record<SurvivorTaleOfTheTapeWindowId, SurvivorTaleOfTheTapeWindow>;
 }
 
 export interface SurvivorWeekTeam {
@@ -69,6 +94,8 @@ export interface SurvivorWeekTeam {
   /** Best leftover low-ownership side (not in top 3). */
   contrarian?: boolean;
   reason: string;
+  /** Season team-vs-team tape for List View expand (no Explosives). */
+  taleOfTheTape?: SurvivorTaleOfTheTape | null;
 }
 
 export interface SurvivorSeasonCell {
@@ -215,6 +242,12 @@ function contextFor(
     oppPlayers: game.opponent
       ? enrichmentStore.listTeamSkillPlayers(game.opponent, season)
       : [],
+    teamDefense: enrichmentStore.listTeamDefensePlayers(key),
+    oppDefense: game.opponent
+      ? enrichmentStore.listTeamDefensePlayers(game.opponent)
+      : [],
+    teamOline: enrichmentStore.listTeamOlinePlayers(key),
+    oppOline: game.opponent ? enrichmentStore.listTeamOlinePlayers(game.opponent) : [],
   });
   const adj = Math.round(clampContext(travel.adj + availability.adj) * 10) / 10;
   const items = [
@@ -244,7 +277,12 @@ function losePct(win: number | null): number | null {
 
 function cellFor(team: FileTeam, week: number) {
   const raw = team.future.find((c) => c.week === week);
-  return raw ? normalizePgFutureCell(raw) : undefined;
+  const cell = raw ? normalizePgFutureCell(raw) : undefined;
+  if (!cell || cell.bye || cell.winPct != null) return cell;
+  // Season grid / List View: when align dropped a %, use the board snap from when that week was current.
+  const snap = team.weekBoards?.[String(week)]?.pgWinPct;
+  if (snap == null || !Number.isFinite(snap)) return cell;
+  return { ...cell, winPct: snap };
 }
 
 function scheduleOppLabel(game: {
@@ -293,10 +331,26 @@ function overlaySchedule(team: string, week: number, cell: ReturnType<typeof cel
   };
 }
 
+function oppCode(raw?: string | null): string {
+  return String(raw ?? '')
+    .replace(/^@/, '')
+    .replace(/^(vs\.|at)\s+/i, '')
+    .replace(/\s*\(.*\)$/, '')
+    .trim()
+    .toUpperCase();
+}
+
 function weekBoardSnap(team: FileTeam, week: number, currentWeek: number): PgWeekBoardSnap | undefined {
   const stored = team.weekBoards?.[String(week)];
   if (stored) return stored;
   if (week !== currentWeek) return undefined;
+  // Top-level row is only safe when it still matches this week's slate. A bumped
+  // `file.week` without a fresh weekBoards snap otherwise paints last week's
+  // matchup / ML / Pop onto the new week (e.g. CIN at WAS while playing NO).
+  const game = enrichmentStore.getScheduleGame(team.team, week);
+  const expected = game?.bye ? '' : oppCode(game?.opponent);
+  const snapOpp = oppCode(team.opponent) || oppCode(team.matchupLabel);
+  if (expected && snapOpp && snapOpp !== expected) return undefined;
   return {
     opponent: team.opponent,
     home: team.home,
@@ -369,15 +423,23 @@ function reason(
 export async function buildSurvivorBoard(mode: SurvivorMode, week?: number): Promise<SurvivorBoard> {
   await enrichmentStore.load();
   const raw = await fs.readFile(path.join(enrichmentDir(), FILE), 'utf8');
-  const file = JSON.parse(raw) as FilePayload;
+  let file: FilePayload;
+  try {
+    file = JSON.parse(raw) as FilePayload;
+  } catch (err) {
+    throw new Error(
+      `Survivor data file ${FILE} is invalid JSON (${(err as Error).message}). Re-run enrichment:fetch-poolgenius or restore the last good snapshot.`
+    );
+  }
   const assets = await loadContextAssets();
+  const teams = dedupePoolgeniusTeams(file.teams);
   const currentWeek = file.week ?? enrichmentStore.currentWeek();
   const w = Math.min(18, Math.max(1, week ?? currentWeek));
   const ctxByTeam = new Map<string, ReturnType<typeof contextFor>>();
-  for (const team of file.teams) {
+  for (const team of teams) {
     ctxByTeam.set(team.team, contextFor(team.team, w, assets));
   }
-  const scored = file.teams
+  const scored = teams
     .map((team) => ({
       team,
       score: pickScore(mode, team, w, ctxByTeam.get(team.team)?.adj ?? 0, currentWeek),
@@ -392,7 +454,7 @@ export async function buildSurvivorBoard(mode: SurvivorMode, week?: number): Pro
     rankOf.set(row.team.team, rank);
   }
 
-  const weekTeams: SurvivorWeekTeam[] = file.teams.map((team) => {
+  const weekTeams: SurvivorWeekTeam[] = teams.map((team) => {
     const cell = overlaySchedule(team.team, w, cellFor(team, w));
     const bye = Boolean(cell.bye);
     const pickRank = bye ? null : (rankOf.get(team.team) ?? null);
@@ -423,10 +485,21 @@ export async function buildSurvivorBoard(mode: SurvivorMode, week?: number): Pro
           ? `at ${cell.opp.slice(1)}`
           : `vs. ${cell.opp}`
         : '');
+    const opponent = snap?.opponent || cell.opp || team.opponent;
+    const oppCode = canonicalTeam(
+      String(opponent || '')
+        .replace(/^@/, '')
+        .replace(/^(vs\.?|at)\s+/i, '')
+        .trim(),
+    );
+    const taleOfTheTape =
+      bye || !oppCode
+        ? null
+        : enrichmentStore.compareTaleOfTheTape(team.team, oppCode, 2026) ?? null;
     return {
       team: team.team,
       teamName: team.teamName,
-      opponent: snap?.opponent || cell.opp || team.opponent,
+      opponent,
       home: snap?.home ?? !String(cell.opp ?? '').startsWith('@'),
       matchupLabel,
       pgWinPct: cell.winPct ?? snap?.pgWinPct ?? null,
@@ -445,6 +518,7 @@ export async function buildSurvivorBoard(mode: SurvivorMode, week?: number): Pro
       pickRank,
       recommended: pickRank != null && pickRank <= 3,
       reason: reason(mode, team, w, pickRank ?? 99, ctx.notes, currentWeek),
+      taleOfTheTape,
     };
   });
 
@@ -483,7 +557,7 @@ export async function buildSurvivorBoard(mode: SurvivorMode, week?: number): Pro
     null;
   if (contrarian) contrarian.contrarian = true;
 
-  const seasonRows: SurvivorSeasonRow[] = file.teams.map((team) => ({
+  const seasonRows: SurvivorSeasonRow[] = teams.map((team) => ({
     team: team.team,
     teamName: team.teamName,
     futureValue: team.futureValue,

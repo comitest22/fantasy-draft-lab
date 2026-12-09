@@ -3,7 +3,7 @@ import { buildEspnStyleOprkSlate, buildPlayerSosSlate } from '../analysis/player
 import { loadContextAssets } from '../analysis/survivor';
 import { invertDefenseRank } from '../analysis/tdMatchup';
 import { enrichmentStore } from '../data/enrichment';
-import { readEspnAuth } from '../data/store';
+import { readEspnAuth } from '../data/userStore';
 import type { MyTeamFile, MyTeamPlayer, MyTeamRosterPlayer, MyTeamRosterView } from '../types';
 import {
   buildEspnOprkSlateFromMatrix,
@@ -13,9 +13,11 @@ import {
   type EspnOprkAverageMatrix,
   type EspnOprkMatrix,
 } from './espnOprk';
-import type { EspnAuth } from './espnLeague';
+import { fetchEspnLeague, rosterForTeam, type EspnAuth } from './espnLeague';
 import {
   fetchEspnWeekScoring,
+  fillMissingSeasonPosStats,
+  fillMissingWeekProjections,
   mergeWeekScoring,
   readCommittedEspnWeekScoring,
   type EspnWeekPlayerScoring,
@@ -27,17 +29,26 @@ import {
   type WeeklyDefenseAllowed,
 } from './vsPosMatchup';
 
+function clampViewWeek(week: number): number {
+  if (!Number.isFinite(week)) return 1;
+  return Math.min(18, Math.max(1, Math.round(week)));
+}
+
 function resolveTeam(player: MyTeamPlayer, season: number): string {
   return player.nflTeam || enrichmentStore.rosterTeam(player.name, season) || '';
 }
 
-async function resolveAuth(): Promise<EspnAuth | null> {
+async function resolveAuth(userId?: string): Promise<EspnAuth | null> {
+  if (userId) {
+    const fromUser = await readEspnAuth(userId);
+    if (fromUser) return fromUser;
+  }
   const fromEnv = {
     espnS2: process.env.ESPN_S2?.trim() ?? '',
     swid: process.env.ESPN_SWID?.trim() ?? '',
   };
   if (fromEnv.espnS2 && fromEnv.swid) return fromEnv;
-  return readEspnAuth();
+  return null;
 }
 
 function fantasyWeatherLabel(label: string): string {
@@ -80,12 +91,18 @@ function enrichPlayer(
   const status = player.status || enrichmentStore.getPlayerStatus(player.name);
   const game = team ? enrichmentStore.getScheduleGame(team, week) : undefined;
   const points = enrichmentStore.getSeasonPoints(player.name, season);
-  const fpts = points?.fantasyPoints ?? enrichmentStore.getFantasyPoints(player.name, season);
+  const scoring = weekScoring?.get(player.espnId);
+  // Prefer ESPN season totals / positionalRanking (same as the league site + FA strip).
+  const fpts =
+    scoring?.fantasyPoints ??
+    points?.fantasyPoints ??
+    enrichmentStore.getFantasyPoints(player.name, season);
   const gp = points?.gamesPlayed;
   const avg =
     fpts != null && gp != null && gp > 0 ? Math.round((fpts / gp) * 100) / 100 : undefined;
   const depth = enrichmentStore.getDepthPlayer(player.name, season);
   const posRank =
+    scoring?.posRank ??
     enrichmentStore.getPositionalEosRank(player.name, season) ??
     enrichmentStore.getEspnPosRank(player.name, player.position);
 
@@ -114,7 +131,6 @@ function enrichPlayer(
       ? status
       : undefined;
 
-  const scoring = weekScoring?.get(player.espnId);
   const weather = attachWeather(resolvedTeam, week, game, assets);
   const onBye = Boolean(game?.bye);
   const opponent = onBye ? undefined : game?.opponent;
@@ -159,29 +175,47 @@ function enrichPlayer(
 
 export async function enrichMyTeam(
   team: MyTeamFile,
-  opts?: { stats?: boolean }
+  opts?: { stats?: boolean; userId?: string; week?: number }
 ): Promise<MyTeamRosterView> {
   await enrichmentStore.load();
-  const week = enrichmentStore.currentWeek();
+  const liveWeek = enrichmentStore.currentWeek();
+  const viewWeek = clampViewWeek(opts?.week ?? liveWeek);
   const assets = await loadContextAssets();
 
+  let rosterSource: MyTeamFile = team;
   let espnMatrix: EspnOprkMatrix | null = null;
   let espnAverages: EspnOprkAverageMatrix | null = null;
   let liveScoring: Map<number, EspnWeekPlayerScoring> | null = null;
   try {
-    const auth = await resolveAuth();
+    const auth = await resolveAuth(opts?.userId);
     if (auth) {
-      const [bundle, scoring] = await Promise.all([
-        fetchEspnOprkBundle(team.leagueId, team.season, auth, week).catch(() => null),
-        fetchEspnWeekScoring(team.leagueId, team.season, auth, week, team.teamId).catch(
+      // Historical / future scoring periods: pull that week’s ESPN lineup slots.
+      // Live week keeps the imported snapshot unless an explicit week was requested.
+      const wantPeriodRoster = opts?.week != null;
+      const [bundle, scoring, periodPayload] = await Promise.all([
+        fetchEspnOprkBundle(team.leagueId, team.season, auth, viewWeek).catch(() => null),
+        fetchEspnWeekScoring(team.leagueId, team.season, auth, viewWeek, team.teamId).catch(
           () => null
         ),
+        wantPeriodRoster
+          ? fetchEspnLeague(team.leagueId, team.season, auth, viewWeek).catch(() => null)
+          : Promise.resolve(null),
       ]);
       if (bundle) {
         espnMatrix = bundle.ranks;
         espnAverages = bundle.averages;
       }
       liveScoring = scoring;
+      if (periodPayload) {
+        const periodRoster = rosterForTeam(periodPayload, team.teamId);
+        if (periodRoster?.players.length) {
+          rosterSource = {
+            ...team,
+            teamName: periodRoster.teamName || team.teamName,
+            players: periodRoster.players,
+          };
+        }
+      }
     }
   } catch {
     espnMatrix = null;
@@ -198,18 +232,40 @@ export async function enrichMyTeam(
     const committed = await readCommittedEspnOprkBundle(team.season);
     if (committed?.averages) espnAverages = committed.averages;
   }
-  const weekScoring = mergeWeekScoring(
-    liveScoring,
-    await readCommittedEspnWeekScoring(team.season)
+  const weekScoring =
+    mergeWeekScoring(
+      liveScoring,
+      await readCommittedEspnWeekScoring(team.season, viewWeek)
+    ) ?? new Map<number, EspnWeekPlayerScoring>();
+  // mRoster often blanks Proj for players who were on bye in the live week when
+  // viewing a later period — backfill from public ESPN projections.
+  const needsProj = rosterSource.players.filter((p) => {
+    if (weekScoring.get(p.espnId)?.projectedPoints != null) return false;
+    const teamAbbr = resolveTeam(p, team.season);
+    const game = teamAbbr ? enrichmentStore.getScheduleGame(teamAbbr, viewWeek) : undefined;
+    return !game?.bye;
+  });
+  if (needsProj.length > 0) {
+    await fillMissingWeekProjections(
+      weekScoring,
+      team.season,
+      viewWeek,
+      needsProj.map((p) => p.espnId)
+    );
+  }
+  await fillMissingSeasonPosStats(
+    weekScoring,
+    team.season,
+    rosterSource.players.map((p) => p.espnId)
   );
   const completedWeeks = enrichmentStore.completedWeeks();
   const weekly = await loadWeeklyDefenseAllowed(team.season);
 
-  let players = team.players.map((p) =>
+  let players = rosterSource.players.map((p) =>
     enrichPlayer(
       p,
       team.season,
-      week,
+      viewWeek,
       completedWeeks,
       espnMatrix,
       espnAverages,
@@ -222,8 +278,9 @@ export async function enrichMyTeam(
     players = await attachSeasonStats(players, team.season);
   }
   return {
-    ...team,
-    currentWeek: week,
+    ...rosterSource,
+    currentWeek: liveWeek,
+    viewWeek,
     completedWeeks,
     players,
   };

@@ -2,10 +2,12 @@ import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import HeaderSearch from '../components/HeaderSearch';
 import NavFlyoutMenu from '../components/NavFlyoutMenu';
+import { useAuth } from '../contexts/AuthContext';
 import { homeMenuItems } from '../nav/appNav';
 import { navFlyoutByPath, type NavFlyoutId } from '../nav/homeFlyouts';
 
 export default function HomePage() {
+  const { user, logout } = useAuth();
   const [openFlyout, setOpenFlyout] = useState<NavFlyoutId | null>(null);
 
   const closeFlyout = useCallback(() => setOpenFlyout(null), []);
@@ -16,6 +18,17 @@ export default function HomePage() {
 
   return (
     <section className="panel home-landing">
+      <div className="home-auth-link">
+        {user ? (
+          <button type="button" className="button secondary small" onClick={logout}>
+            Log out ({user.displayName || user.username})
+          </button>
+        ) : (
+          <Link to="/login" className="button secondary small">
+            Log in
+          </Link>
+        )}
+      </div>
       <div className="home-launch">
         <div className="home-hero">
           <div className="home-brand">

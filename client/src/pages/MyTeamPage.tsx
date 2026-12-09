@@ -1183,17 +1183,20 @@ function LineupVsStrip({
 /** Compact best-available FA strip under a lineup row. */
 function LineupFaStrip({
   season,
+  week,
   position,
   platform,
   onOpenBio,
 }: {
   season: number;
+  /** Lineup view week — Opp / Proj / OPRK match the NFL Week header. */
+  week: number;
   position: FreeAgentPosFilter;
   platform?: FantasyPlatform;
   onOpenBio: (name: string, opts?: OpenBioOpts) => void;
 }) {
   const [rows, setRows] = useState<FreeAgentPlayer[] | null>(null);
-  const [currentWeek, setCurrentWeek] = useState(1);
+  const [currentWeek, setCurrentWeek] = useState(week);
   const [completedWeeks, setCompletedWeeks] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -1210,7 +1213,7 @@ function LineupFaStrip({
     setOpenSos(new Set());
     // ESPN ranks the wire by %Rost; fetch a wider page, then keep top N by projection.
     const fetchLimit = position === 'D/ST' || position === 'K' ? 80 : 50;
-    void getFreeAgents(season, { position, limit: fetchLimit })
+    void getFreeAgents(season, { position, limit: fetchLimit, week })
       .then((view) => {
         if (cancelled) return;
         setRows(view.players);
@@ -1228,7 +1231,7 @@ function LineupFaStrip({
     return () => {
       cancelled = true;
     };
-  }, [season, position]);
+  }, [season, position, week]);
 
   const label = position === 'ALL' ? 'players' : position;
   // Null sort (after cycling a column off) falls back to week projection.
@@ -1580,9 +1583,69 @@ function LineupColGroup() {
   );
 }
 
+type WeekNavProps = {
+  week: number;
+  onChange: (week: number) => void;
+  loading?: boolean;
+};
+
+function LineupWeekNav({
+  week,
+  onChange,
+  loading,
+  minWeek = 1,
+  maxWeek = 18,
+}: WeekNavProps & { minWeek?: number; maxWeek?: number }) {
+  return (
+    <div className="mt-week-nav">
+      <button
+        type="button"
+        className="mt-week-nav-btn"
+        disabled={loading || week <= minWeek}
+        onClick={() => onChange(week - 1)}
+        aria-label={`Previous week, week ${week - 1}`}
+        title={`Week ${week - 1}`}
+      >
+        ‹
+      </button>
+      <span className="mt-week-nav-label">NFL Week {week}</span>
+      <button
+        type="button"
+        className="mt-week-nav-btn"
+        disabled={loading || week >= maxWeek}
+        onClick={() => onChange(week + 1)}
+        aria-label={`Next week, week ${week + 1}`}
+        title={`Week ${week + 1}`}
+      >
+        ›
+      </button>
+    </div>
+  );
+}
+
+function WeekGroupLabel({
+  weekLabel,
+  weekNav,
+}: {
+  weekLabel: string;
+  weekNav?: WeekNavProps;
+}) {
+  if (weekNav) {
+    return (
+      <LineupWeekNav
+        week={weekNav.week}
+        onChange={weekNav.onChange}
+        loading={weekNav.loading}
+      />
+    );
+  }
+  return <>{weekLabel}</>;
+}
+
 function FantasyRosterTable({
   title,
   weekLabel,
+  weekNav,
   seasonLabel,
   season,
   currentWeek,
@@ -1596,6 +1659,7 @@ function FantasyRosterTable({
 }: {
   title: string;
   weekLabel: string;
+  weekNav?: WeekNavProps;
   seasonLabel: string;
   season: number;
   currentWeek: number;
@@ -1695,7 +1759,7 @@ function FantasyRosterTable({
               {title}
             </th>
             <th colSpan={6} className="mt-group-week">
-              {weekLabel}
+              <WeekGroupLabel weekLabel={weekLabel} weekNav={weekNav} />
             </th>
             <th colSpan={4} className="mt-group-season">
               {seasonLabel}
@@ -1884,6 +1948,7 @@ function FantasyRosterTable({
                         {faOpen && (
                           <LineupFaStrip
                             season={season}
+                            week={currentWeek}
                             position={faFilterFor(p)}
                             platform={platform}
                             onOpenBio={onOpenBio}
@@ -2025,6 +2090,7 @@ function sharedStatValue(
 
 function StatsQbTable({
   weekLabel,
+  weekNav,
   players,
   onOpenBio,
   currentWeek,
@@ -2034,6 +2100,7 @@ function StatsQbTable({
   vsExpand,
 }: {
   weekLabel: string;
+  weekNav?: WeekNavProps;
   players: MyTeamRosterPlayer[];
   onOpenBio: (name: string) => void;
   currentWeek: number;
@@ -2113,7 +2180,7 @@ function StatsQbTable({
               Quarterbacks
             </th>
             <th colSpan={2} className="mt-group-week">
-              {weekLabel}
+              <WeekGroupLabel weekLabel={weekLabel} weekNav={weekNav} />
             </th>
             <th colSpan={6} className="mt-group-week">
               Passing
@@ -2223,6 +2290,7 @@ function StatsQbTable({
 
 function StatsFlexTable({
   weekLabel,
+  weekNav,
   players,
   onOpenBio,
   currentWeek,
@@ -2232,6 +2300,7 @@ function StatsFlexTable({
   vsExpand,
 }: {
   weekLabel: string;
+  weekNav?: WeekNavProps;
   players: MyTeamRosterPlayer[];
   onOpenBio: (name: string) => void;
   currentWeek: number;
@@ -2323,7 +2392,7 @@ function StatsFlexTable({
               Backs and Receivers
             </th>
             <th colSpan={2} className="mt-group-week">
-              {weekLabel}
+              <WeekGroupLabel weekLabel={weekLabel} weekNav={weekNav} />
             </th>
             <th colSpan={4} className="mt-group-week">
               Rushing
@@ -2440,6 +2509,7 @@ function StatsFlexTable({
 
 function StatsDstTable({
   weekLabel,
+  weekNav,
   players,
   onOpenBio,
   currentWeek,
@@ -2449,6 +2519,7 @@ function StatsDstTable({
   vsExpand,
 }: {
   weekLabel: string;
+  weekNav?: WeekNavProps;
   players: MyTeamRosterPlayer[];
   onOpenBio: (name: string) => void;
   currentWeek: number;
@@ -2522,7 +2593,7 @@ function StatsDstTable({
               Team D/ST
             </th>
             <th colSpan={2} className="mt-group-week">
-              {weekLabel}
+              <WeekGroupLabel weekLabel={weekLabel} weekNav={weekNav} />
             </th>
             <th colSpan={8} className="mt-group-week">
               Team Defense / Special Teams
@@ -2615,6 +2686,7 @@ function StatsDstTable({
 
 function StatsKickerTable({
   weekLabel,
+  weekNav,
   players,
   onOpenBio,
   currentWeek,
@@ -2624,6 +2696,7 @@ function StatsKickerTable({
   vsExpand,
 }: {
   weekLabel: string;
+  weekNav?: WeekNavProps;
   players: MyTeamRosterPlayer[];
   onOpenBio: (name: string) => void;
   currentWeek: number;
@@ -2685,7 +2758,7 @@ function StatsKickerTable({
               Kickers
             </th>
             <th colSpan={2} className="mt-group-week">
-              {weekLabel}
+              <WeekGroupLabel weekLabel={weekLabel} weekNav={weekNav} />
             </th>
             <th colSpan={5} className="mt-group-week">
               Kicking
@@ -2772,7 +2845,9 @@ function StatsKickerTable({
 
 function FreeAgentsPanel({
   season,
+  week,
   weekLabel,
+  weekNav,
   seasonLabel,
   onOpenBio,
   platform,
@@ -2785,7 +2860,10 @@ function FreeAgentsPanel({
   onApplyShowAll,
 }: {
   season: number;
+  /** Lineup / Players shared view week — Opp / Proj / OPRK for that scoring period. */
+  week: number;
   weekLabel: string;
+  weekNav?: WeekNavProps;
   seasonLabel: string;
   onOpenBio: (name: string, opts?: OpenBioOpts) => void;
   platform?: FantasyPlatform;
@@ -2812,7 +2890,7 @@ function FreeAgentsPanel({
     setSort(null);
     // Deep enough that low-%Rost / high-Last waiver hits still appear; includeSos
     // for remaining-schedule expand on the Players tab.
-    void getFreeAgents(season, { position: pos, limit: 150, includeSos: true })
+    void getFreeAgents(season, { position: pos, limit: 150, includeSos: true, week })
       .then((view) => {
         if (cancelled) return;
         setData(view);
@@ -2828,7 +2906,7 @@ function FreeAgentsPanel({
     return () => {
       cancelled = true;
     };
-  }, [season, pos]);
+  }, [season, pos, week]);
 
   const q = query.trim().toLowerCase();
   const filtered =
@@ -2935,7 +3013,7 @@ function FreeAgentsPanel({
                   Players
                 </th>
                 <th colSpan={9} className="mt-group-week">
-                  {weekLabel}
+                  <WeekGroupLabel weekLabel={weekLabel} weekNav={weekNav} />
                 </th>
                 <th colSpan={4} className="mt-group-season">
                   {seasonLabel}
@@ -3161,6 +3239,7 @@ export default function MyTeamPage() {
   const [team, setTeam] = useState<MyTeamRosterView | null>(null);
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
+  const [weekLoading, setWeekLoading] = useState(false);
   const [statsLoading, setStatsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [missing, setMissing] = useState(false);
@@ -3314,12 +3393,17 @@ export default function MyTeamPage() {
   }, []);
 
   const season = team?.season;
+  const liveWeek = team?.currentWeek;
+  const viewWeek = team?.viewWeek ?? team?.currentWeek;
   useEffect(() => {
     if (view !== 'stats' || season == null || statsLoaded) return;
     let cancelled = false;
     setStatsLoading(true);
     setError(null);
-    void getMyTeam(season, { stats: true })
+    void getMyTeam(season, {
+      stats: true,
+      week: viewWeek != null && liveWeek != null && viewWeek !== liveWeek ? viewWeek : undefined,
+    })
       .then((data) => {
         if (cancelled) return;
         setTeam(data);
@@ -3335,7 +3419,27 @@ export default function MyTeamPage() {
     return () => {
       cancelled = true;
     };
-  }, [view, season, statsLoaded]);
+  }, [view, season, statsLoaded, viewWeek, liveWeek]);
+
+  async function changeViewWeek(week: number) {
+    if (!team || weekLoading) return;
+    const next = Math.min(18, Math.max(1, week));
+    const shown = team.viewWeek ?? team.currentWeek;
+    if (next === shown) return;
+    setWeekLoading(true);
+    setError(null);
+    try {
+      const data = await getMyTeam(team.season, {
+        week: next,
+        stats: view === 'stats' && statsLoaded ? true : undefined,
+      });
+      setTeam(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setWeekLoading(false);
+    }
+  }
 
   useLayoutEffect(() => {
     if (view !== 'fantasy' && view !== 'stats') {
@@ -3413,8 +3517,14 @@ export default function MyTeamPage() {
     rosterFilter
   );
   const ir = filterRosterPlayers(sectionPlayers(team.players, IR_SLOTS), rosterFilter);
-  const weekLabel = `NFL Week ${team.currentWeek}`;
+  const shownWeek = team.viewWeek ?? team.currentWeek;
+  const weekLabel = `NFL Week ${shownWeek}`;
   const seasonLabel = `${team.season} Season`;
+  const lineupWeekNav = {
+    week: shownWeek,
+    onChange: changeViewWeek,
+    loading: weekLoading,
+  };
   const qbs = filterRosterPlayers(byPositions(team.players, ['QB']), rosterFilter);
   const flex = filterRosterPlayers(
     byPositions(team.players, ['RB', 'WR', 'TE']),
@@ -3430,6 +3540,7 @@ export default function MyTeamPage() {
           <PageTitle className="mt-team-name">{team.teamName}</PageTitle>
           <p className="subtitle">
             {team.season} · League {team.leagueId} · Week {team.currentWeek}
+            {shownWeek !== team.currentWeek ? ` · Viewing ${shownWeek}` : ''}
             · Synced {formatWhen(team.refreshedAt)}
           </p>
         </div>
@@ -3499,7 +3610,9 @@ export default function MyTeamPage() {
         {view === 'players' ? (
           <FreeAgentsPanel
             season={team.season}
+            week={shownWeek}
             weekLabel={weekLabel}
+            weekNav={lineupWeekNav}
             seasonLabel={seasonLabel}
             onOpenBio={openBio}
             platform={team.platform}
@@ -3524,9 +3637,10 @@ export default function MyTeamPage() {
             <FantasyRosterTable
               title="Starters"
               weekLabel={weekLabel}
+              weekNav={lineupWeekNav}
               seasonLabel={seasonLabel}
               season={team.season}
-              currentWeek={team.currentWeek}
+              currentWeek={shownWeek}
               completedWeeks={team.completedWeeks}
               platform={team.platform}
               players={starters}
@@ -3538,9 +3652,10 @@ export default function MyTeamPage() {
             <FantasyRosterTable
               title="Bench"
               weekLabel={weekLabel}
+              weekNav={lineupWeekNav}
               seasonLabel={seasonLabel}
               season={team.season}
-              currentWeek={team.currentWeek}
+              currentWeek={shownWeek}
               completedWeeks={team.completedWeeks}
               platform={team.platform}
               players={bench}
@@ -3551,9 +3666,10 @@ export default function MyTeamPage() {
             <FantasyRosterTable
               title="IR"
               weekLabel={weekLabel}
+              weekNav={lineupWeekNav}
               seasonLabel={seasonLabel}
               season={team.season}
-              currentWeek={team.currentWeek}
+              currentWeek={shownWeek}
               completedWeeks={team.completedWeeks}
               platform={team.platform}
               players={ir}
@@ -3576,9 +3692,10 @@ export default function MyTeamPage() {
           >
             <StatsQbTable
               weekLabel={weekLabel}
+              weekNav={lineupWeekNav}
               players={qbs}
               onOpenBio={openBio}
-              currentWeek={team.currentWeek}
+              currentWeek={shownWeek}
               completedWeeks={team.completedWeeks}
               platform={team.platform}
               scheduleExpand={statsSchedExpand}
@@ -3586,9 +3703,10 @@ export default function MyTeamPage() {
             />
             <StatsFlexTable
               weekLabel={weekLabel}
+              weekNav={lineupWeekNav}
               players={flex}
               onOpenBio={openBio}
-              currentWeek={team.currentWeek}
+              currentWeek={shownWeek}
               completedWeeks={team.completedWeeks}
               platform={team.platform}
               scheduleExpand={statsSchedExpand}
@@ -3596,9 +3714,10 @@ export default function MyTeamPage() {
             />
             <StatsDstTable
               weekLabel={weekLabel}
+              weekNav={lineupWeekNav}
               players={dst}
               onOpenBio={openBio}
-              currentWeek={team.currentWeek}
+              currentWeek={shownWeek}
               completedWeeks={team.completedWeeks}
               platform={team.platform}
               scheduleExpand={statsSchedExpand}
@@ -3606,9 +3725,10 @@ export default function MyTeamPage() {
             />
             <StatsKickerTable
               weekLabel={weekLabel}
+              weekNav={lineupWeekNav}
               players={kickers}
               onOpenBio={openBio}
-              currentWeek={team.currentWeek}
+              currentWeek={shownWeek}
               completedWeeks={team.completedWeeks}
               platform={team.platform}
               scheduleExpand={statsSchedExpand}
