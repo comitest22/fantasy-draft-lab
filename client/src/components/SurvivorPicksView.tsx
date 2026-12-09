@@ -188,16 +188,6 @@ function bpaTriggerParts(
   };
 }
 
-function bpaTriggerKey(
-  mode: SurvivorMode,
-  board: SurvivorBoard,
-  entries: Entry[],
-  invert: boolean,
-): string {
-  const parts = bpaTriggerParts(mode, board, entries, invert);
-  return `${parts.boardKey}|${parts.lockKey}|${parts.elimKey}`;
-}
-
 /** Preserve manual picks only when the trigger is a lock/unlock; reoptimize on elim / board / first load with a dead ticket. */
 function shouldPreserveUnlockedChosen(
   prev: BpaTriggerParts | null,
