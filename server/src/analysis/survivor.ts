@@ -433,7 +433,10 @@ export async function buildSurvivorBoard(mode: SurvivorMode, week?: number): Pro
   }
   const assets = await loadContextAssets();
   const teams = dedupePoolgeniusTeams(file.teams);
-  const currentWeek = file.week ?? enrichmentStore.currentWeek();
+  // NFL calendar from season-state; do not stick on a stale PoolGenius `file.week`
+  // when the Tuesday job soft-skips (gated trial / unpublished grid).
+  const storeWeek = enrichmentStore.currentWeek();
+  const currentWeek = storeWeek || file.week || 1;
   const w = Math.min(18, Math.max(1, week ?? currentWeek));
   const ctxByTeam = new Map<string, ReturnType<typeof contextFor>>();
   for (const team of teams) {

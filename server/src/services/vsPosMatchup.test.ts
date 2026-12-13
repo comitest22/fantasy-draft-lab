@@ -4,9 +4,28 @@ import {
   averageLast3FpAllowed,
   buildVsPosMatchup,
   emptyWeeklyDefenseAllowed,
+  kickerFantasyFromBuckets,
   rankAscending,
   yardsPerGameFromWeeks,
 } from './vsPosMatchup';
+
+describe('kickerFantasyFromBuckets', () => {
+  it('scores ESPN-style FG distance + PAT', () => {
+    const names = [
+      'fg_made_0_19',
+      'fg_made_20_29',
+      'fg_made_30_39',
+      'fg_made_40_49',
+      'fg_made_50_59',
+      'fg_made_60_',
+      'pat_made',
+    ];
+    const row = ['0', '1', '0', '1', '1', '0', '2'];
+    const col = (name: string) => names.indexOf(name);
+    // 3 + 4 + 5 + 2 = 14
+    assert.equal(kickerFantasyFromBuckets(row, col), 14);
+  });
+});
 
 describe('averageLast3FpAllowed', () => {
   it('averages the last three completed weeks that have data', () => {
@@ -279,5 +298,48 @@ describe('buildVsPosMatchup', () => {
     assert.equal(m!.tdsAllowed, undefined);
     assert.equal(m!.airYardsPerGame, undefined);
     assert.equal(m!.rushYardsPerGame, undefined);
+  });
+
+  it('fills L3 FPA for kickers from weekly board', () => {
+    const weekly = emptyWeeklyDefenseAllowed({
+      fpaByPos: new Map([
+        [
+          'K',
+          new Map([
+            [
+              'MIN',
+              new Map([
+                [11, 4],
+                [12, 8],
+                [13, 6],
+              ]),
+            ],
+            [
+              'ATL',
+              new Map([
+                [11, 12],
+                [12, 10],
+                [13, 11],
+              ]),
+            ],
+          ]),
+        ],
+      ]),
+    });
+    const m = buildVsPosMatchup({
+      opponent: 'MIN',
+      position: 'K',
+      season: 2026,
+      completedWeeks: 13,
+      ranks: null,
+      averages: null,
+      weekly,
+      oppRank: 2,
+    });
+    assert.ok(m);
+    assert.equal(m!.last3FpAllowed, 6);
+    assert.equal(m!.last3FpAllowedRank, 1);
+    assert.equal(m!.yardsAllowedPerGame, undefined);
+    assert.equal(m!.last3AirYards, undefined);
   });
 });

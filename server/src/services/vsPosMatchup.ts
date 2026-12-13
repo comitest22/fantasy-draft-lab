@@ -18,6 +18,8 @@ const ROOT = path.resolve(__dirname, '../../..');
 const CACHE_DIR = path.join(ROOT, '.cache/nflverse');
 
 const SKILL: ReadonlySet<string> = new Set(['QB', 'RB', 'WR', 'TE']);
+/** Positions that get weekly FPA (incl. L3) from nflverse — kickers included. */
+const WEEKLY_FPA_POS: ReadonlySet<string> = new Set(['QB', 'RB', 'WR', 'TE', 'K']);
 
 /** pos → defense abbrev → week → value. */
 export type WeeklyFpaByPos = Map<string, Map<string, Map<number, number>>>;
@@ -143,6 +145,28 @@ export function averageLast3FpAllowed(
   return round1(vals.reduce((a, b) => a + b, 0) / vals.length);
 }
 
+/**
+ * ESPN-style kicker fantasy points when nflverse `fantasy_points` is blank/0.
+ * 0–39: 3, 40–49: 4, 50+: 5, PAT: 1 (no miss penalty).
+ */
+export function kickerFantasyFromBuckets(row: string[], col: (name: string) => number): number {
+  const n = (name: string) => {
+    const i = col(name);
+    if (i < 0) return 0;
+    const v = Number(row[i]);
+    return Number.isFinite(v) ? v : 0;
+  };
+  return (
+    n('fg_made_0_19') * 3 +
+    n('fg_made_20_29') * 3 +
+    n('fg_made_30_39') * 3 +
+    n('fg_made_40_49') * 4 +
+    n('fg_made_50_59') * 5 +
+    n('fg_made_60_') * 5 +
+    n('pat_made') * 1
+  );
+}
+
 function addWeekValue(
   map: WeeklyFpaByPos,
   pos: string,
@@ -240,6 +264,9 @@ export async function loadWeeklyDefenseAllowed(season: number): Promise<WeeklyDe
   const iWeek = col('week');
   const iOpp = col('opponent_team', 'opponent');
   const iPpr = col('fantasy_points_ppr');
+  const iStd = col('fantasy_points');
+  const iFgAtt = col('fg_att');
+  const iPatAtt = col('pat_att');
   const iPassYds = col('passing_yards');
   const iPassTd = col('passing_tds');
   const iRushYds = col('rushing_yards');
@@ -247,19 +274,42 @@ export async function loadWeeklyDefenseAllowed(season: number): Promise<WeeklyDe
   const iRecYds = col('receiving_yards');
   const iRecTd = col('receiving_tds');
   const iSeasonType = col('season_type');
-  if (iPos < 0 || iWeek < 0 || iOpp < 0 || iPpr < 0) return out;
+  if (iPos < 0 || iWeek < 0 || iOpp < 0 || (iPpr < 0 && iStd < 0)) return out;
 
   for (const row of rows.slice(1)) {
     const seasonType = iSeasonType >= 0 ? (row[iSeasonType] ?? '').toUpperCase() : 'REG';
     if (seasonType && seasonType !== 'REG') continue;
     const pos = (row[iPos] ?? '').trim().toUpperCase();
-    if (!SKILL.has(pos)) continue;
+    if (!WEEKLY_FPA_POS.has(pos)) continue;
     const week = Number(row[iWeek]);
     if (!Number.isFinite(week) || week < 1) continue;
     const def = canonicalTeam(row[iOpp]);
     if (!def) continue;
-    const pts = Number(row[iPpr]);
-    if (Number.isFinite(pts)) addWeekValue(out.fpaByPos, pos, def, week, pts);
+    const stdPts = iStd >= 0 ? Number(row[iStd]) : NaN;
+    const pprPts = iPpr >= 0 ? Number(row[iPpr]) : NaN;
+    let ptsRaw = Number.isFinite(pprPts) ? pprPts : stdPts;
+    if (pos === 'K') {
+      // 2026 nflverse weekly often leaves fantasy_points at 0 for K — score from FG/PAT.
+      const fromCol = Number.isFinite(stdPts) && stdPts !== 0 ? stdPts : ptsRaw;
+      if (!Number.isFinite(fromCol) || fromCol === 0) {
+        const scored = kickerFantasyFromBuckets(row, (name) => col(name));
+        const fgAtt = iFgAtt >= 0 ? Number(row[iFgAtt]) : NaN;
+        const patAtt = iPatAtt >= 0 ? Number(row[iPatAtt]) : NaN;
+        const played =
+          (Number.isFinite(fgAtt) && fgAtt > 0) ||
+          (Number.isFinite(patAtt) && patAtt > 0) ||
+          scored > 0;
+        if (played) ptsRaw = scored;
+        else if (Number.isFinite(fromCol)) ptsRaw = fromCol;
+        else continue;
+      } else {
+        ptsRaw = fromCol;
+      }
+    }
+    if (Number.isFinite(ptsRaw)) addWeekValue(out.fpaByPos, pos, def, week, ptsRaw);
+
+    // Yards / TDs only for skill positions (K has no meaningful yard aisle).
+    if (!SKILL.has(pos)) continue;
 
     const rushYds = iRushYds >= 0 ? Number(row[iRushYds]) : NaN;
     const rushTd = iRushTd >= 0 ? Number(row[iRushTd]) : NaN;
@@ -352,7 +402,7 @@ export function buildVsPosMatchup(input: {
 
   let last3FpAllowed: number | undefined;
   let last3FpAllowedRank: number | undefined;
-  if (weeklyFpa && SKILL.has(position)) {
+  if (weeklyFpa && WEEKLY_FPA_POS.has(position)) {
     const byDef = weeklyFpa.get(position);
     if (byDef) {
       const last3ByTeam = new Map<string, number>();

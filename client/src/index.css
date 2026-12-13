@@ -7545,6 +7545,9 @@ button.mt-player-open:hover {
 .mt-fa-row.is-open .mt-sos-reveal-inner {
   transition: none;
   animation: mt-fa-reveal 0.22s ease both;
+  /* Let the best-available strip scroll instead of clipping long names. */
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .mt-vs-row.is-open .mt-sos-reveal-inner {
@@ -8219,6 +8222,11 @@ button.mt-player-open:hover {
   margin: 0.25rem 0 0;
 }
 
+.mt-lineup-fa {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
 .mt-lineup-fa-table {
   width: 100%;
   /* Auto so Player can size to the name+meta; fixed+equal cols crush D/ST nicknames. */
@@ -8234,6 +8242,16 @@ button.mt-player-open:hover {
   min-width: 14rem;
   width: 22%;
   overflow: visible;
+}
+
+.mt-lineup-fa-table button.mt-player-open {
+  display: inline;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: none;
+  overflow: visible;
+  text-overflow: unset;
+  white-space: nowrap;
 }
 
 .mt-lineup-fa-table th,
